@@ -15,7 +15,7 @@ spl_autoload_register(
 		if ( 'DarkMatter_Next' !== $split[0] ) {
 			return;
 		}
-		$base_dir = 'include/';
+		$base_dir = '/include/';
 
 		if ( isset( $split[1] ) && 'Traits' === $split[1] ) {
 			$base_dir .= 'traits/trait-';
