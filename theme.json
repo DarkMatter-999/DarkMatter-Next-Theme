@@ -88,6 +88,11 @@
           "name": "Scrim",
           "slug": "scrim",
           "color": "rgba(10, 5, 18, 0.55)"
+        },
+        {
+          "name": "Prose",
+          "slug": "prose",
+          "color": "#E4DCF3"
         }
       ],
       "gradients": [
@@ -243,6 +248,35 @@
           "name": "Giant",
           "slug": "giant",
           "size": "clamp(3.625rem, 15.5vw, 13.625rem)"
+        },
+        {
+          "name": "Page title",
+          "slug": "page-title",
+          "size": "clamp(3.5rem, 8vw, 7rem)"
+        },
+        {
+          "name": "Page lead",
+          "slug": "page-lead",
+          "size": "1.5rem",
+          "fluid": {
+            "min": "1.25rem",
+            "max": "1.5rem"
+          }
+        },
+        {
+          "name": "Prose title",
+          "slug": "prose-title",
+          "size": "clamp(1.75rem, 3vw, 2.125rem)"
+        },
+        {
+          "name": "Prose subtitle",
+          "slug": "prose-subtitle",
+          "size": "1.5rem"
+        },
+        {
+          "name": "Quote",
+          "slug": "quote",
+          "size": "clamp(1.375rem, 2.4vw, 1.75rem)"
         }
       ],
       "fontFamilies": [
@@ -448,7 +482,8 @@
       "border": {
         "width": "1px",
         "focus": "2px",
-        "focus-offset": "3px"
+        "focus-offset": "3px",
+        "accent": "4px"
       },
       "size": {
         "control": "2.75rem",
@@ -459,7 +494,8 @@
         "post-row": "5.5rem",
         "post-row-sm": "4.75rem",
         "row": "2.875rem",
-        "menu-row": "4.75rem"
+        "menu-row": "4.75rem",
+        "tick": "2rem"
       },
       "icon": {
         "sm": "16px",
@@ -496,6 +532,8 @@
         "section": "68.75rem",
         "about": "72.75rem",
         "intro": "47.5rem",
+        "prose": "47.5rem",
+        "lead": "40rem",
         "header": "6.125rem",
         "header-compact": "66.25rem"
       },
@@ -508,6 +546,7 @@
       },
       "delay": {
         "name": "120ms",
+        "title": "80ms",
         "card": "500ms"
       },
       "curve": {

@@ -14,7 +14,7 @@
 }
 
 .wp-block-group.dm-about__intro,
-.wp-block-group.dm-skills {
+.dm-about > .wp-block-group.dm-skills {
 	max-width: custom("layout--about");
 	margin-inline: auto;
 	padding-inline: space("60");
@@ -93,11 +93,25 @@
 	}
 }
 
+// Skill cards: three across on the front page, and a two-column grid inside page content.
 .wp-block-group.dm-skills {
 	gap: space("40");
 
 	@include down(md) {
 		grid-template-columns: 1fr;
+	}
+}
+
+// In page content the first card, and a last card left on its own, span the full width.
+.dm-prose .wp-block-group.dm-skills {
+	margin-block: space("40");
+
+	@include up(md) {
+
+		> :first-child,
+		> :last-child:nth-child(even) {
+			grid-column: 1 / -1;
+		}
 	}
 }
 

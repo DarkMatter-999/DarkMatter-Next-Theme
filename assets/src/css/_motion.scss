@@ -60,6 +60,17 @@
 	}
 }
 
+@keyframes dm-tick {
+
+	from {
+		scale: 0 1;
+	}
+
+	to {
+		scale: 1 1;
+	}
+}
+
 @keyframes dm-arc {
 
 	from {
@@ -97,6 +108,15 @@
 		animation: dm-up custom("duration--intro") custom("delay--card") ease both;
 	}
 
+	// Page title and standfirst.
+	.wp-block-post-title.dm-page__title {
+		animation: dm-weigh custom("duration--weigh") custom("delay--title") custom("easing--weigh") both;
+	}
+
+	.dm-prose > .is-style-dm-lead:first-child {
+		animation: dm-up custom("duration--intro") custom("delay--card") ease both;
+	}
+
 	// The eclipse drifts and the stars twinkle.
 	.dm-sky .dm-eclipse {
 		animation: dm-drift custom("duration--drift") ease-in-out infinite alternate;
@@ -127,6 +147,23 @@
 		.dm-rows > li {
 
 			@include rise;
+		}
+
+		// Skill cards in page content rise in turn, and the tick above each heading draws in.
+		.dm-prose .dm-skills > * {
+
+			@include rise;
+		}
+
+		.dm-prose .dm-skills > :nth-child(even) {
+
+			@include rise(12%, 80%);
+		}
+
+		.dm-prose h2::before {
+			animation: dm-tick linear both;
+			animation-timeline: view();
+			animation-range: entry 20% cover 30%;
 		}
 
 		.dm-cards > li:nth-child(1),

@@ -77,3 +77,32 @@
 	font-variation-settings: normal;
 	font-weight: 600;
 }
+
+// Headings inside long-form content (pages and posts).
+@mixin text-prose-h2 {
+
+	@include variable-font(750, 96, 48);
+
+	letter-spacing: -0.02em;
+}
+
+@mixin text-prose-h3 {
+
+	@include variable-font(650, 96, 32);
+
+	letter-spacing: normal;
+}
+
+// Pull quotes in long-form content.
+@mixin text-quote {
+
+	@include variable-font(450, 90, 40);
+
+	letter-spacing: normal;
+}
+
+// Inline code and code blocks (Recursive in its monospace setting).
+@mixin text-mono {
+	font-family: var(--wp--preset--font-family--recursive);
+	font-variation-settings: "MONO" 1, "wght" 450;
+}

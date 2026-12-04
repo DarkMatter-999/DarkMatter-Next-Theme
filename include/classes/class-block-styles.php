@@ -40,6 +40,9 @@ class Block_Styles {
 			'core/group'      => array(
 				'dm-glass' => __( 'Glass', 'darkmatter-next' ),
 			),
+			'core/paragraph'  => array(
+				'dm-lead' => __( 'Lead', 'darkmatter-next' ),
+			),
 			'core/navigation' => array(
 				'dm-arrows' => __( 'Arrow links', 'darkmatter-next' ),
 			),

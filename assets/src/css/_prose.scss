@@ -1,0 +1,97 @@
+@use "abstracts" as *;
+
+// Long-form content (pages and posts): body text, headings, quotes, code and links.
+
+.dm-prose {
+	color: color("prose");
+	font-size: font-size("lead");
+	line-height: 1.7;
+
+	a:not(.wp-block-button__link) {
+		color: color("contrast");
+		text-decoration: underline color("pink") custom("border--focus");
+		text-underline-offset: custom("border--focus-offset");
+
+		&:hover {
+			color: color("pink");
+		}
+	}
+
+	h2,
+	h3 {
+		color: color("contrast");
+	}
+
+	h2 {
+
+		@include text-prose-h2;
+
+		margin-block: space("80") 0;
+		font-size: font-size("prose-title");
+		line-height: 1.2;
+
+		// The tick above each heading draws in as it scrolls into view.
+		&::before {
+			content: "";
+			display: block;
+			width: custom("size--tick");
+			height: custom("border--accent");
+			margin-block-end: space("30");
+			border-radius: custom("radius--pill");
+			background: color("pink");
+			transform-origin: left;
+		}
+	}
+
+	h3 {
+
+		@include text-prose-h3;
+
+		margin-block: space("60") 0;
+		font-size: font-size("prose-subtitle");
+		line-height: 1.25;
+	}
+
+	:where(code) {
+
+		@include text-mono;
+
+		padding: space("10") space("20");
+		border-radius: custom("radius--key");
+		background: color("line");
+		font-size: 0.86em;
+		overflow-wrap: anywhere;
+	}
+
+	// Lead paragraph (block style "Lead"): the standfirst under a title.
+	.is-style-dm-lead {
+		max-width: custom("layout--lead");
+		margin-block-end: space("60");
+		color: color("contrast");
+		font-size: font-size("page-lead");
+		line-height: 1.55;
+	}
+
+	.wp-block-quote {
+
+		@include glass;
+
+		margin-inline: 0;
+		padding: space("60") space("70");
+		border-radius: custom("radius--card-sm");
+		border-inline-start: custom("border--accent") solid color("pink");
+		color: color("contrast");
+		font-size: font-size("quote");
+		line-height: 1.35;
+
+		@include text-quote;
+
+		> * {
+			margin: 0;
+		}
+
+		@include down(md) {
+			padding: space("50");
+		}
+	}
+}

@@ -1,0 +1,46 @@
+@use "abstracts" as *;
+
+// templates/page.html: the large title and one reading column.
+
+.wp-block-group.dm-page {
+	display: flex;
+	flex-direction: column;
+	gap: space("60");
+	max-width: custom("layout--prose");
+	margin-inline: auto;
+	padding: space("100") space("60") space("90");
+	box-sizing: content-box;
+
+	@include down(md) {
+		padding: space("80") space("40") space("70");
+	}
+
+	> * {
+		margin: 0;
+	}
+}
+
+// The class is doubled so the post-title font size from theme.json does not win.
+.wp-block-post-title.dm-page__title {
+
+	@include variable-font(800, 100, 96);
+
+	font-size: font-size("page-title");
+	line-height: 1;
+	letter-spacing: -0.045em;
+
+	// The full stop is decoration; the empty alternative keeps it out of the accessible name.
+	&::after {
+		content: "." / "";
+		color: color("pink");
+	}
+}
+
+.wp-block-post-featured-image.dm-page__image {
+	overflow: hidden;
+	border-radius: custom("radius--card-sm");
+
+	img {
+		display: block;
+	}
+}
