@@ -129,13 +129,69 @@
           "size": "5.5rem",
           "name": "Extra Huge"
         }
+      ],
+      "fontFamilies": [
+        {
+          "name": "Bricolage Grotesque",
+          "slug": "bricolage-grotesque",
+          "fontFamily": "'Bricolage Grotesque', sans-serif",
+          "fontFace": [
+            {
+              "fontFamily": "Bricolage Grotesque",
+              "fontWeight": "200 800",
+              "fontStretch": "75% 100%",
+              "fontStyle": "normal",
+              "fontDisplay": "swap",
+              "src": [
+                "file:./assets/fonts/bricolage-grotesque-variable.woff2"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Instrument Sans",
+          "slug": "instrument-sans",
+          "fontFamily": "'Instrument Sans', sans-serif",
+          "fontFace": [
+            {
+              "fontFamily": "Instrument Sans",
+              "fontWeight": "400 700",
+              "fontStyle": "normal",
+              "fontDisplay": "swap",
+              "src": [
+                "file:./assets/fonts/instrument-sans-variable.woff2"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Recursive",
+          "slug": "recursive",
+          "fontFamily": "'Recursive', monospace",
+          "fontFace": [
+            {
+              "fontFamily": "Recursive",
+              "fontWeight": "300 800",
+              "fontStyle": "normal",
+              "fontDisplay": "swap",
+              "src": [
+                "file:./assets/fonts/recursive-variable.woff2"
+              ]
+            }
+          ]
+        }
       ]
     },
     "spacing": {
       "margin": true,
       "padding": true,
       "blockGap": true,
-      "units": ["px", "em", "rem", "%"],
+      "units": [
+        "px",
+        "em",
+        "rem",
+        "%"
+      ],
       "customSpacingSize": true,
       "spacingScale": {
         "steps": 7,
@@ -153,7 +209,7 @@
       "background": "var(--wp--preset--color--base)"
     },
     "typography": {
-      "fontFamily": "var(--wp--preset--font-family--poppins)"
+      "fontFamily": "var(--wp--preset--font-family--instrument-sans)"
     },
     "blocks": {
       "core/button": {
