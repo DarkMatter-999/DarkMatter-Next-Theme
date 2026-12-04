@@ -68,6 +68,11 @@
           "name": "Glass tint",
           "slug": "glass-tint",
           "color": "rgba(38, 22, 62, 0.4)"
+        },
+        {
+          "name": "Scrim",
+          "slug": "scrim",
+          "color": "rgba(10, 5, 18, 0.55)"
         }
       ],
       "gradients": [
@@ -87,7 +92,10 @@
       "defaultGradients": false
     },
     "typography": {
-      "fluid": false,
+      "fluid": {
+        "minViewportWidth": "24.375rem",
+        "maxViewportWidth": "90rem"
+      },
       "customFontSize": false,
       "fontSizes": [
         {
@@ -103,42 +111,77 @@
         {
           "name": "Label",
           "slug": "label",
-          "size": "0.9375rem"
+          "size": "0.9375rem",
+          "fluid": false
         },
         {
           "name": "Base",
           "slug": "base",
-          "size": "1rem"
+          "size": "1rem",
+          "fluid": false
+        },
+        {
+          "name": "Lead",
+          "slug": "lead",
+          "size": "1.1875rem",
+          "fluid": {
+            "min": "1rem",
+            "max": "1.1875rem"
+          }
         },
         {
           "name": "Medium",
           "slug": "medium",
-          "size": "1.25rem"
+          "size": "1.25rem",
+          "fluid": {
+            "min": "1.0625rem",
+            "max": "1.25rem"
+          }
         },
         {
           "name": "Large",
           "slug": "large",
-          "size": "1.3125rem"
+          "size": "1.3125rem",
+          "fluid": {
+            "min": "1.125rem",
+            "max": "1.3125rem"
+          }
         },
         {
           "name": "X-Large",
           "slug": "x-large",
-          "size": "1.625rem"
+          "size": "1.625rem",
+          "fluid": {
+            "min": "1.375rem",
+            "max": "1.625rem"
+          }
         },
         {
           "name": "Logo",
           "slug": "logo",
-          "size": "1.875rem"
+          "size": "1.875rem",
+          "fluid": false
         },
         {
           "name": "Menu",
           "slug": "menu",
-          "size": "2.875rem"
+          "size": "2.875rem",
+          "fluid": false
         },
         {
           "name": "XX-Large",
           "slug": "xx-large",
           "size": "clamp(2.375rem, 5vw, 3.5rem)"
+        },
+        {
+          "name": "Hero hello",
+          "slug": "hero-hello",
+          "size": "clamp(2.125rem, 4.4vw, 3.875rem)"
+        },
+        {
+          "name": "Hero name",
+          "slug": "hero-name",
+          "size": "clamp(2.75rem, 16.5vw, 13rem)"
         },
         {
           "name": "Giant",
@@ -311,7 +354,9 @@
         "card": "2.25rem",
         "card-sm": "1.875rem",
         "panel": "2.125rem",
-        "bar": "2.75rem"
+        "bar": "2.75rem",
+        "row": "1.5rem",
+        "key": "0.5rem"
       },
       "easing": {
         "out": "cubic-bezier(0.22, 1, 0.36, 1)",
@@ -324,7 +369,10 @@
       },
       "zIndex": {
         "sky": "-1",
-        "header": "50"
+        "header": "50",
+        "bar": "2",
+        "dialog": "1",
+        "dialog-full": "3"
       },
       "border": {
         "width": "1px",
@@ -336,6 +384,7 @@
         "field": "3rem",
         "pill": "3.25rem",
         "cta": "3.375rem",
+        "search": "3.5rem",
         "row": "2.875rem",
         "menu-row": "4.75rem"
       },
@@ -343,7 +392,8 @@
         "sm": "16px",
         "base": "18px",
         "heart": "14px",
-        "dot": "12px"
+        "dot": "12px",
+        "lg": "20px"
       },
       "star": {
         "sm": "3px",
@@ -355,18 +405,28 @@
         "hero-sm": "240px",
         "cta": "300px",
         "cta-sm": "190px",
-        "menu": "460px"
+        "menu": "460px",
+        "stage": "620px",
+        "stage-sm": "380px"
       },
       "layout": {
         "brand": "21.25rem",
         "column": "13.75rem",
         "measure": "21.25rem",
         "pill-min": "6rem",
-        "sky": "35rem"
+        "sky": "35rem",
+        "search": "43.75rem",
+        "search-top": "7.375rem",
+        "sky-stage": "45rem",
+        "hero": "48.75rem",
+        "hero-card": "58.75rem"
       },
       "footer": {
         "overlap": "-0.115",
         "overlap-sm": "-0.22"
+      },
+      "search": {
+        "blur": "10px"
       },
       "motion": {
         "lift": "-0.125rem"
@@ -466,6 +526,11 @@
     {
       "name": "sky",
       "title": "Sky decoration",
+      "area": "uncategorized"
+    },
+    {
+      "name": "search",
+      "title": "Search dialog",
       "area": "uncategorized"
     }
   ]

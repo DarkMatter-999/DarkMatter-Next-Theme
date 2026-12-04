@@ -1,0 +1,135 @@
+@use "abstracts" as *;
+
+// templates/front-page.html: greeting, name and the intro card.
+
+.wp-block-group.dm-hero {
+	align-items: center;
+	justify-content: center;
+	gap: space("80");
+	min-height: custom("layout--hero");
+	padding: space("70") space("60");
+	box-sizing: border-box;
+	text-align: center;
+
+	@include down(md) {
+		align-items: stretch;
+		gap: space("50");
+		min-height: 0;
+		padding: space("50") space("30") space("40");
+		text-align: start;
+	}
+}
+
+.wp-block-group.dm-hero__title {
+	width: 100%;
+	line-height: 0.92;
+
+	> * {
+		margin: 0;
+		line-height: inherit;
+	}
+
+	@include down(md) {
+		padding-inline: space("20");
+	}
+}
+
+.dm-hero__hello {
+
+	@include text-display-thin;
+
+	font-size: font-size("hero-hello");
+	letter-spacing: -0.02em;
+
+	@include down(md) {
+		padding-bottom: space("20");
+	}
+}
+
+// The class is doubled so the site-title font size from theme.json does not win.
+.wp-block-site-title.dm-hero__name {
+
+	@include variable-font(800, 100, 96);
+
+	width: fit-content;
+	margin-inline: auto;
+	font-size: font-size("hero-name");
+	letter-spacing: -0.045em;
+	white-space: nowrap;
+
+	@include transition(color);
+
+	// The full stop is decoration; the empty alternative keeps it out of the accessible name.
+	&::after {
+		content: "." / "";
+		color: color("pink");
+
+		@include transition(color);
+	}
+
+	&:hover,
+	&:active {
+		color: color("pink");
+
+		&::after {
+			color: color("contrast");
+		}
+	}
+
+	@include down(md) {
+		margin-inline: 0;
+	}
+}
+
+.wp-block-group.dm-hero__card {
+	width: 100%;
+	max-width: custom("layout--hero-card");
+	padding: space("50") space("60");
+	border-radius: custom("radius--card");
+	text-align: start;
+
+	@include down(md) {
+		flex-direction: column;
+		align-items: stretch;
+		gap: space("40");
+		padding: space("40");
+		border-radius: custom("radius--card-sm");
+	}
+}
+
+.dm-hero__lead {
+	flex: 1 1 custom("layout--measure");
+	margin: 0;
+	font-size: font-size("lead");
+	line-height: 1.55;
+
+	@include down(md) {
+		flex: none;
+	}
+}
+
+.wp-block-buttons.dm-hero__actions {
+	gap: space("30");
+
+	@include down(md) {
+		flex-direction: column;
+		align-items: stretch;
+	}
+
+	.wp-block-button__link {
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		min-height: custom("size--cta");
+		padding-inline: space("60");
+		font-size: font-size("base");
+	}
+
+	// Desktop buttons carry no arrow.
+	.is-style-dm-arrow .wp-block-button__link::after {
+
+		@include up(md) {
+			display: none;
+		}
+	}
+}

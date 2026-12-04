@@ -1,7 +1,7 @@
 import type { Component } from './components/Component';
 import { GiantName } from './components/GiantName';
 import { NavPill } from './components/NavPill';
-import { SearchShortcut } from './components/SearchShortcut';
+import { SearchDialog } from './components/SearchDialog';
 import { StickyHeader } from './components/StickyHeader';
 
 type ComponentConstructor = new (root: HTMLElement) => Component;
@@ -10,7 +10,7 @@ type ComponentConstructor = new (root: HTMLElement) => Component;
 const COMPONENTS: ReadonlyArray<readonly [string, ComponentConstructor]> = [
 	['.dm-header', StickyHeader],
 	['.dm-header .dm-nav', NavPill],
-	['.dm-header .dm-search', SearchShortcut],
+	['.dm-search-dialog', SearchDialog],
 	['.dm-giant', GiantName],
 ];
 

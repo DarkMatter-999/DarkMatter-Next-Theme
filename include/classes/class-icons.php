@@ -31,6 +31,7 @@ class Icons {
 	 */
 	private function get_icons(): array {
 		return array(
+			'close' => __( 'Close', 'darkmatter-next' ),
 			'heart' => __( 'Heart', 'darkmatter-next' ),
 		);
 	}

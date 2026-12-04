@@ -30,6 +30,7 @@ class Theme {
 		Block_Styles::get_instance();
 		Glass_Settings::get_instance();
 		Icons::get_instance();
+		Nav_Current::get_instance();
 		Svg_Support::get_instance();
 	}
 }

@@ -1,0 +1,270 @@
+@use "abstracts" as *;
+
+// parts/search.html: the command-palette dialog opened by the header's Search
+// block (assets/src/js/components/SearchDialog.ts). Hidden until it is opened.
+
+html.dm-search-open {
+	overflow: hidden;
+}
+
+.wp-block-group.dm-search-dialog {
+	position: fixed;
+	inset: 0;
+	z-index: custom("z-index--dialog");
+	display: none;
+	flex-direction: column;
+	align-items: center;
+	box-sizing: border-box;
+	padding: custom("layout--search-top") space("60") space("60");
+
+	&.is-open {
+		display: flex;
+	}
+
+	// The header bar stays visible above the dimmed page; on small screens the
+	// dialog replaces it.
+	@include down(lg) {
+		z-index: custom("z-index--dialog-full");
+		padding: space("20");
+	}
+
+	> * {
+		margin: 0;
+	}
+}
+
+.wp-block-group.dm-search-dialog__scrim {
+	position: absolute;
+	inset: 0;
+	background: color("scrim");
+	backdrop-filter: blur(custom("search--blur"));
+}
+
+.wp-block-group.dm-search-panel {
+	position: relative;
+	display: flex;
+	flex-direction: column;
+	gap: space("30");
+	box-sizing: border-box;
+	width: 100%;
+	max-width: custom("layout--search");
+	max-height: 100%;
+	padding: space("40");
+	border-radius: custom("radius--card");
+
+	@include down(lg) {
+		max-width: none;
+		height: 100%;
+		border-radius: custom("radius--card-sm");
+	}
+
+	> * {
+		margin: 0;
+	}
+}
+
+.wp-block-group.dm-search-panel__bar {
+	gap: space("30");
+}
+
+// Input: a recessed pill with the search icon on its left.
+.wp-block-search.dm-search-panel__field {
+	flex: 1;
+	min-width: 0;
+
+	.wp-block-search__inside-wrapper {
+		align-items: center;
+		gap: space("30");
+		min-height: custom("size--search");
+		padding: 0 space("50");
+		border: 0;
+		background: custom("glass--track");
+		box-shadow: shadow("inset");
+		color: color("contrast");
+
+		@include pill;
+		@include icon-before("search", custom("icon--lg"));
+		@include transition(color, box-shadow);
+
+		&:focus-within {
+			box-shadow: shadow("inset"), 0 0 0 custom("border--width") color("pink");
+			color: color("pink");
+		}
+
+		@include down(lg) {
+			min-height: custom("size--pill");
+		}
+	}
+
+	.wp-block-search__input {
+		flex: 1;
+		min-width: 0;
+		min-height: custom("size--control");
+		padding: 0;
+		border: 0;
+		outline: none;
+		background: transparent;
+		color: color("contrast");
+		font-size: font-size("medium");
+
+		&::placeholder {
+			color: color("contrast-muted");
+		}
+
+		// The dialog has its own close button.
+		&::-webkit-search-cancel-button {
+			appearance: none;
+		}
+
+		@include down(lg) {
+			font-size: font-size("base");
+		}
+	}
+}
+
+.wp-block-buttons.dm-search-panel__close .wp-block-button__link {
+
+	@include glass;
+	@include icon-after("close", custom("icon--lg"));
+
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	gap: 0;
+	width: custom("size--search");
+	height: custom("size--search");
+	padding: 0;
+	color: color("contrast");
+	font-size: 0;
+
+	@include down(lg) {
+		width: custom("size--pill");
+		height: custom("size--pill");
+	}
+}
+
+.wp-block-buttons.dm-search-panel__filters {
+	gap: space("20");
+	padding-inline: space("10");
+
+	.wp-block-button__link {
+		min-height: custom("size--control");
+		padding: 0 space("50");
+		border: custom("border--width") solid custom("glass--border");
+		background: custom("glass--chip");
+		box-shadow: none;
+		color: color("contrast");
+		font-size: font-size("small");
+		font-weight: 600;
+
+		&[aria-pressed="true"] {
+			border-color: transparent;
+			background: color("button");
+			color: color("ink");
+		}
+	}
+}
+
+.dm-search-panel__label {
+	padding-inline: space("40");
+	color: color("contrast-muted");
+	font-size: font-size("small");
+
+	@include text-title;
+}
+
+.wp-block-group.dm-search-panel__results {
+	display: flex;
+	flex-direction: column;
+	gap: space("10");
+	min-height: 0;
+	overflow-y: auto;
+
+	&:empty {
+		display: none;
+	}
+
+	@include down(lg) {
+		flex: 1;
+	}
+
+	> * {
+		margin: 0;
+	}
+}
+
+.dm-search-panel__result {
+	display: flex;
+	align-items: center;
+	gap: space("30");
+	box-sizing: border-box;
+	min-height: custom("size--search");
+	padding: space("30") space("50");
+	color: color("contrast");
+	text-decoration: none;
+
+	@include pill;
+	@include icon-after("arrow-up-right");
+
+	&::after {
+		color: color("pink");
+	}
+
+	&.is-active {
+		background: custom("glass--chip");
+	}
+
+	@include down(lg) {
+		border-radius: custom("radius--row");
+	}
+}
+
+.dm-search-panel__title {
+	font-weight: 600;
+}
+
+.dm-search-panel__kind {
+	margin-inline-start: auto;
+	text-transform: capitalize;
+	color: color("contrast-muted");
+	font-size: font-size("small");
+
+	@include down(lg) {
+		display: none;
+	}
+}
+
+.dm-search-panel__empty {
+	padding: space("50") space("40");
+	color: color("contrast-muted");
+	line-height: 1.6;
+}
+
+// Keyboard hints; touch layouts have no use for them.
+.dm-search-panel__hints {
+	padding: space("30") space("40") space("10");
+	border-top: custom("border--width") solid color("line");
+	color: color("contrast-muted");
+	font-size: font-size("small");
+
+	kbd {
+		margin-inline: space("10");
+		padding: space("10") space("30");
+		border-radius: custom("radius--key");
+		background: custom("glass--chip");
+		color: color("contrast");
+		font: inherit;
+		font-size: font-size("x-small");
+	}
+
+	@include down(lg) {
+		display: none;
+	}
+}
+
+// The header button that opened the dialog stays lit.
+.dm-search .wp-block-search__button[aria-expanded="true"] {
+	box-shadow: shadow("glow");
+
+	@include focus-ring;
+}

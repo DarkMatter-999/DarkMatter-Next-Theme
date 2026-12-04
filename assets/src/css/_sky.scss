@@ -35,6 +35,28 @@ $stars: (
 	}
 }
 
+// The front page has a larger eclipse behind the greeting.
+.home .dm-sky {
+	height: custom("layout--sky-stage");
+
+	.dm-eclipse {
+		top: 10%;
+		right: auto;
+		left: 50%;
+		width: custom("eclipse--stage");
+		height: custom("eclipse--stage");
+		translate: -40% 0;
+
+		@include down(lg) {
+			top: 12%;
+			left: 18%;
+			width: custom("eclipse--stage-sm");
+			height: custom("eclipse--stage-sm");
+			translate: none;
+		}
+	}
+}
+
 .dm-star {
 	position: absolute;
 	border-radius: 50%;
