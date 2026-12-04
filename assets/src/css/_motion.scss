@@ -25,6 +25,19 @@
 	}
 }
 
+@keyframes dm-weigh-fixed {
+
+	from {
+
+		@include axes(200, 100, 96);
+	}
+
+	to {
+
+		@include axes(800, 100, 96);
+	}
+}
+
 @keyframes dm-drift {
 
 	from {
@@ -71,6 +84,28 @@
 	}
 }
 
+@keyframes dm-progress {
+
+	from {
+		scale: 0 1;
+	}
+
+	to {
+		scale: 1 1;
+	}
+}
+
+@keyframes dm-settle {
+
+	from {
+		scale: custom("motion--settle");
+	}
+
+	to {
+		scale: 1;
+	}
+}
+
 @keyframes dm-arc {
 
 	from {
@@ -108,13 +143,14 @@
 		animation: dm-up custom("duration--intro") custom("delay--card") ease both;
 	}
 
-	// Page title and standfirst.
-	.wp-block-post-title.dm-page__title {
-		animation: dm-weigh custom("duration--weigh") custom("delay--title") custom("easing--weigh") both;
+	// Post title: the weight grows at a fixed width.
+	.wp-block-post-title.dm-post__title {
+		animation: dm-weigh-fixed custom("duration--weigh") custom("delay--title") custom("easing--weigh") both;
 	}
 
-	.dm-prose > .is-style-dm-lead:first-child {
-		animation: dm-up custom("duration--intro") custom("delay--card") ease both;
+	// Page title: the weight grows at a fixed width, so the line does not change width.
+	.wp-block-post-title.dm-page__title {
+		animation: dm-weigh-fixed custom("duration--weigh") custom("delay--title") custom("easing--weigh") both;
 	}
 
 	// The eclipse drifts and the stars twinkle.
@@ -145,6 +181,26 @@
 		}
 
 		.dm-rows > li {
+
+			@include rise;
+		}
+
+		// Reading progress: the bar at the top fills as the page scrolls.
+		.dm-progress {
+			animation: dm-progress linear both;
+			animation-timeline: scroll(root);
+		}
+
+		// The featured image settles from slightly zoomed in.
+		.dm-post__image img {
+			animation: dm-settle linear both;
+			animation-timeline: view();
+			animation-range: entry 0% cover 55%;
+		}
+
+		.dm-author,
+		.dm-pager,
+		.dm-comments {
 
 			@include rise;
 		}

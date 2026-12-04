@@ -1,0 +1,444 @@
+@use "abstracts" as *;
+
+// templates/single.html: post header, body, author card, neighbours and comments.
+
+.wp-block-group.dm-post {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+
+	> * {
+		box-sizing: border-box;
+		width: 100%;
+		max-width: custom("layout--post");
+		margin-block: 0;
+		padding-inline: space("60");
+
+		@include down(md) {
+			padding-inline: space("40");
+		}
+	}
+}
+
+.wp-block-group.dm-post__head {
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+	gap: space("50");
+	padding-block: space("70") space("70");
+
+	> * {
+		margin: 0;
+	}
+
+	@include down(md) {
+		gap: space("40");
+		padding-block: space("50");
+	}
+}
+
+.dm-post__back a {
+	display: flex;
+	align-items: center;
+	min-height: custom("size--control");
+	color: color("contrast-muted");
+	font-size: font-size("small");
+	font-weight: 700;
+	text-decoration: none;
+
+	&:hover {
+		color: color("pink");
+	}
+}
+
+.wp-block-group.dm-post__meta {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: space("30");
+	color: color("contrast-muted");
+	font-size: font-size("small");
+
+	> * {
+		margin: 0;
+	}
+
+	// The category is a pill; only the first one shows.
+	.dm-post__tag {
+		padding: space("10") space("40");
+		border: custom("border--width") solid color("pink");
+		border-radius: custom("radius--pill");
+		font-weight: 700;
+
+		a {
+			color: color("pink");
+			text-decoration: none;
+		}
+
+		:is(a:not(:first-of-type), .wp-block-post-terms__separator) {
+			display: none;
+		}
+	}
+
+	// The updated date is only printed once a post has been edited.
+	.dm-post__updated::before {
+		content: "· Updated ";
+	}
+}
+
+.wp-block-post-title.dm-post__title {
+
+	@include variable-font(800, 100, 96);
+
+	max-width: custom("layout--post-title");
+	font-size: font-size("post-title");
+	line-height: 1.04;
+	letter-spacing: -0.035em;
+}
+
+.wp-block-post-excerpt.dm-post__excerpt {
+	max-width: custom("layout--post-lead");
+	color: color("contrast-muted");
+	font-size: font-size("intro");
+	line-height: 1.55;
+
+	.wp-block-post-excerpt__excerpt {
+		margin: 0;
+	}
+}
+
+.wp-block-post-featured-image.dm-post__image {
+	overflow: clip;
+	max-width: none;
+	padding-inline: 0;
+	border: custom("border--width") solid custom("glass--border");
+	border-radius: custom("radius--image");
+
+	// Lines up with the text: the post width less the page gutter on each side.
+	width: calc(min(100%, #{custom("layout--post")}) - 2 * #{space("60")});
+
+	@include down(md) {
+		width: calc(100% - 2 * #{space("40")});
+		border-radius: custom("radius--card-sm");
+	}
+
+	img {
+		display: block;
+	}
+}
+
+// The contents card sits beside the text when there is one.
+.wp-block-group.dm-post__body {
+	display: grid;
+	grid-template-columns: minmax(0, custom("layout--article"));
+	justify-content: center;
+	gap: space("80");
+	padding-block: space("80") 0;
+
+	&:has(> .wp-block-darkmatter-next-contents) {
+
+		@include up(lg) {
+			grid-template-columns: custom("layout--contents") minmax(0, custom("layout--article"));
+		}
+	}
+
+	@include down(md) {
+		padding-block-start: space("60");
+	}
+}
+
+.wp-block-group.dm-post__after {
+	display: flex;
+	flex-direction: column;
+	gap: space("90");
+	max-width: custom("layout--after");
+	padding-block: space("80") space("100");
+}
+
+.wp-block-group.dm-author {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: space("50");
+	padding: space("50") space("60");
+	border-radius: custom("radius--card-sm");
+
+	> * {
+		margin: 0;
+	}
+}
+
+.wp-block-avatar.dm-author__avatar img {
+	border-radius: custom("radius--pill");
+}
+
+.wp-block-group.dm-author__text {
+	flex: 1 1 custom("layout--measure");
+
+	> * {
+		margin: 0;
+	}
+}
+
+.wp-block-post-author-name.dm-author__name {
+
+	@include variable-font(750, 96, 32);
+
+	font-size: font-size("x-large");
+}
+
+.wp-block-post-author-biography.dm-author__bio {
+	margin-block-start: space("10");
+	color: color("contrast-muted");
+	font-size: font-size("label");
+	line-height: 1.55;
+}
+
+// Previous and next post, as two cards.
+.wp-block-group.dm-pager {
+	display: grid;
+	grid-template-columns: 1fr 1fr;
+	gap: space("40");
+
+	@include down(md) {
+		grid-template-columns: 1fr;
+	}
+
+	> * {
+		margin: 0;
+	}
+}
+
+.wp-block-post-navigation-link {
+
+	@include glass;
+
+	position: relative;
+	overflow: clip;
+	display: flex;
+	flex-direction: column;
+	gap: space("20");
+	padding: space("50") space("60");
+	border-radius: custom("radius--card-sm");
+
+	@include transition(translate);
+
+	&:hover {
+		translate: 0 custom("motion--lift-lg");
+	}
+
+	// No card when there is no post on that side.
+	&:empty {
+		display: none;
+	}
+
+	a {
+		display: flex;
+		flex-direction: column;
+		gap: space("20");
+		color: color("contrast");
+		text-decoration: none;
+
+		// The whole card is the link.
+		&::before {
+			content: "";
+			position: absolute;
+			inset: 0;
+		}
+	}
+
+	.post-navigation-link__label {
+		color: color("pink");
+		font-size: font-size("small");
+		font-weight: 700;
+	}
+
+	.post-navigation-link__title {
+
+		@include variable-font(700, 94, 32);
+
+		font-size: font-size("medium");
+		line-height: 1.25;
+	}
+
+	&.post-navigation-link-previous .post-navigation-link__label::before {
+		content: "← ";
+	}
+
+	&.post-navigation-link-next {
+		align-items: flex-end;
+		text-align: end;
+
+		a {
+			align-items: flex-end;
+		}
+
+		.post-navigation-link__label::after {
+			content: " →";
+		}
+	}
+}
+
+// Comments (styled to fit both the core blocks and the static-site plugin's copies of them).
+.wp-block-comments.dm-comments {
+	display: flex;
+	flex-direction: column;
+	gap: space("40");
+
+	> * {
+		margin: 0;
+	}
+}
+
+.wp-block-comments-title {
+
+	@include text-display;
+
+	font-size: font-size("xx-large");
+	line-height: 1.1;
+}
+
+.wp-block-comment-template {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+
+	> li {
+		margin: 0;
+		border-bottom: custom("border--width") solid color("line");
+	}
+}
+
+.wp-block-group.dm-comment {
+	display: flex;
+	gap: space("40");
+	padding-block: space("50");
+
+	> * {
+		margin: 0;
+	}
+}
+
+.wp-block-group.dm-comment__body {
+	display: flex;
+	flex-direction: column;
+	gap: space("10");
+
+	> * {
+		margin: 0;
+	}
+}
+
+.wp-block-group.dm-comment__meta {
+	display: flex;
+	gap: space("20");
+	font-size: font-size("small");
+
+	.wp-block-comment-date {
+		color: color("contrast-muted");
+	}
+}
+
+.wp-block-comment-content {
+	color: color("prose");
+	font-size: font-size("label");
+	line-height: 1.6;
+}
+
+.wp-block-comment-reply-link a {
+	display: inline-flex;
+	align-items: center;
+	min-height: custom("size--control");
+	color: color("pink");
+	font-size: font-size("small");
+	font-weight: 700;
+	text-decoration: none;
+}
+
+.wp-block-post-comments-form {
+
+	@include glass;
+
+	padding: space("60");
+	border-radius: custom("radius--card-sm");
+
+	.comment-reply-title {
+
+		@include text-card;
+
+		font-size: font-size("card-title");
+	}
+
+	.comment-form {
+		display: flex;
+		flex-direction: column;
+		gap: space("30");
+
+		p {
+			margin: 0;
+		}
+	}
+
+	label {
+		display: block;
+		margin-block-end: space("10");
+		color: color("contrast-muted");
+		font-size: font-size("small");
+	}
+
+	:is(input[type="text"], input[type="email"], input[type="url"], textarea) {
+		box-sizing: border-box;
+		width: 100%;
+		min-height: custom("size--field");
+		padding: space("30") space("50");
+		border: custom("border--width") solid color("line-strong");
+		border-radius: custom("radius--row");
+		background: color("scrim");
+		color: color("contrast");
+		font: inherit;
+		font-size: font-size("label");
+
+		&:focus-visible {
+			outline-offset: custom("border--focus");
+		}
+	}
+
+	.comment-form-cookies-consent {
+		display: flex;
+		align-items: center;
+		gap: space("20");
+		font-size: font-size("small");
+
+		label {
+			margin: 0;
+		}
+	}
+
+	.wp-block-button__link,
+	.submit {
+		min-height: custom("size--cta");
+		padding-inline: space("60");
+		border: 0;
+		border-radius: custom("radius--pill");
+		background: color("button");
+		color: color("ink");
+		box-shadow: shadow("button");
+		font-family: inherit;
+		font-size: font-size("label");
+		font-weight: 700;
+		cursor: pointer;
+	}
+}
+
+// Reading progress: a thin bar fixed to the top of the window (filled in motion).
+.wp-block-group.dm-progress {
+	position: fixed;
+	inset: 0 0 auto;
+	z-index: custom("z-index--progress");
+	height: custom("border--accent");
+	margin: 0;
+	background: gradient("progress");
+	transform-origin: left;
+	scale: 0 1;
+	pointer-events: none;
+}

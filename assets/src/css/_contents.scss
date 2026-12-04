@@ -1,0 +1,80 @@
+@use "abstracts" as *;
+
+// Contents block (blocks/contents): a sticky glass card of links to a post's headings.
+
+.wp-block-darkmatter-next-contents {
+	position: sticky;
+	top: calc(#{space("90")} + #{space("50")});
+	z-index: custom("z-index--bar");
+	align-self: start;
+
+	@include down(lg) {
+		position: static;
+	}
+}
+
+.dm-contents__panel {
+
+	@include glass;
+
+	padding: space("40");
+	border-radius: custom("radius--row");
+	font-size: font-size("small");
+}
+
+.dm-contents__title {
+	display: block;
+	color: color("pink");
+	font-size: font-size("x-small");
+	font-weight: 700;
+	list-style: none;
+
+	&::-webkit-details-marker {
+		display: none;
+	}
+
+	// Below the desktop width the title opens and closes the list.
+	@include down(lg) {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		min-height: custom("size--control");
+		cursor: pointer;
+
+		@include icon-after("arrow-down", custom("icon--base"));
+	}
+}
+
+.dm-contents__panel[open] .dm-contents__title::after {
+	rotate: 180deg;
+}
+
+.dm-contents__list {
+	display: flex;
+	flex-direction: column;
+	margin: space("20") 0 0;
+	padding: 0;
+	list-style: none;
+
+	a {
+		display: flex;
+		align-items: center;
+		padding: space("30") 0 space("30") space("30");
+		border-inline-start: custom("border--marker") solid color("line");
+		color: color("contrast-muted");
+		line-height: 1.35;
+		text-decoration: none;
+
+		@include transition(color, border-color);
+
+		&.is-current {
+			border-color: color("pink");
+			color: color("contrast");
+			font-weight: 700;
+		}
+
+		&:hover {
+			color: color("contrast");
+		}
+	}
+}

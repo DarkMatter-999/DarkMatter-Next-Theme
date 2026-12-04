@@ -1,0 +1,24 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "darkmatter-next/contents",
+	"title": "Contents",
+	"category": "theme",
+	"description": "Links to the second-level headings of the current post. The current section is highlighted as you read.",
+	"keywords": [ "table of contents", "toc", "on this page" ],
+	"icon": "list-view",
+	"textdomain": "darkmatter-next",
+	"usesContext": [ "postId" ],
+	"attributes": {
+		"title": {
+			"type": "string",
+			"default": "On this page"
+		}
+	},
+	"supports": {
+		"autoRegister": true,
+		"html": false,
+		"align": false
+	},
+	"render": "file:./render.php"
+}

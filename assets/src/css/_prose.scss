@@ -94,4 +94,67 @@
 			padding: space("50");
 		}
 	}
+
+	figure {
+		margin-inline: 0;
+
+		img {
+			border: custom("border--width") solid color("line-strong");
+			border-radius: custom("radius--row");
+		}
+	}
+
+	figcaption {
+		margin-block-start: space("20");
+		color: color("contrast-muted");
+		font-size: font-size("small");
+		text-align: center;
+	}
+
+	// Code blocks carry a Copy button added by CopyCode.ts.
+	.wp-block-code {
+		position: relative;
+		overflow: clip;
+		margin-inline: 0;
+		border: custom("border--width") solid color("line-strong");
+		border-radius: custom("radius--row");
+		background: color("base-alt");
+
+		code {
+
+			@include text-mono;
+
+			display: block;
+			padding: space("50");
+			background: none;
+			color: color("contrast");
+			font-size: font-size("small");
+			line-height: 1.75;
+			overflow-x: auto;
+			overflow-wrap: normal;
+			white-space: pre;
+		}
+	}
+
+	.dm-code__copy {
+		position: absolute;
+		inset: space("20") space("20") auto auto;
+		min-width: custom("size--copy");
+		min-height: custom("size--control");
+		padding-inline: space("40");
+		border: 0;
+		border-radius: custom("radius--pill");
+		background: color("line");
+		color: color("contrast");
+		font: inherit;
+		font-size: font-size("x-small");
+		font-weight: 700;
+		cursor: pointer;
+
+		@include transition(background-color);
+
+		&:hover {
+			background: color("line-strong");
+		}
+	}
 }
