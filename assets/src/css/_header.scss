@@ -1,0 +1,245 @@
+@use "abstracts" as *;
+
+// parts/header.html: floating glass bar with a sliding-pill navigation.
+
+.dm-header-part {
+	position: sticky;
+	top: 0;
+	z-index: custom("z-index--header");
+}
+
+.dm-header {
+	padding: space("50") space("60") 0;
+
+	@include transition(padding);
+
+	&.is-scrolled {
+		padding-top: space("30");
+	}
+
+	@include down(lg) {
+
+		&,
+		&.is-scrolled {
+			padding: space("30") space("30") 0;
+		}
+	}
+}
+
+// The class is doubled so the bar gap beats the block-gap rule from theme.json.
+.wp-block-group.dm-header__bar {
+
+	@include bar;
+
+	gap: space("20");
+	max-width: var(--wp--style--global--content-size);
+	margin-inline: auto;
+
+	@include transition(max-width, padding);
+
+	@include up(lg) {
+		gap: space("30");
+
+		.is-scrolled & {
+			max-width: calc(var(--wp--style--global--content-size) - 2 * #{space("90")});
+			padding-block: space("20");
+		}
+	}
+}
+
+.dm-logo {
+
+	@include text-logo;
+
+	margin: 0;
+
+	a {
+		color: inherit;
+		text-decoration: none;
+	}
+
+	// The accent dot is part of the brand mark, not of the site title setting.
+	a::after {
+		content: ".";
+		color: color("pink");
+	}
+
+	@include down(lg) {
+		font-size: font-size("large");
+	}
+}
+
+// Primary navigation: pill-shaped track, a pill slides to the active link.
+.dm-nav {
+
+	@include up(lg) {
+		flex: 0 1 auto;
+		min-width: 0;
+
+		.wp-block-navigation__container {
+			position: relative;
+			gap: 0;
+			padding: space("10");
+
+			@include pill;
+
+			background: custom("glass--track");
+			box-shadow: shadow("inset");
+		}
+
+		// Core gives items `background: inherit`, which would repaint the track.
+		.wp-block-navigation-item {
+			flex: 1 1 0;
+			min-width: 0;
+			background: none;
+		}
+
+		.wp-block-navigation-item__content {
+			position: relative;
+			display: flex;
+			align-items: center;
+			justify-content: center;
+			box-sizing: border-box;
+			width: 100%;
+			min-width: custom("layout--pill-min");
+			min-height: custom("size--control");
+			color: color("contrast");
+			font-size: font-size("label");
+			font-weight: 500;
+
+			@include transition(font-weight);
+
+			&[aria-current="page"] {
+				font-weight: 700;
+			}
+		}
+	}
+
+	// Below the desktop breakpoint only the round menu button remains.
+	@include down(lg) {
+
+		.wp-block-navigation__responsive-container:not(.is-menu-open) {
+			display: none;
+		}
+	}
+
+	&.wp-block-navigation .wp-block-navigation__responsive-container-open {
+
+		@include glass;
+		@include pill;
+
+		align-items: center;
+		justify-content: center;
+		width: custom("size--control");
+		height: custom("size--control");
+		padding: 0;
+		color: color("contrast");
+
+		@include down(lg) {
+			display: flex;
+		}
+
+		@include up(lg) {
+			display: none;
+		}
+	}
+}
+
+// The pill's edges animate separately: the leading edge arrives first and the
+// trailing edge follows with a bounce, so it stretches and squishes in place.
+.dm-nav__pill {
+
+	@include glass;
+	@include pill;
+
+	position: absolute;
+	top: space("10");
+	bottom: space("10");
+	left: var(--pill-left, 0);
+	right: var(--pill-right, 0);
+	background: custom("glass--pill"), color("glass-tint");
+	opacity: 0;
+	pointer-events: none;
+	transition:
+		left custom("duration--slow") custom("easing--spring"),
+		right custom("duration--base") custom("easing--out"),
+		opacity custom("duration--fast") ease;
+
+	&.is-visible {
+		opacity: 1;
+	}
+
+	&.is-backward {
+		transition:
+			left custom("duration--base") custom("easing--out"),
+			right custom("duration--slow") custom("easing--spring"),
+			opacity custom("duration--fast") ease;
+	}
+}
+
+// Search: core Search block (button only) as a glass pill with a key hint.
+.dm-search {
+
+	// Core clips the collapsed button, which cuts its shadow into a rectangle.
+	&.wp-block-search.wp-block-search__button-only.wp-block-search__searchfield-hidden,
+	&.wp-block-search.wp-block-search__button-only.wp-block-search__searchfield-hidden .wp-block-search__inside-wrapper {
+		overflow: visible;
+	}
+
+	.wp-block-search__button {
+
+		@include glass;
+		@include pill;
+
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		gap: space("20");
+		min-height: custom("size--field");
+		margin: 0;
+		padding: 0 space("20") 0 space("40");
+		color: color("contrast");
+		font-size: font-size("small");
+
+		&::after {
+			content: "Ctrl K";
+			padding: space("10") space("20");
+			border-radius: custom("radius--pill");
+			background: custom("glass--chip");
+			font-size: font-size("x-small");
+			line-height: 1.2;
+			white-space: nowrap;
+		}
+
+		@include down(lg) {
+			width: custom("size--control");
+			height: custom("size--control");
+			min-height: 0;
+			padding: 0;
+
+			&::after {
+				display: none;
+			}
+		}
+	}
+}
+
+.wp-block-buttons.dm-header__cta {
+
+	@include down(lg) {
+		display: none;
+	}
+}
+
+// On small screens search and the menu button sit together at the end.
+@include down(lg) {
+
+	.dm-header__bar > .dm-header__actions {
+		order: 1;
+		margin-inline-start: auto;
+	}
+
+	.dm-header__bar > .dm-nav {
+		order: 2;
+	}
+}

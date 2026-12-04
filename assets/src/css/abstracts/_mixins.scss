@@ -1,0 +1,141 @@
+@use "sass:list";
+@use "sass:map";
+@use "functions" as *;
+@use "breakpoints" as *;
+@use "typography" as *;
+
+// Glass surface: tinted, blurred, with a lit edge.
+@mixin glass {
+	background: gradient("glass-sheen"), color("glass-tint");
+	backdrop-filter: blur(custom("glass--blur")) saturate(custom("glass--saturation"));
+	border: custom("border--width") solid custom("glass--border");
+	box-shadow: shadow("glass");
+}
+
+// Glass drawn on a pseudo-element. Use it on elements that contain
+// fixed-position descendants (such as the navigation overlay): a
+// backdrop-filter on the element itself would become their containing block.
+@mixin glass-layer {
+	position: relative;
+	isolation: isolate;
+
+	&::before {
+		content: "";
+		position: absolute;
+		inset: 0;
+		z-index: -1;
+		border-radius: inherit;
+		pointer-events: none;
+
+		@include glass;
+	}
+}
+
+// A Navigation block's links laid out as a two-column grid of glass pills.
+// The selectors match the "Arrow links" style so the pills win over its rows.
+@mixin link-pills {
+
+	.wp-block-navigation.is-style-dm-arrows {
+
+		.wp-block-navigation__container {
+			display: grid;
+			grid-template-columns: 1fr 1fr;
+			gap: space("20");
+		}
+
+		.wp-block-navigation-item__content {
+
+			@include glass;
+			@include pill;
+			@include text-label;
+
+			min-height: custom("size--pill");
+			padding-inline: space("50") space("40");
+			letter-spacing: normal;
+
+			&:hover {
+				padding-inline-start: space("50");
+			}
+		}
+	}
+}
+
+// Floating glass bar (the header and the mobile menu's copy of it).
+@mixin bar {
+
+	@include glass-layer;
+
+	box-sizing: border-box;
+	padding: space("20") space("20") space("20") space("40");
+	border-radius: custom("radius--pill");
+
+	@include up(lg) {
+		padding: space("30") space("30") space("30") space("50");
+		border-radius: custom("radius--bar");
+	}
+}
+
+@mixin pill {
+	border-radius: custom("radius--pill");
+}
+
+@mixin focus-ring {
+	outline: custom("border--focus") solid color("pink");
+	outline-offset: custom("border--focus-offset");
+}
+
+@mixin transition($properties...) {
+	$value: ();
+
+	@each $property in $properties {
+		$value: list.append($value, $property custom("duration--base") custom("easing--out"), comma);
+	}
+
+	transition: $value;
+}
+
+// Core icon paths (24x24), drawn as a CSS mask so they follow `currentColor`.
+$icons: (
+	"arrow-up-right": "M10 6H18V14H16.5V8.5L7 18L6 17L15.5 7.5H10V6Z",
+	"arrow-up": "M12 3.9 6.5 9.5l1 1 3.8-3.7V20h1.5V6.8l3.7 3.7 1-1z",
+);
+
+@function icon-url($name) {
+	$svg: "%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='#{map.get($icons, $name)}'/%3E%3C/svg%3E";
+
+	@return url("data:image/svg+xml,#{$svg}");
+}
+
+// Append an icon after an element's content.
+@mixin icon-after($name, $size: custom("icon--sm")) {
+
+	&::after {
+		content: "";
+		flex: none;
+		width: $size;
+		height: $size;
+		background: currentcolor;
+		mask: icon-url($name) center / contain no-repeat;
+	}
+}
+
+// Decorative eclipse: gradient disc with a dark disc biting out of it.
+@mixin eclipse($size) {
+	position: absolute;
+	width: $size;
+	height: $size;
+	border-radius: 50%;
+	background: gradient("eclipse");
+	pointer-events: none;
+
+	&::after {
+		content: "";
+		position: absolute;
+		inset: 9% auto auto -7%;
+		width: 94%;
+		height: 94%;
+		border-radius: 50%;
+		background: color("base");
+		box-shadow: shadow("eclipse-cut");
+	}
+}

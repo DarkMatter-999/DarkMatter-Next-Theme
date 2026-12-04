@@ -63,7 +63,6 @@ class Assets {
 	 */
 	public function __construct() {
 		add_action( 'enqueue_block_assets', array( $this, 'enqueue_assets' ) );
-		add_action( 'enqueue_block_editor_assets', array( $this, 'enqueue_block_assets' ) );
 	}
 
 	/**
@@ -72,17 +71,8 @@ class Assets {
 	 * @return void
 	 */
 	public function enqueue_assets() {
-		$this->enqueue_entry( 'assets/src/css/main.css', 'main-css', array(), false );
-		$this->enqueue_entry( 'assets/src/js/main.js', 'main-js', array(), true );
-	}
-
-	/**
-	 * Enqueue an editor stylesheet if the theme defines one.
-	 *
-	 * @return void
-	 */
-	public function enqueue_block_assets() {
-		$this->enqueue_entry( 'assets/src/css/editor.scss', 'editor-css', array(), false );
+		$this->enqueue_entry( 'assets/src/css/main.scss', 'main-css', array(), false );
+		$this->enqueue_entry( 'assets/src/js/main.ts', 'main-js', array(), true );
 	}
 
 	/**

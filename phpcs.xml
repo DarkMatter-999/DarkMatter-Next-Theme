@@ -1,6 +1,6 @@
 <?xml version="1.0" ?>
-<ruleset name="myplugin">
-	<description>Best practices sniffs for WordPress plugins</description>
+<ruleset name="darkmatter-next">
+	<description>Coding standards for the DarkMatter Next theme</description>
 
 	<rule ref="WordPress">
 		<exclude name="WordPress.Files.FileName.InvalidClassFileName" />
@@ -10,8 +10,7 @@
 	<rule ref="WordPress.WP.I18n">
 		<properties>
 			<property name="text_domain" type="array">
-				<element value="text-domain-1" />
-				<element value="text-domain-2" />
+				<element value="darkmatter-next" />
 			</property>
 		</properties>
 	</rule>

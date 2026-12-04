@@ -1,0 +1,69 @@
+@use "abstracts" as *;
+
+// Appearance > Glass effect: controls beside a preview of a glass card.
+
+.dmn-glass__layout {
+	display: grid;
+	gap: space("60");
+	max-width: 70rem;
+
+	@include up(lg) {
+		grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
+	}
+}
+
+.dmn-glass__controls {
+	display: flex;
+	flex-direction: column;
+	gap: space("50");
+}
+
+.dmn-glass__actions {
+	display: flex;
+	gap: space("30");
+}
+
+.dmn-glass__stage {
+	position: relative;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	min-height: 22rem;
+	padding: space("70");
+	overflow: hidden;
+	border-radius: custom("radius--card");
+	background: color("base");
+	color: color("contrast");
+	isolation: isolate;
+}
+
+.dmn-glass__eclipse {
+
+	@include eclipse(custom("eclipse--cta"));
+
+	top: 12%;
+	right: 22%;
+}
+
+.dmn-glass__card {
+
+	@include glass;
+
+	position: relative;
+	max-width: 22rem;
+	padding: space("60");
+	border-radius: custom("radius--card-sm");
+	font-size: font-size("base");
+
+	p {
+		margin: 0;
+	}
+}
+
+.dmn-glass__title {
+
+	@include text-display;
+
+	margin-bottom: space("20");
+	font-size: font-size("large");
+}

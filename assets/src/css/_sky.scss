@@ -1,0 +1,60 @@
+@use "sass:list";
+@use "abstracts" as *;
+
+// Decorative eclipse and stars behind the top of every page (parts/sky.html).
+// Positions are percentages of the sky; sizes come from theme.json.
+$stars: (
+	1: (7%, 34%, "lg", "lilac"),
+	2: (31%, 27%, "sm", "contrast"),
+	3: (55%, 46%, "md", "pink"),
+	4: (88%, 62%, "sm", "contrast"),
+	5: (18%, 57%, "sm", "violet"),
+);
+
+.dm-sky {
+	position: absolute;
+	inset: 0 0 auto;
+	height: custom("layout--sky");
+	overflow: hidden;
+	z-index: custom("z-index--sky");
+	pointer-events: none;
+
+	.dm-eclipse {
+
+		@include eclipse(custom("eclipse--hero"));
+
+		top: -23%;
+		right: 4%;
+
+		@include down(lg) {
+			top: -9%;
+			right: -18%;
+			width: custom("eclipse--hero-sm");
+			height: custom("eclipse--hero-sm");
+		}
+	}
+}
+
+.dm-star {
+	position: absolute;
+	border-radius: 50%;
+	animation: dm-twinkle 4s ease-in-out 2;
+
+	@each $index, $star in $stars {
+		&--#{$index} {
+			left: list.nth($star, 1);
+			top: list.nth($star, 2);
+			width: custom("star--#{list.nth($star, 3)}");
+			height: custom("star--#{list.nth($star, 3)}");
+			background: color(list.nth($star, 4));
+			animation-delay: #{$index * 0.6}s;
+		}
+	}
+}
+
+@keyframes dm-twinkle {
+
+	50% {
+		opacity: 0.25;
+	}
+}

@@ -1,0 +1,311 @@
+@use "abstracts" as *;
+
+// parts/footer.html: call-to-action card, link columns, giant name, base bar.
+
+.dm-footer {
+	position: relative;
+	padding: 0 space("60") space("50");
+	border-top: custom("border--width") solid color("line");
+	background: color("base-alt");
+
+	@include down(md) {
+		padding: 0 space("40") space("30");
+	}
+}
+
+.dm-footer__inner {
+	max-width: var(--wp--style--global--content-size);
+	margin-inline: auto;
+
+	@include down(md) {
+		display: flex;
+		flex-direction: column;
+		gap: space("60");
+	}
+}
+
+.dm-footer__cta-wrap {
+	position: relative;
+	padding-top: space("80");
+
+	@include down(md) {
+		padding-top: space("60");
+	}
+
+	.dm-eclipse {
+
+		@include eclipse(custom("eclipse--cta"));
+
+		top: space("40");
+		right: -5%;
+
+		@include down(md) {
+			top: calc(-1 * #{space("50")});
+			width: custom("eclipse--cta-sm");
+			height: custom("eclipse--cta-sm");
+		}
+	}
+}
+
+.wp-block-group.dm-cta {
+	position: relative;
+	align-items: flex-end;
+	padding: space("70");
+	border-radius: custom("radius--card");
+
+	@include down(md) {
+		flex-direction: column;
+		align-items: stretch;
+		padding: space("50") space("40");
+		border-radius: custom("radius--card-sm");
+	}
+
+	.wp-block-buttons {
+		gap: space("30");
+
+		@include down(md) {
+			flex-direction: column;
+			align-items: stretch;
+		}
+	}
+
+	.wp-block-button__link {
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		min-height: custom("size--field");
+	}
+
+	// The mobile card keeps only the primary action.
+	.dm-cta__secondary {
+
+		@include down(md) {
+			display: none;
+		}
+	}
+}
+
+.wp-block-group.dm-cta__title {
+	font-size: font-size("xx-large");
+	line-height: 1;
+
+	> * {
+		margin: 0;
+		line-height: inherit;
+	}
+}
+
+.dm-cta__thin {
+
+	@include text-display-thin;
+}
+
+.dm-cta__bold {
+
+	@include text-display;
+
+	font-size: inherit;
+}
+
+.wp-block-group.dm-footer__cols {
+	align-items: flex-start;
+	padding-block: space("80");
+
+	@include down(md) {
+		flex-direction: column;
+		gap: space("60");
+		padding-block: 0;
+	}
+}
+
+.wp-block-group.dm-footer__brand {
+	flex: 2 1 custom("layout--brand");
+
+	// The logo sits in the header and the giant name; mobile keeps only the blurb.
+	.dm-logo {
+		font-size: font-size("logo");
+
+		@include down(md) {
+			display: none;
+		}
+	}
+
+	@include down(md) {
+		flex: none;
+		padding-inline: space("10");
+	}
+}
+
+.wp-block-group.dm-footer__col {
+	flex: 1 1 custom("layout--column");
+
+	@include down(md) {
+		flex: none;
+		width: 100%;
+	}
+}
+
+.dm-footer__about {
+	max-width: custom("layout--measure");
+	color: color("contrast-muted");
+}
+
+.dm-footer__col .dm-footer__label {
+	margin: 0;
+	padding-bottom: space("20");
+	color: color("contrast-muted");
+	font-size: font-size("small");
+}
+
+// Link rows: Navigation block with the "Arrow links" style.
+.wp-block-navigation.is-style-dm-arrows {
+	width: 100%;
+
+	.wp-block-navigation__container {
+		flex-direction: column;
+		align-items: stretch;
+		gap: 0;
+		width: 100%;
+	}
+
+	.wp-block-navigation-item {
+		width: 100%;
+	}
+
+	.wp-block-navigation-item__content {
+
+		@include text-title;
+
+		flex: 1;
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: space("30");
+		min-height: custom("size--row");
+		border-bottom: custom("border--width") solid color("line");
+		color: color("contrast");
+		font-size: font-size("medium");
+
+		@include transition(color, padding);
+		@include icon-after("arrow-up-right");
+
+		&::after {
+			color: color("pink");
+		}
+
+		&:hover {
+			padding-inline-start: space("10");
+			color: color("pink");
+		}
+	}
+}
+
+// Small screens: Explore becomes two columns without arrows, Elsewhere becomes glass pills.
+@include down(md) {
+
+	.dm-footer__col--explore {
+
+		.wp-block-navigation__container {
+			display: grid;
+			grid-template-columns: 1fr 1fr;
+			column-gap: space("50");
+		}
+
+		.wp-block-navigation-item__content::after {
+			display: none;
+		}
+	}
+
+	.dm-footer__col--elsewhere {
+
+		@include link-pills;
+	}
+}
+
+// The class is doubled so the block-gap margin and the site-title font size
+// from theme.json do not override the name.
+.wp-block-site-title.dm-giant {
+
+	@include variable-font(var(--w, 800), var(--wd, 100), 96);
+
+	display: flex;
+	justify-content: center;
+	margin: 0;
+	padding-bottom: 0.07em;
+	overflow: hidden;
+	color: color("violet");
+	font-size: font-size("giant");
+	line-height: 0.86;
+	letter-spacing: -0.045em;
+	white-space: nowrap;
+	user-select: none;
+}
+
+.dm-giant__char {
+	display: inline-block;
+	font-variation-settings: "wght" var(--w), "wdth" var(--wd), "opsz" 96;
+	transition:
+		font-variation-settings custom("duration--slow") ease,
+		color custom("duration--slow") ease;
+
+	&.is-near {
+		color: color("pink");
+	}
+}
+
+// The base bar overlaps the bottom of the giant name.
+.wp-block-group.dm-footer__bar {
+	position: relative;
+	flex-wrap: nowrap;
+	margin-top: calc(#{font-size("giant")} * #{custom("footer--overlap")});
+	padding: space("30") space("30") space("30") space("60");
+	border-radius: custom("radius--pill");
+	font-size: font-size("small");
+
+	@include down(md) {
+		margin-top: calc(#{font-size("giant")} * #{custom("footer--overlap-sm")});
+		padding: space("10") space("10") space("10") space("50");
+	}
+}
+
+.wp-block-group.dm-footer__made {
+	white-space: nowrap;
+
+	> * {
+		margin: 0;
+	}
+
+	.wp-block-icon {
+		width: custom("icon--heart");
+		color: color("pink");
+	}
+}
+
+.dm-totop .wp-block-button__link {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: space("20");
+	min-height: custom("size--control");
+	padding-inline: space("50") space("40");
+	box-shadow: none;
+	background: custom("glass--chip");
+	color: color("contrast");
+	font-size: font-size("small");
+	font-weight: 500;
+
+	@include icon-after("arrow-up");
+
+	// Mobile shows only the round arrow; the label stays for assistive tech.
+	@include down(md) {
+		gap: 0;
+		width: custom("size--control");
+		padding: 0;
+		font-size: 0;
+
+		&::after {
+			width: custom("icon--sm");
+			height: custom("icon--sm");
+		}
+	}
+}

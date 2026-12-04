@@ -1,0 +1,57 @@
+// Bricolage Grotesque is a variable font with weight, width and optical-size
+// axes. Components never write font-variation-settings; they include one of the
+// text-style mixins below.
+
+@mixin variable-font($wght, $wdth: 100, $opsz: 48) {
+	font-family: var(--wp--preset--font-family--bricolage-grotesque);
+	font-variation-settings: "wght" $wght, "wdth" $wdth, "opsz" $opsz;
+}
+
+@mixin text-logo {
+
+	@include variable-font(800, 100, 48);
+
+	letter-spacing: -0.03em;
+}
+
+@mixin text-display {
+
+	@include variable-font(800, 100, 96);
+
+	letter-spacing: -0.035em;
+}
+
+@mixin text-display-thin {
+
+	@include variable-font(250, 80, 96);
+
+	letter-spacing: -0.035em;
+}
+
+@mixin text-title {
+
+	@include variable-font(450, 90, 24);
+}
+
+// Mobile menu links: bold for the current page, thin for the rest.
+@mixin text-menu {
+
+	@include variable-font(800, 100, 72);
+
+	letter-spacing: -0.03em;
+}
+
+@mixin text-menu-thin {
+
+	@include variable-font(250, 78, 72);
+
+	letter-spacing: -0.03em;
+}
+
+// Short labels on glass pills and chips (Instrument Sans).
+@mixin text-label {
+	font-family: var(--wp--preset--font-family--instrument-sans);
+	font-size: var(--wp--preset--font-size--small);
+	font-variation-settings: normal;
+	font-weight: 600;
+}

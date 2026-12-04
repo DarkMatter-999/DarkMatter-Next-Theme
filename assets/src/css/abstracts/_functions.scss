@@ -1,0 +1,34 @@
+// Token accessors. theme.json is the single source of truth: these functions
+// only build the CSS variables WordPress generates from it.
+
+@function color($slug) {
+
+	@return var(--wp--preset--color--#{$slug});
+}
+
+@function space($slug) {
+
+	@return var(--wp--preset--spacing--#{$slug});
+}
+
+@function font-size($slug) {
+
+	@return var(--wp--preset--font-size--#{$slug});
+}
+
+@function shadow($slug) {
+
+	@return var(--wp--preset--shadow--#{$slug});
+}
+
+@function gradient($slug) {
+
+	@return var(--wp--preset--gradient--#{$slug});
+}
+
+// Values from `settings.custom`; nested keys are joined with `--`
+// (for example `glass--blur` for `custom.glass.blur`).
+@function custom($path) {
+
+	@return var(--wp--custom--#{$path});
+}

@@ -1,0 +1,99 @@
+@use "abstracts" as *;
+
+// parts/mobile-menu.html: overlay opened by the header's menu button. It
+// repeats the header bar so the bar looks fixed while the menu is open.
+
+// Core leaves a custom overlay transparent: the container paints the backdrop.
+.wp-block-navigation__responsive-container.is-menu-open {
+	background: color("base");
+}
+
+.wp-block-group.dm-overlay {
+	position: relative;
+	display: flex;
+	flex-direction: column;
+	gap: space("30");
+	box-sizing: border-box;
+	min-height: 100dvh;
+	padding: space("30") space("30") space("40");
+	overflow: hidden;
+
+	// The flex gap spaces the children; block-gap margins would add to it.
+	> * {
+		margin-block: 0;
+	}
+
+	.dm-eclipse {
+
+		@include eclipse(custom("eclipse--menu"));
+
+		top: 18%;
+		right: -54%;
+	}
+}
+
+.dm-overlay__bar {
+
+	@include bar;
+
+	z-index: 1;
+}
+
+.dm-overlay__close {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: custom("size--control");
+	height: custom("size--control");
+	padding: 0;
+	border: 0;
+	border-radius: custom("radius--pill");
+	background: color("button");
+	color: color("ink");
+	cursor: pointer;
+}
+
+.dm-overlay__panel {
+	position: relative;
+	padding-block: space("30");
+	border-radius: custom("radius--panel");
+
+	.wp-block-navigation__container {
+		gap: 0;
+		width: 100%;
+	}
+
+	.wp-block-navigation-item {
+		width: 100%;
+	}
+
+	.wp-block-navigation-item__content {
+
+		@include text-menu-thin;
+
+		flex: 1;
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		min-height: custom("size--menu-row");
+		padding-inline: space("50");
+		color: color("contrast-muted");
+		font-size: font-size("menu");
+
+		&[aria-current="page"] {
+
+			@include text-menu;
+
+			color: color("contrast");
+
+			&::after {
+				content: "";
+				width: custom("icon--dot");
+				height: custom("icon--dot");
+				border-radius: 50%;
+				background: color("pink");
+				box-shadow: shadow("glow");
+			}
+		}
+	}
+}

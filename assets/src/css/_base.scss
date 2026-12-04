@@ -1,0 +1,37 @@
+@use "abstracts" as *;
+
+html {
+	// Keep anchored content clear of the sticky header.
+	scroll-padding-top: space("90");
+}
+
+.wp-site-blocks {
+	position: relative;
+	isolation: isolate;
+	overflow-x: clip;
+
+	// Template parts sit flush against each other.
+	> * {
+		margin-block: 0;
+	}
+}
+
+.wp-block-group.is-style-dm-glass {
+
+	@include glass;
+}
+
+:focus-visible {
+
+	@include focus-ring;
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+	*,
+	*::before,
+	*::after {
+		animation-duration: 0.01ms !important;
+		transition-duration: 0.01ms !important;
+	}
+}

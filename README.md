@@ -53,7 +53,7 @@ The build writes generated files to `assets/build/` and the manifest to `assets/
 
 ## Linting and tests
 
-The JavaScript and stylesheet linters use `@wordpress/scripts`; PHP linting uses Composer's PHP_CodeSniffer dependencies.
+JavaScript and TypeScript use Biome, stylesheets use Stylelint (with `@wordpress/stylelint-config`), and PHP linting uses Composer's PHP_CodeSniffer dependencies. `pnpm typecheck` runs TypeScript.
 
 ```bash
 pnpm lint:js

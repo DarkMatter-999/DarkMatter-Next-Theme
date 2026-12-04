@@ -7,127 +7,143 @@
         {
           "name": "Base",
           "slug": "base",
-          "color": "hsl(259 86% 8%)"
+          "color": "#0F0916"
         },
         {
-          "name": "Base Dark",
-          "slug": "base-dark",
-          "color": "hsl(255 100% 5%)"
+          "name": "Base Alt",
+          "slug": "base-alt",
+          "color": "#140C20"
         },
         {
-          "name": "Base Light",
-          "slug": "base-light",
-          "color": "hsl(257 58% 12%)"
+          "name": "Surface",
+          "slug": "surface",
+          "color": "#26163E"
         },
         {
           "name": "Contrast",
           "slug": "contrast",
-          "color": "hsl(250 100% 100%)"
+          "color": "#F7F2FF"
         },
         {
           "name": "Contrast Muted",
           "slug": "contrast-muted",
-          "color": "hsl(251 65% 79%)"
+          "color": "#C3B6D9"
         },
         {
-          "name": "Highlight",
-          "slug": "highlight",
-          "color": "hsl(255 36% 49%)"
+          "name": "Lilac",
+          "slug": "lilac",
+          "color": "#CBB6FF"
         },
         {
-          "name": "Border",
-          "slug": "border",
-          "color": "hsl(257 47% 37%)"
+          "name": "Pink",
+          "slug": "pink",
+          "color": "#FF9AD5"
         },
         {
-          "name": "Border Muted",
-          "slug": "border-muted",
-          "color": "hsl(262 69% 25%)"
+          "name": "Violet",
+          "slug": "violet",
+          "color": "#7C4DFF"
         },
         {
-          "name": "Primary",
-          "slug": "primary",
-          "color": "hsl(252 100% 82%)"
+          "name": "Grape",
+          "slug": "grape",
+          "color": "#2B1260"
         },
         {
-          "name": "Secondary",
-          "slug": "secondary",
-          "color": "hsl(63 47% 49%)"
+          "name": "Button",
+          "slug": "button",
+          "color": "#EFE7FF"
         },
         {
-          "name": "Tertiary",
-          "slug": "tertiery",
-          "color": "hsl(272 100% 50%)"
+          "name": "Ink",
+          "slug": "ink",
+          "color": "#1D0F3D"
+        },
+        {
+          "name": "Line",
+          "slug": "line",
+          "color": "rgba(203, 182, 255, 0.14)"
+        },
+        {
+          "name": "Glass tint",
+          "slug": "glass-tint",
+          "color": "rgba(38, 22, 62, 0.4)"
         }
       ],
       "gradients": [
         {
-          "name": "Primary Gradient",
-          "slug": "primary-gradient",
-          "gradient": "linear-gradient(0deg, var(--wp--preset--color--base) 97%, var(--wp--preset--color--base-light))"
+          "name": "Eclipse",
+          "slug": "eclipse",
+          "gradient": "linear-gradient(215deg, #FF9AD5 4%, #7C4DFF 46%, #2B1260 78%)"
         },
         {
-          "name": "Primary Gradient Hover",
-          "slug": "primary-gradient-hover",
-          "gradient": "linear-gradient(0deg, var(--wp--preset--color--base), var(--wp--preset--color--base-light))"
-        },
-        {
-          "name": "Hero Gradient",
-          "slug": "hero-gradient",
-          "gradient": "radial-gradient(at 22% 62%, rgb(126, 104, 222) 0px, transparent 50%), radial-gradient(at 90% 39%, rgb(167, 70, 246) 0px, transparent 50%), radial-gradient(at 74% 83%, rgb(68, 108, 218) 0px, transparent 50%), radial-gradient(at 14% 10%, rgb(255, 92, 220) 0px, transparent 50%), radial-gradient(at 57% 16%, rgb(219, 95, 247) 0px, transparent 50%), radial-gradient(at 2% 83%, rgb(255, 194, 148) 0px, transparent 50%)"
+          "name": "Glass sheen",
+          "slug": "glass-sheen",
+          "gradient": "linear-gradient(135deg, rgba(255, 255, 255, 0.13) 0%, rgba(255, 255, 255, 0.02) 42%, rgba(255, 255, 255, 0.08) 100%)"
         }
       ],
       "link": true,
-      "defaultPalette": true
+      "defaultPalette": false,
+      "defaultGradients": false
     },
     "typography": {
-      "fluid": true,
-      "customFontSize": true,
+      "fluid": false,
+      "customFontSize": false,
       "fontSizes": [
         {
-          "slug": "extra-small",
-          "size": "0.75rem",
-          "name": "Extra Small"
+          "name": "X-Small",
+          "slug": "x-small",
+          "size": "0.75rem"
         },
         {
+          "name": "Small",
           "slug": "small",
-          "size": "0.875rem",
-          "name": "Small"
+          "size": "0.875rem"
         },
         {
-          "slug": "normal",
-          "size": "1rem",
-          "name": "Normal"
+          "name": "Label",
+          "slug": "label",
+          "size": "0.9375rem"
         },
         {
+          "name": "Base",
+          "slug": "base",
+          "size": "1rem"
+        },
+        {
+          "name": "Medium",
           "slug": "medium",
-          "size": "1.125rem",
-          "name": "Medium"
+          "size": "1.25rem"
         },
         {
+          "name": "Large",
           "slug": "large",
-          "size": "1.5rem",
-          "name": "Large"
+          "size": "1.3125rem"
         },
         {
-          "slug": "extra-large",
-          "size": "2rem",
-          "name": "Extra Large"
+          "name": "X-Large",
+          "slug": "x-large",
+          "size": "1.625rem"
         },
         {
-          "slug": "xxl",
-          "size": "3rem",
-          "name": "XXL"
+          "name": "Logo",
+          "slug": "logo",
+          "size": "1.875rem"
         },
         {
-          "slug": "huge",
-          "size": "4rem",
-          "name": "Huge"
+          "name": "Menu",
+          "slug": "menu",
+          "size": "2.875rem"
         },
         {
-          "slug": "extra-huge",
-          "size": "5.5rem",
-          "name": "Extra Huge"
+          "name": "XX-Large",
+          "slug": "xx-large",
+          "size": "clamp(2.375rem, 5vw, 3.5rem)"
+        },
+        {
+          "name": "Giant",
+          "slug": "giant",
+          "size": "clamp(3.625rem, 15.5vw, 13.625rem)"
         }
       ],
       "fontFamilies": [
@@ -180,7 +196,8 @@
             }
           ]
         }
-      ]
+      ],
+      "defaultFontSizes": false
     },
     "spacing": {
       "margin": true,
@@ -190,17 +207,170 @@
         "px",
         "em",
         "rem",
-        "%"
+        "%",
+        "vw"
       ],
-      "customSpacingSize": true,
+      "customSpacingSize": false,
       "spacingScale": {
-        "steps": 7,
-        "mediumStep": 1.5
-      }
+        "steps": 0
+      },
+      "spacingSizes": [
+        {
+          "name": "2XS",
+          "slug": "10",
+          "size": "0.25rem"
+        },
+        {
+          "name": "XS",
+          "slug": "20",
+          "size": "0.5rem"
+        },
+        {
+          "name": "S",
+          "slug": "30",
+          "size": "0.75rem"
+        },
+        {
+          "name": "M",
+          "slug": "40",
+          "size": "1rem"
+        },
+        {
+          "name": "L",
+          "slug": "50",
+          "size": "1.5rem"
+        },
+        {
+          "name": "XL",
+          "slug": "60",
+          "size": "2rem"
+        },
+        {
+          "name": "2XL",
+          "slug": "70",
+          "size": "2.5rem"
+        },
+        {
+          "name": "3XL",
+          "slug": "80",
+          "size": "3.5rem"
+        },
+        {
+          "name": "4XL",
+          "slug": "90",
+          "size": "5rem"
+        }
+      ],
+      "defaultSpacingSizes": false
     },
     "layout": {
       "contentSize": "1200px",
       "wideSize": "1440px"
+    },
+    "shadow": {
+      "defaultPresets": false,
+      "presets": [
+        {
+          "name": "Glass",
+          "slug": "glass",
+          "shadow": "inset 0 1px 0 rgba(255, 255, 255, 0.34), inset 0 -1px 0 rgba(255, 255, 255, 0.1), inset 0 0 22px rgba(203, 182, 255, 0.07), 0 18px 44px rgba(3, 0, 10, 0.45)"
+        },
+        {
+          "name": "Button",
+          "slug": "button",
+          "shadow": "inset 0 1px 0 #fff, inset 0 -3px 8px rgba(124, 77, 255, 0.28), 0 8px 24px rgba(124, 77, 255, 0.28)"
+        },
+        {
+          "name": "Inset",
+          "slug": "inset",
+          "shadow": "inset 0 2px 6px rgba(0, 0, 0, 0.35)"
+        },
+        {
+          "name": "Eclipse cut",
+          "slug": "eclipse-cut",
+          "shadow": "0 0 50px 12px var(--wp--preset--color--base)"
+        },
+        {
+          "name": "Glow",
+          "slug": "glow",
+          "shadow": "0 0 14px var(--wp--preset--color--pink)"
+        }
+      ]
+    },
+    "custom": {
+      "glass": {
+        "blur": "18px",
+        "saturation": "180%",
+        "border": "rgba(255, 255, 255, 0.13)",
+        "chip": "rgba(255, 255, 255, 0.12)",
+        "track": "rgba(8, 3, 18, 0.38)",
+        "pill": "linear-gradient(160deg, rgba(255, 255, 255, 0.28), rgba(203, 182, 255, 0.12) 55%, rgba(255, 154, 213, 0.24))"
+      },
+      "radius": {
+        "pill": "999px",
+        "card": "2.25rem",
+        "card-sm": "1.875rem",
+        "panel": "2.125rem",
+        "bar": "2.75rem"
+      },
+      "easing": {
+        "out": "cubic-bezier(0.22, 1, 0.36, 1)",
+        "spring": "cubic-bezier(0.34, 1.5, 0.5, 1)"
+      },
+      "duration": {
+        "fast": "160ms",
+        "base": "280ms",
+        "slow": "520ms"
+      },
+      "zIndex": {
+        "sky": "-1",
+        "header": "50"
+      },
+      "border": {
+        "width": "1px",
+        "focus": "2px",
+        "focus-offset": "3px"
+      },
+      "size": {
+        "control": "2.75rem",
+        "field": "3rem",
+        "pill": "3.25rem",
+        "cta": "3.375rem",
+        "row": "2.875rem",
+        "menu-row": "4.75rem"
+      },
+      "icon": {
+        "sm": "16px",
+        "base": "18px",
+        "heart": "14px",
+        "dot": "12px"
+      },
+      "star": {
+        "sm": "3px",
+        "md": "4px",
+        "lg": "5px"
+      },
+      "eclipse": {
+        "hero": "432px",
+        "hero-sm": "240px",
+        "cta": "300px",
+        "cta-sm": "190px",
+        "menu": "460px"
+      },
+      "layout": {
+        "brand": "21.25rem",
+        "column": "13.75rem",
+        "measure": "21.25rem",
+        "pill-min": "6rem",
+        "sky": "35rem"
+      },
+      "footer": {
+        "overlap": "-0.115",
+        "overlap-sm": "-0.22"
+      },
+      "motion": {
+        "lift": "-0.125rem"
+      }
     }
   },
   "styles": {
@@ -209,40 +379,44 @@
       "background": "var(--wp--preset--color--base)"
     },
     "typography": {
-      "fontFamily": "var(--wp--preset--font-family--instrument-sans)"
+      "fontFamily": "var(--wp--preset--font-family--instrument-sans)",
+      "fontSize": "var(--wp--preset--font-size--base)",
+      "lineHeight": "1.65"
     },
     "blocks": {
       "core/button": {
         "color": {
-          "text": "var(--wp--preset--color--tertiery)",
-          "background": "rgba(0, 0, 0, 0.0)"
+          "text": "var(--wp--preset--color--ink)",
+          "background": "var(--wp--preset--color--button)"
         },
         "typography": {
           "fontWeight": "700",
-          "textTransform": "uppercase",
-          "letterSpacing": "0.1em",
-          "textAlign": "center",
-          "lineHeight": "3em"
-        },
-        "spacing": {
-          "margin": {
-            "top": "1em",
-            "left": "1em",
-            "bottom": "1em",
-            "right": "1em"
-          },
-          "padding": {
-            "top": "0",
-            "left": "0",
-            "bottom": "0",
-            "right": "0"
-          }
+          "fontSize": "var(--wp--preset--font-size--label)",
+          "lineHeight": "1"
         },
         "border": {
-          "radius": "0.5em",
-          "color": "var(--wp--preset--color--tertiery)",
-          "width": "0.3em",
-          "style": "solid"
+          "radius": "var(--wp--custom--radius--pill)"
+        },
+        "shadow": "var(--wp--preset--shadow--button)",
+        "spacing": {
+          "padding": {
+            "top": "var(--wp--preset--spacing--40)",
+            "bottom": "var(--wp--preset--spacing--40)",
+            "left": "var(--wp--preset--spacing--50)",
+            "right": "var(--wp--preset--spacing--50)"
+          }
+        }
+      },
+      "core/site-title": {
+        "typography": {
+          "fontSize": "var(--wp--preset--font-size--x-large)",
+          "letterSpacing": "-0.03em",
+          "lineHeight": "1"
+        }
+      },
+      "core/navigation": {
+        "typography": {
+          "fontSize": "var(--wp--preset--font-size--base)"
         }
       }
     },
@@ -250,8 +424,27 @@
       "link": {
         "color": {
           "text": "var(--wp--preset--color--contrast)"
+        },
+        ":hover": {
+          "color": {
+            "text": "var(--wp--preset--color--pink)"
+          }
+        },
+        "typography": {
+          "textDecoration": "none"
+        }
+      },
+      "heading": {
+        "typography": {
+          "fontFamily": "var(--wp--preset--font-family--bricolage-grotesque)",
+          "fontWeight": "800",
+          "lineHeight": "1",
+          "letterSpacing": "-0.035em"
         }
       }
+    },
+    "spacing": {
+      "blockGap": "var(--wp--preset--spacing--40)"
     }
   },
   "templateParts": [
@@ -264,6 +457,16 @@
       "name": "footer",
       "title": "Footer",
       "area": "footer"
+    },
+    {
+      "name": "mobile-menu",
+      "title": "Mobile menu",
+      "area": "navigation-overlay"
+    },
+    {
+      "name": "sky",
+      "title": "Sky decoration",
+      "area": "uncategorized"
     }
   ]
 }

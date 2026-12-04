@@ -1,0 +1,31 @@
+@use "abstracts" as *;
+
+.wp-block-button__link {
+
+	@include transition(transform, box-shadow);
+
+	&:hover {
+		transform: translateY(#{custom("motion--lift")});
+	}
+
+	// Forced colours drop backgrounds, so keep the button's edge visible.
+	@media (forced-colors: active) {
+		border: custom("border--width") solid ButtonText;
+	}
+}
+
+.wp-block-button.is-style-dm-glass .wp-block-button__link {
+
+	@include glass;
+
+	color: color("contrast");
+	font-weight: 600;
+}
+
+.wp-block-button.is-style-dm-arrow .wp-block-button__link {
+	display: inline-flex;
+	align-items: center;
+	gap: space("20");
+
+	@include icon-after("arrow-up-right");
+}

@@ -1,0 +1,22 @@
+@use "sass:map";
+
+$breakpoints: (
+	"md": 700px,
+	"lg": 900px,
+);
+
+// Styles for viewports at or above the breakpoint.
+@mixin up($name) {
+
+	@media (min-width: map.get($breakpoints, $name)) {
+		@content;
+	}
+}
+
+// Styles for viewports below the breakpoint.
+@mixin down($name) {
+
+	@media (max-width: map.get($breakpoints, $name) - 1px) {
+		@content;
+	}
+}
