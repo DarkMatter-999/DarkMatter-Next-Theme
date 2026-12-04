@@ -1,6 +1,6 @@
 @use "abstracts" as *;
 
-// Page-load and scroll-tied motion (design handoff cues 1, 2, 5, 6, 8 and 10).
+// Page-load and scroll-tied motion.
 // Everything here is switched off for visitors who ask for reduced motion, and
 // the scroll-tied parts only apply where the browser supports view timelines.
 
@@ -84,7 +84,7 @@
 		scroll-behavior: smooth;
 	}
 
-	// Cue 1: greeting and card fade up, the name grows heavier.
+	// Hero: the greeting and card fade up and the name grows heavier.
 	.dm-hero__hello {
 		animation: dm-up custom("duration--intro") ease both;
 	}
@@ -97,7 +97,7 @@
 		animation: dm-up custom("duration--intro") custom("delay--card") ease both;
 	}
 
-	// Cue 2: the eclipse drifts and the stars twinkle.
+	// The eclipse drifts and the stars twinkle.
 	.dm-sky .dm-eclipse {
 		animation: dm-drift custom("duration--drift") ease-in-out infinite alternate;
 	}
@@ -108,7 +108,7 @@
 
 	@supports (animation-timeline: view()) {
 
-		// Cue 5: the curve swells as the projects band enters.
+		// The projects band's curve swells as the band enters.
 		.wp-block-group.dm-projects::before {
 			transform-origin: bottom;
 			animation: dm-arc linear both;
@@ -116,10 +116,15 @@
 			animation-range: entry 0% cover 45%;
 		}
 
-		// Cues 6, 8 and 10: sections, cards and the footer name rise in turn.
+		// Sections, cards, writing rows and the footer name rise in as they enter.
 		.dm-section__head,
 		.dm-about__intro,
 		.wp-block-site-title.dm-giant {
+
+			@include rise;
+		}
+
+		.dm-rows > li {
 
 			@include rise;
 		}

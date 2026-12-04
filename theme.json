@@ -75,6 +75,16 @@
           "color": "#1B0D38"
         },
         {
+          "name": "Lifted plum",
+          "slug": "lifted",
+          "color": "#171026"
+        },
+        {
+          "name": "Line strong",
+          "slug": "line-strong",
+          "color": "rgba(203, 182, 255, 0.28)"
+        },
+        {
           "name": "Scrim",
           "slug": "scrim",
           "color": "rgba(10, 5, 18, 0.55)"
@@ -199,6 +209,15 @@
           "fluid": {
             "min": "1.25rem",
             "max": "1.5625rem"
+          }
+        },
+        {
+          "name": "Row title",
+          "slug": "row-title",
+          "size": "1.6875rem",
+          "fluid": {
+            "min": "1.125rem",
+            "max": "1.6875rem"
           }
         },
         {
@@ -389,6 +408,7 @@
         "border": "rgba(255, 255, 255, 0.13)",
         "chip": "rgba(255, 255, 255, 0.12)",
         "shine": "rgba(255, 255, 255, 0.16)",
+        "hover": "rgba(255, 255, 255, 0.07)",
         "track": "rgba(8, 3, 18, 0.38)",
         "pill": "linear-gradient(160deg, rgba(255, 255, 255, 0.28), rgba(203, 182, 255, 0.12) 55%, rgba(255, 154, 213, 0.24))"
       },
@@ -436,6 +456,8 @@
         "pill": "3.25rem",
         "cta": "3.375rem",
         "search": "3.5rem",
+        "post-row": "5.5rem",
+        "post-row-sm": "4.75rem",
         "row": "2.875rem",
         "menu-row": "4.75rem"
       },
@@ -471,7 +493,7 @@
         "sky-stage": "45rem",
         "hero": "48.75rem",
         "hero-card": "58.75rem",
-        "projects": "68.75rem",
+        "section": "68.75rem",
         "about": "72.75rem",
         "intro": "47.5rem",
         "header": "6.125rem",

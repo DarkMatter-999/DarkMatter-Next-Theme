@@ -28,8 +28,8 @@
 <!-- /wp:buttons --></div>
 <!-- /wp:group -->
 
-<!-- wp:paragraph {"className":"dm-hero__cue"} -->
-<p class="dm-hero__cue"><a href="#projects">See my work</a></p>
+<!-- wp:paragraph {"className":"dm-hero__scroll"} -->
+<p class="dm-hero__scroll"><a href="#projects">See my work</a></p>
 <!-- /wp:paragraph --></section>
 <!-- /wp:group -->
 
@@ -46,7 +46,7 @@
 <!-- /wp:buttons --></div>
 <!-- /wp:group -->
 
-<!-- wp:query {"queryId":1,"query":{"perPage":4,"pages":0,"offset":0,"postType":"post","order":"desc","orderBy":"date","inherit":false},"className":"dm-projects__query"} -->
+<!-- wp:query {"queryId":1,"query":{"perPage":4,"pages":0,"offset":0,"postType":"post","order":"desc","orderBy":"date","inherit":false,"sticky":"exclude"},"className":"dm-projects__query"} -->
 <div class="wp-block-query dm-projects__query"><!-- wp:post-template {"className":"dm-cards","layout":{"type":"grid","columnCount":2}} -->
 <!-- wp:group {"className":"is-style-dm-glass dm-card"} -->
 <div class="wp-block-group is-style-dm-glass dm-card"><!-- wp:post-featured-image {"isLink":false,"aspectRatio":"16/9","scale":"cover","className":"dm-card__art"} /-->
@@ -147,6 +147,40 @@
 <!-- /wp:paragraph --></div>
 <!-- /wp:group --></div>
 <!-- /wp:group --></section>
+<!-- /wp:group -->
+
+<!-- wp:group {"tagName":"section","align":"full","className":"dm-section dm-writing"} -->
+<section class="wp-block-group alignfull dm-section dm-writing"><!-- wp:group {"className":"dm-section__head","layout":{"type":"flex","flexWrap":"wrap","justifyContent":"space-between","verticalAlignment":"bottom"}} -->
+<div class="wp-block-group dm-section__head is-content-justification-space-between is-layout-flex wp-block-group-is-layout-flex is-vertically-aligned-bottom"><!-- wp:heading {"className":"dm-section__title"} -->
+<h2 class="wp-block-heading dm-section__title">Latest <strong>writing</strong></h2>
+<!-- /wp:heading -->
+
+<!-- wp:buttons -->
+<div class="wp-block-buttons is-layout-flex wp-block-buttons-is-layout-flex"><!-- wp:button {"className":"is-style-dm-glass has-arrow"} -->
+<div class="wp-block-button is-style-dm-glass has-arrow"><a class="wp-block-button__link wp-element-button" href="/blog/">Read the blog</a></div>
+<!-- /wp:button --></div>
+<!-- /wp:buttons --></div>
+<!-- /wp:group -->
+
+<!-- wp:query {"queryId":2,"query":{"perPage":5,"pages":0,"offset":0,"postType":"post","order":"desc","orderBy":"date","inherit":false,"sticky":"exclude"},"className":"dm-writing__query"} -->
+<div class="wp-block-query dm-writing__query"><!-- wp:post-template {"className":"dm-rows"} -->
+<!-- wp:group {"className":"dm-row","layout":{"type":"flex","flexWrap":"nowrap"}} -->
+<div class="wp-block-group dm-row is-nowrap is-layout-flex wp-block-group-is-layout-flex"><!-- wp:group {"className":"dm-row__text"} -->
+<div class="wp-block-group dm-row__text"><!-- wp:post-title {"level":3,"isLink":true,"className":"dm-row__title"} /-->
+
+<!-- wp:post-excerpt {"excerptLength":18,"moreText":"","className":"dm-row__excerpt"} /--></div>
+<!-- /wp:group -->
+
+<!-- wp:post-terms {"term":"category","separator":"","className":"dm-row__tag"} /--></div>
+<!-- /wp:group -->
+<!-- /wp:post-template -->
+
+<!-- wp:query-no-results -->
+<!-- wp:paragraph {"className":"dm-writing__empty"} -->
+<p class="dm-writing__empty">Nothing published yet.</p>
+<!-- /wp:paragraph -->
+<!-- /wp:query-no-results --></div>
+<!-- /wp:query --></section>
 <!-- /wp:group --></main>
 <!-- /wp:group -->
 

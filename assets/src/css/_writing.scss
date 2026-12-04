@@ -1,0 +1,155 @@
+@use "abstracts" as *;
+
+// "Latest writing": a lifted band with a list of the newest posts. A row's
+// excerpt opens on hover or keyboard focus without moving the other rows.
+
+.wp-block-group.dm-writing {
+	background: color("lifted");
+
+	@include down(md) {
+		padding-block: space("80");
+	}
+
+	> * {
+		max-width: custom("layout--section");
+		margin-inline: auto;
+	}
+}
+
+.wp-block-post-template.dm-rows {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+
+	> li {
+		margin: 0;
+	}
+}
+
+.wp-block-group.dm-row {
+	position: relative;
+	align-items: center;
+	gap: space("40");
+	min-height: custom("size--post-row");
+	padding: 0 space("50");
+	border-bottom: custom("border--width") solid color("line");
+	border-radius: custom("radius--row");
+
+	@include transition(background-color);
+	@include icon-after("arrow-up-right");
+
+	&::after {
+		color: color("pink");
+		transition: translate custom("duration--base") ease;
+	}
+
+	&:hover,
+	&:focus-within {
+		background: custom("glass--hover");
+	}
+
+	&:hover::after {
+		translate: custom("motion--nudge") custom("motion--nudge-up");
+	}
+
+	@include down(md) {
+		min-height: custom("size--post-row-sm");
+		padding: space("30") space("20");
+	}
+
+	> * {
+		margin: 0;
+	}
+}
+
+.wp-block-group.dm-row__text {
+	display: flex;
+	flex: 1;
+	flex-direction: column;
+	min-width: 0;
+
+	> * {
+		margin: 0;
+	}
+}
+
+.wp-block-post-title.dm-row__title {
+
+	@include text-row;
+
+	font-size: font-size("row-title");
+	line-height: 1.25;
+
+	a {
+		color: color("contrast");
+		text-decoration: none;
+
+		// The whole row is the link.
+		&::before {
+			content: "";
+			position: absolute;
+			inset: 0;
+		}
+
+		&:focus-visible {
+			outline: none;
+		}
+	}
+}
+
+// One line of excerpt that grows from nothing, so the other rows stay put.
+.wp-block-post-excerpt.dm-row__excerpt {
+	display: grid;
+	grid-template-rows: 0fr;
+	color: color("contrast-muted");
+	font-size: font-size("label");
+	line-height: 1.45;
+	opacity: 0;
+	transition:
+		grid-template-rows custom("duration--base") ease,
+		opacity custom("duration--base") ease;
+
+	.wp-block-post-excerpt__excerpt {
+		min-height: 0;
+		margin: 0;
+		overflow: hidden;
+		text-overflow: ellipsis;
+		white-space: nowrap;
+	}
+
+	.dm-row:is(:hover, :focus-within) & {
+		grid-template-rows: 1fr;
+		opacity: 1;
+	}
+
+	// Touch screens and phones show titles only.
+	@media (hover: none) {
+		display: none;
+	}
+}
+
+// The first category, as a pill; a post's other categories stay out of the row.
+.dm-row__tag {
+	padding: space("10") space("40");
+	border: custom("border--width") solid color("line-strong");
+	border-radius: custom("radius--pill");
+	color: color("contrast-muted");
+	font-size: font-size("small");
+
+	a {
+		color: inherit;
+		text-decoration: none;
+	}
+
+	:is(a:not(:first-of-type), .wp-block-post-terms__separator) {
+		display: none;
+	}
+
+	@include down(md) {
+		display: none;
+	}
+}
+
+.dm-writing__empty {
+	color: color("contrast-muted");
+}

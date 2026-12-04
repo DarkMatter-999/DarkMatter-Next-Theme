@@ -47,6 +47,14 @@
 	letter-spacing: -0.02em;
 }
 
+// Titles in the writing list.
+@mixin text-row {
+
+	@include variable-font(600, 92, 32);
+
+	letter-spacing: -0.015em;
+}
+
 // Mobile menu links: bold for the current page, thin for the rest.
 @mixin text-menu {
 
