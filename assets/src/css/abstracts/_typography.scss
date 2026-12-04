@@ -2,9 +2,15 @@
 // axes. Components never write font-variation-settings; they include one of the
 // text-style mixins below.
 
+// The three axes alone, for keyframes that animate the weight.
+@mixin axes($wght, $wdth: 100, $opsz: 48) {
+	font-variation-settings: "wght" $wght, "wdth" $wdth, "opsz" $opsz;
+}
+
 @mixin variable-font($wght, $wdth: 100, $opsz: 48) {
 	font-family: var(--wp--preset--font-family--bricolage-grotesque);
-	font-variation-settings: "wght" $wght, "wdth" $wdth, "opsz" $opsz;
+
+	@include axes($wght, $wdth, $opsz);
 }
 
 @mixin text-logo {
@@ -31,6 +37,14 @@
 @mixin text-title {
 
 	@include variable-font(450, 90, 24);
+}
+
+// Card and skill titles.
+@mixin text-card {
+
+	@include variable-font(750, 95, 36);
+
+	letter-spacing: -0.02em;
 }
 
 // Mobile menu links: bold for the current page, thin for the rest.

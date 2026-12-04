@@ -60,7 +60,6 @@ $stars: (
 .dm-star {
 	position: absolute;
 	border-radius: 50%;
-	animation: dm-twinkle 4s ease-in-out 2;
 
 	@each $index, $star in $stars {
 		&--#{$index} {
@@ -69,14 +68,6 @@ $stars: (
 			width: custom("star--#{list.nth($star, 3)}");
 			height: custom("star--#{list.nth($star, 3)}");
 			background: color(list.nth($star, 4));
-			animation-delay: #{$index * 0.6}s;
 		}
-	}
-}
-
-@keyframes dm-twinkle {
-
-	50% {
-		opacity: 0.25;
 	}
 }

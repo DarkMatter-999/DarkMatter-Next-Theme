@@ -22,10 +22,20 @@
 	font-weight: 600;
 }
 
-.wp-block-button.is-style-dm-arrow .wp-block-button__link {
+.wp-block-button:is(.is-style-dm-arrow, .has-arrow) .wp-block-button__link {
 	display: inline-flex;
 	align-items: center;
 	gap: space("20");
 
 	@include icon-after("arrow-up-right");
+}
+
+// The arrow nudges up and right when its button is hovered.
+.wp-block-button:is(.is-style-dm-arrow, .has-arrow) .wp-block-button__link::after {
+
+	@include transition(translate);
+}
+
+.wp-block-button:is(.is-style-dm-arrow, .has-arrow) .wp-block-button__link:hover::after {
+	translate: custom("motion--nudge") custom("motion--nudge-up");
 }

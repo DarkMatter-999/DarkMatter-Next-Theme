@@ -1,5 +1,6 @@
 import type { Component } from './components/Component';
 import { GiantName } from './components/GiantName';
+import { Marquee } from './components/Marquee';
 import { NavPill } from './components/NavPill';
 import { SearchDialog } from './components/SearchDialog';
 import { StickyHeader } from './components/StickyHeader';
@@ -12,6 +13,7 @@ const COMPONENTS: ReadonlyArray<readonly [string, ComponentConstructor]> = [
 	['.dm-header .dm-nav', NavPill],
 	['.dm-search-dialog', SearchDialog],
 	['.dm-giant', GiantName],
+	['.dm-marquee__list', Marquee],
 ];
 
 function boot(): void {

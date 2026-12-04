@@ -1,0 +1,160 @@
+@use "abstracts" as *;
+
+// Page-load and scroll-tied motion (design handoff cues 1, 2, 5, 6, 8 and 10).
+// Everything here is switched off for visitors who ask for reduced motion, and
+// the scroll-tied parts only apply where the browser supports view timelines.
+
+@keyframes dm-up {
+
+	from {
+		opacity: 0;
+		translate: 0 custom("motion--intro-rise");
+	}
+}
+
+@keyframes dm-weigh {
+
+	from {
+
+		@include axes(200, 75, 96);
+	}
+
+	to {
+
+		@include axes(800, 100, 96);
+	}
+}
+
+@keyframes dm-drift {
+
+	from {
+		transform: custom("motion--drift-from");
+	}
+
+	to {
+		transform: custom("motion--drift-to");
+	}
+}
+
+@keyframes dm-twinkle {
+
+	from {
+		opacity: 0.25;
+	}
+
+	to {
+		opacity: 1;
+	}
+}
+
+@keyframes dm-rise {
+
+	from {
+		opacity: 0;
+		translate: 0 custom("motion--rise");
+	}
+
+	to {
+		opacity: 1;
+		translate: 0 0;
+	}
+}
+
+@keyframes dm-arc {
+
+	from {
+		scale: 1 0.15;
+	}
+
+	to {
+		scale: 1 1;
+	}
+}
+
+// Fades and lifts an element as it enters the viewport.
+@mixin rise($from: 5%, $to: 70%) {
+	animation: dm-rise linear both;
+	animation-timeline: view();
+	animation-range: entry $from entry $to;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+
+	html {
+		scroll-behavior: smooth;
+	}
+
+	// Cue 1: greeting and card fade up, the name grows heavier.
+	.dm-hero__hello {
+		animation: dm-up custom("duration--intro") ease both;
+	}
+
+	.wp-block-site-title.dm-hero__name {
+		animation: dm-weigh custom("duration--weigh") custom("delay--name") custom("easing--weigh") both;
+	}
+
+	.wp-block-group.dm-hero__card {
+		animation: dm-up custom("duration--intro") custom("delay--card") ease both;
+	}
+
+	// Cue 2: the eclipse drifts and the stars twinkle.
+	.dm-sky .dm-eclipse {
+		animation: dm-drift custom("duration--drift") ease-in-out infinite alternate;
+	}
+
+	.dm-star {
+		animation: dm-twinkle custom("duration--twinkle") ease-in-out infinite alternate;
+	}
+
+	@supports (animation-timeline: view()) {
+
+		// Cue 5: the curve swells as the projects band enters.
+		.wp-block-group.dm-projects::before {
+			transform-origin: bottom;
+			animation: dm-arc linear both;
+			animation-timeline: view();
+			animation-range: entry 0% cover 45%;
+		}
+
+		// Cues 6, 8 and 10: sections, cards and the footer name rise in turn.
+		.dm-section__head,
+		.dm-about__intro,
+		.wp-block-site-title.dm-giant {
+
+			@include rise;
+		}
+
+		.dm-cards > li:nth-child(1),
+		.dm-skills > :nth-child(1) {
+
+			@include rise;
+		}
+
+		.dm-cards > li:nth-child(2),
+		.dm-skills > :nth-child(2) {
+
+			@include rise(12%, 80%);
+		}
+
+		.dm-cards > li:nth-child(3),
+		.dm-skills > :nth-child(3) {
+
+			@include rise(20%, 90%);
+		}
+
+		.dm-cards > li:nth-child(4) {
+
+			@include rise(28%, 100%);
+		}
+	}
+}
+
+// Hover movement stays still too.
+@media (prefers-reduced-motion: reduce) {
+
+	.wp-block-button__link:hover,
+	.wp-block-group.dm-card:hover {
+		translate: none;
+		transform: none;
+	}
+}

@@ -3,6 +3,7 @@
 // templates/front-page.html: greeting, name and the intro card.
 
 .wp-block-group.dm-hero {
+	position: relative;
 	align-items: center;
 	justify-content: center;
 	gap: space("80");
@@ -131,5 +132,55 @@
 		@include up(md) {
 			display: none;
 		}
+	}
+}
+
+// "See my work": a link to the projects section with a bobbing arrow.
+.dm-hero__cue {
+	position: absolute;
+	bottom: space("80");
+	left: 50%;
+	margin: 0;
+	translate: -50% 0;
+
+	@include down(md) {
+		position: static;
+		align-self: center;
+		translate: none;
+	}
+
+	a {
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		gap: space("10");
+		min-height: custom("size--control");
+		color: color("contrast-muted");
+		font-size: font-size("small");
+		text-decoration: none;
+
+		@include transition(color);
+
+		&:hover {
+			color: color("pink");
+		}
+
+		@include icon-after("arrow-down", custom("icon--base"));
+
+		&::after {
+			color: color("pink");
+			animation: dm-bob custom("duration--bob") ease-in-out infinite;
+
+			@media (prefers-reduced-motion: reduce) {
+				animation: none;
+			}
+		}
+	}
+}
+
+@keyframes dm-bob {
+
+	50% {
+		translate: 0 custom("motion--bob");
 	}
 }

@@ -70,6 +70,11 @@
           "color": "rgba(38, 22, 62, 0.4)"
         },
         {
+          "name": "Plum",
+          "slug": "plum",
+          "color": "#1B0D38"
+        },
+        {
           "name": "Scrim",
           "slug": "scrim",
           "color": "rgba(10, 5, 18, 0.55)"
@@ -172,6 +177,38 @@
           "name": "XX-Large",
           "slug": "xx-large",
           "size": "clamp(2.375rem, 5vw, 3.5rem)"
+        },
+        {
+          "name": "Section title",
+          "slug": "section-title",
+          "size": "clamp(2.5rem, 4.4vw, 3.875rem)"
+        },
+        {
+          "name": "Intro",
+          "slug": "intro",
+          "size": "1.375rem",
+          "fluid": {
+            "min": "1.125rem",
+            "max": "1.375rem"
+          }
+        },
+        {
+          "name": "Card title",
+          "slug": "card-title",
+          "size": "1.5625rem",
+          "fluid": {
+            "min": "1.25rem",
+            "max": "1.5625rem"
+          }
+        },
+        {
+          "name": "Marquee",
+          "slug": "marquee",
+          "size": "6rem",
+          "fluid": {
+            "min": "3.375rem",
+            "max": "6rem"
+          }
         },
         {
           "name": "Hero hello",
@@ -302,6 +339,11 @@
           "name": "4XL",
           "slug": "90",
           "size": "5rem"
+        },
+        {
+          "name": "5XL",
+          "slug": "100",
+          "size": "6rem"
         }
       ],
       "defaultSpacingSizes": false
@@ -346,6 +388,7 @@
         "saturation": "180%",
         "border": "rgba(255, 255, 255, 0.13)",
         "chip": "rgba(255, 255, 255, 0.12)",
+        "shine": "rgba(255, 255, 255, 0.16)",
         "track": "rgba(8, 3, 18, 0.38)",
         "pill": "linear-gradient(160deg, rgba(255, 255, 255, 0.28), rgba(203, 182, 255, 0.12) 55%, rgba(255, 154, 213, 0.24))"
       },
@@ -360,12 +403,20 @@
       },
       "easing": {
         "out": "cubic-bezier(0.22, 1, 0.36, 1)",
-        "spring": "cubic-bezier(0.34, 1.5, 0.5, 1)"
+        "spring": "cubic-bezier(0.34, 1.5, 0.5, 1)",
+        "weigh": "cubic-bezier(0.2, 0.8, 0.2, 1)"
       },
       "duration": {
         "fast": "160ms",
         "base": "280ms",
-        "slow": "520ms"
+        "slow": "520ms",
+        "shine": "700ms",
+        "marquee": "28s",
+        "intro": "700ms",
+        "weigh": "1100ms",
+        "drift": "14s",
+        "twinkle": "3600ms",
+        "bob": "1.8s"
       },
       "zIndex": {
         "sky": "-1",
@@ -419,7 +470,12 @@
         "search-top": "7.375rem",
         "sky-stage": "45rem",
         "hero": "48.75rem",
-        "hero-card": "58.75rem"
+        "hero-card": "58.75rem",
+        "projects": "68.75rem",
+        "about": "72.75rem",
+        "intro": "47.5rem",
+        "header": "6.125rem",
+        "header-compact": "66.25rem"
       },
       "footer": {
         "overlap": "-0.115",
@@ -428,8 +484,27 @@
       "search": {
         "blur": "10px"
       },
+      "delay": {
+        "name": "120ms",
+        "card": "500ms"
+      },
+      "curve": {
+        "height": "130px",
+        "rise": "64px",
+        "height-sm": "70px",
+        "rise-sm": "34px"
+      },
       "motion": {
-        "lift": "-0.125rem"
+        "lift": "-0.125rem",
+        "lift-lg": "-0.375rem",
+        "zoom": "1.06",
+        "nudge": "0.1875rem",
+        "rise": "3rem",
+        "intro-rise": "1.5rem",
+        "drift-from": "rotate(-5deg)",
+        "drift-to": "translate(-18px, 22px) rotate(7deg)",
+        "bob": "0.4375rem",
+        "nudge-up": "-0.1875rem"
       }
     }
   },

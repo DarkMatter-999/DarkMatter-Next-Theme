@@ -42,8 +42,8 @@
 		gap: space("30");
 
 		.is-scrolled & {
-			max-width: calc(var(--wp--style--global--content-size) - 2 * #{space("90")});
-			padding-block: space("20");
+			max-width: custom("layout--header-compact");
+			padding: space("20") space("20") space("20") space("50");
 		}
 	}
 }

@@ -1,0 +1,41 @@
+@use "abstracts" as *;
+
+// Shared by the homepage sections (templates/front-page.html): the full-width
+// band, its inner column and the thin-and-bold heading.
+
+.wp-block-group.dm-section {
+	position: relative;
+	display: flex;
+	flex-direction: column;
+	gap: space("50");
+	padding: space("100") space("60");
+
+	@include down(md) {
+		padding: space("80") space("40");
+	}
+
+	> * {
+		box-sizing: border-box;
+		width: 100%;
+		margin: 0;
+	}
+}
+
+.wp-block-group.dm-section__head {
+	align-items: flex-end;
+	gap: space("40");
+}
+
+.wp-block-heading.dm-section__title {
+
+	@include text-display-thin;
+
+	margin: 0;
+	font-size: font-size("section-title");
+	line-height: 1;
+
+	strong {
+
+		@include text-display;
+	}
+}

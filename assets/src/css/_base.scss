@@ -5,6 +5,31 @@ html {
 	scroll-padding-top: space("90");
 }
 
+// Gentle snapping to the hero and projects sections, for a mouse on a large screen.
+@include up(xl) {
+
+	@media (pointer: fine) {
+
+		html:has(.dm-projects) {
+			scroll-snap-type: y proximity;
+		}
+
+		.dm-hero,
+		.dm-projects {
+			scroll-snap-align: start;
+			scroll-margin-top: custom("layout--header");
+		}
+
+		.wp-block-group.dm-hero {
+			min-height: calc(100svh - #{custom("layout--header")});
+		}
+
+		.wp-block-group.dm-projects {
+			min-height: 100svh;
+		}
+	}
+}
+
 .wp-site-blocks {
 	position: relative;
 	isolation: isolate;

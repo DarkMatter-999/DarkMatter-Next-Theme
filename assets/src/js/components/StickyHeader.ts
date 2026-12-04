@@ -1,6 +1,6 @@
 import { Component } from './Component';
 
-const SCROLL_THRESHOLD = 24;
+const SCROLL_THRESHOLD = 200;
 
 /** Toggles `is-scrolled` on the header so CSS can tighten it after the page scrolls. */
 export class StickyHeader extends Component {

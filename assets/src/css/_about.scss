@@ -1,0 +1,127 @@
+@use "abstracts" as *;
+
+// "What I do": intro, drifting language strip and skill cards.
+
+.wp-block-group.dm-about {
+	gap: space("80");
+	padding-inline: 0;
+	overflow: clip;
+
+	@include down(md) {
+		gap: space("70");
+		padding-block: space("80");
+	}
+}
+
+.wp-block-group.dm-about__intro,
+.wp-block-group.dm-skills {
+	max-width: custom("layout--about");
+	margin-inline: auto;
+	padding-inline: space("60");
+
+	@include down(md) {
+		padding-inline: space("40");
+	}
+}
+
+.wp-block-group.dm-about__intro {
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+	gap: space("40");
+
+	> * {
+		margin: 0;
+	}
+}
+
+.dm-about__lead {
+	max-width: custom("layout--intro");
+	font-size: font-size("intro");
+	line-height: 1.55;
+}
+
+// Language strip. The list is duplicated by Marquee.ts so it can loop without a gap.
+.wp-block-group.dm-marquee {
+	overflow: clip;
+	color: color("lilac");
+	font-size: font-size("marquee");
+	line-height: 1.25;
+	white-space: nowrap;
+}
+
+.wp-block-list.dm-marquee__list {
+	display: flex;
+	width: max-content;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+
+	&.is-running {
+		animation: dm-marquee custom("duration--marquee") linear infinite;
+
+		&:hover {
+			animation-play-state: paused;
+		}
+	}
+
+	li {
+		padding-inline-end: space("70");
+
+		&::after {
+			content: "·";
+			padding-inline-start: space("70");
+			color: color("pink");
+		}
+
+		&:nth-child(odd) {
+
+			@include text-display;
+		}
+
+		&:nth-child(even) {
+
+			@include text-display-thin;
+		}
+	}
+}
+
+@keyframes dm-marquee {
+
+	to {
+		translate: -50% 0;
+	}
+}
+
+.wp-block-group.dm-skills {
+	gap: space("40");
+
+	@include down(md) {
+		grid-template-columns: 1fr;
+	}
+}
+
+.wp-block-group.dm-skill {
+	display: flex;
+	flex-direction: column;
+	gap: space("30");
+	padding: space("50");
+	border-radius: custom("radius--card-sm");
+
+	> * {
+		margin: 0;
+	}
+
+	p {
+		color: color("contrast-muted");
+		font-size: font-size("label");
+		line-height: 1.6;
+	}
+}
+
+.wp-block-heading.dm-skill__title {
+
+	@include text-card;
+
+	font-size: font-size("card-title");
+}
