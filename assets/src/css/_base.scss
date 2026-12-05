@@ -1,24 +1,25 @@
 @use "abstracts" as *;
 
+// Thin lilac scrollbars on a clear track, on the page and every scrolling panel.
+* {
+	scrollbar-width: thin;
+	scrollbar-color: color-mix(in srgb, #{color("lilac")} 40%, transparent) transparent;
+}
+
+::selection {
+	background: color("pink");
+	color: color("ink");
+}
+
 html {
 	// Keep anchored content clear of the sticky header.
 	scroll-padding-top: calc(#{space("90")} + var(--wp-admin--admin-bar--height, 0px));
 }
 
-// Gentle snapping to the hero and projects sections, for a mouse on a large screen.
+// On a large screen with a mouse, the hero and the projects section each fill the window.
 @include up(xl) {
 
 	@media (pointer: fine) {
-
-		html:has(.dm-projects) {
-			scroll-snap-type: y proximity;
-		}
-
-		.dm-hero,
-		.dm-projects {
-			scroll-snap-align: start;
-			scroll-margin-top: custom("layout--header");
-		}
 
 		.wp-block-group.dm-hero {
 			min-height: calc(100svh - #{custom("layout--header")});

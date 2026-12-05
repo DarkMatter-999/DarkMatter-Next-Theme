@@ -39,20 +39,26 @@ $stars: (
 .home .dm-sky {
 	height: custom("layout--sky-stage");
 
+	// The eclipse grows past the bottom edge as the page scrolls; only the sides are clipped.
+	overflow-x: clip;
+	overflow-y: visible;
+
 	.dm-eclipse {
 		top: 10%;
 		right: auto;
 		left: 50%;
 		width: custom("eclipse--stage");
 		height: custom("eclipse--stage");
-		translate: -40% 0;
+
+		// Centred with a margin so `translate` stays free for the scroll parallax.
+		margin-left: calc(#{custom("eclipse--stage")} * -0.4);
 
 		@include down(lg) {
 			top: 12%;
 			left: 18%;
 			width: custom("eclipse--stage-sm");
 			height: custom("eclipse--stage-sm");
-			translate: none;
+			margin-left: 0;
 		}
 	}
 }

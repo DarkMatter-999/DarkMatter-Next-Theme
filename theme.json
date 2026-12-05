@@ -507,6 +507,7 @@
         "weigh": "1100ms",
         "year": "1200ms",
         "drift": "14s",
+        "eclipse": "1600ms",
         "turn": "18s",
         "twinkle": "3600ms",
         "bob": "1.8s"
@@ -630,6 +631,11 @@
         "intro-rise": "1.5rem",
         "drift-from": "rotate(-5deg)",
         "drift-to": "translate(-18px, 22px) rotate(7deg)",
+        "eclipse-turn": "-16deg",
+        "eclipse-zoom": "1.08",
+        "eclipse-zoom-scroll": "1.45",
+        "eclipse-shift": "10rem",
+        "eclipse-range": "90vh",
         "bob": "0.4375rem",
         "nudge-up": "-0.1875rem",
         "settle": "1.14"

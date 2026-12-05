@@ -62,6 +62,27 @@
 	}
 }
 
+// Two multipliers for the front page eclipse's `scale`: one follows the scroll, one the hover.
+@property --dm-eclipse-zoom {
+	syntax: "<number>";
+	inherits: false;
+	initial-value: 1;
+}
+
+@property --dm-eclipse-hover {
+	syntax: "<number>";
+	inherits: false;
+	initial-value: 1;
+}
+
+@keyframes dm-eclipse-scroll {
+
+	to {
+		translate: 0 custom("motion--eclipse-shift");
+		--dm-eclipse-zoom: #{custom("motion--eclipse-zoom-scroll")};
+	}
+}
+
 @keyframes dm-turn {
 
 	to {
@@ -219,6 +240,18 @@
 	// The eclipse drifts and the stars twinkle.
 	.dm-sky .dm-eclipse {
 		animation: dm-drift custom("duration--drift") ease-in-out infinite alternate;
+		scale: calc(var(--dm-eclipse-zoom) * var(--dm-eclipse-hover));
+		transition:
+			rotate custom("duration--eclipse") custom("easing--spring"),
+			--dm-eclipse-hover custom("duration--eclipse") custom("easing--spring");
+	}
+
+	// Front page only: the eclipse turns and swells a little while the hero name is hovered.
+	// `rotate` and `scale` are separate from the drift's `transform`, so they add up.
+	body:has(.dm-hero__name:hover) .dm-sky .dm-eclipse {
+		--dm-eclipse-hover: #{custom("motion--eclipse-zoom")};
+
+		rotate: custom("motion--eclipse-turn");
 	}
 
 	.dm-star {
@@ -226,6 +259,15 @@
 	}
 
 	@supports (animation-timeline: view()) {
+
+		// Front page: scrolling down zooms the eclipse in and moves it slower than the page.
+		.home .dm-sky .dm-eclipse {
+			animation:
+				dm-drift custom("duration--drift") ease-in-out infinite alternate,
+				dm-eclipse-scroll linear both;
+			animation-timeline: auto, scroll(root);
+			animation-range: normal, 0 #{custom("motion--eclipse-range")};
+		}
 
 		// The projects band's curve swells as the band enters.
 		.wp-block-group.dm-projects::before {

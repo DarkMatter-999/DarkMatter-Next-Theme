@@ -34,12 +34,24 @@ export class NavPill extends Component {
 		});
 		this.listen(window, 'resize', this.settle);
 
-		this.settle();
+		// Place the pill without sliding it in from the full width, and again once
+		// the fonts have loaded and the links have their final widths.
+		this.place();
+		void document.fonts?.ready.then(() => this.place());
 	}
 
 	override destroy(): void {
 		super.destroy();
 		this.pill.remove();
+	}
+
+	/** Puts the pill over the current link at once; it only fades in. */
+	private place(): void {
+		this.pill.classList.add('is-placing');
+		void this.pill.offsetWidth;
+		this.settle();
+		void this.pill.offsetWidth;
+		this.pill.classList.remove('is-placing');
 	}
 
 	private readonly settle = (): void => {

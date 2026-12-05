@@ -178,6 +178,11 @@
 			right custom("duration--slow") custom("easing--spring"),
 			opacity custom("duration--fast") ease;
 	}
+
+	// First placement: the edges jump into place and only the opacity eases in.
+	&.is-placing {
+		transition: opacity custom("duration--slow") ease;
+	}
 }
 
 // Search: core Search block (button only) as a glass pill with a key hint.
