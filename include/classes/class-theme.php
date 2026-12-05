@@ -32,6 +32,7 @@ class Theme {
 		Glass_Settings::get_instance();
 		Icons::get_instance();
 		Nav_Current::get_instance();
+		Search_Results::get_instance();
 		Svg_Support::get_instance();
 		Year_Groups::get_instance();
 	}

@@ -1,0 +1,87 @@
+<!-- wp:template-part {"slug":"sky","tagName":"div"} /-->
+
+<!-- wp:template-part {"slug":"header","tagName":"header","className":"dm-header-part"} /-->
+
+<!-- wp:group {"tagName":"main","className":"dm-archive dm-find","layout":{"type":"default"}} -->
+<main class="wp-block-group dm-archive dm-find"><!-- wp:group {"className":"dm-archive__head"} -->
+<div class="wp-block-group dm-archive__head"><!-- wp:query-title {"type":"search","level":1,"className":"dm-find__title"} /-->
+
+<!-- wp:search {"label":"Search","showLabel":false,"placeholder":"Search posts and projects","buttonText":"Search","buttonPosition":"button-inside","className":"dm-find__field"} /--></div>
+<!-- /wp:group -->
+
+<!-- wp:query {"queryId":6,"query":{"perPage":10,"pages":0,"offset":0,"postType":"post","order":"desc","orderBy":"date","inherit":true},"className":"dm-archive__body dm-archive__query"} -->
+<div class="wp-block-query dm-archive__body dm-archive__query"><!-- wp:group {"className":"dm-archive__bar","layout":{"type":"flex","flexWrap":"wrap","justifyContent":"space-between","verticalAlignment":"center"}} -->
+<div class="wp-block-group dm-archive__bar is-content-justification-space-between is-layout-flex wp-block-group-is-layout-flex is-vertically-aligned-center"><!-- wp:navigation {"overlayMenu":"never","ariaLabel":"Filter","className":"dm-switch dm-filters","layout":{"type":"flex","setCascadingProperties":true}} -->
+<!-- wp:navigation-link {"label":"All","url":"/","kind":"custom","isTopLevelLink":true} /-->
+
+<!-- wp:navigation-link {"label":"Blog","url":"/?post_type=post","kind":"custom","isTopLevelLink":true} /-->
+
+<!-- wp:navigation-link {"label":"Projects","url":"/?category_name=projects","kind":"custom","isTopLevelLink":true} /-->
+<!-- /wp:navigation -->
+
+<!-- wp:query-total {"displayType":"total-results","className":"dm-find__count"} /--></div>
+<!-- /wp:group -->
+
+<!-- wp:post-template {"className":"dm-results"} -->
+<!-- wp:group {"className":"dm-arow","layout":{"type":"flex","flexWrap":"nowrap"}} -->
+<div class="wp-block-group dm-arow is-nowrap is-layout-flex wp-block-group-is-layout-flex"><!-- wp:post-featured-image {"isLink":false,"aspectRatio":"16/9","scale":"cover","className":"dm-arow__art"} /-->
+
+<!-- wp:group {"className":"dm-arow__text"} -->
+<div class="wp-block-group dm-arow__text"><!-- wp:post-date {"format":"M j, Y","className":"dm-arow__date"} /-->
+
+<!-- wp:post-title {"level":2,"isLink":true,"className":"dm-arow__title"} /-->
+
+<!-- wp:post-excerpt {"excerptLength":30,"moreText":"","className":"dm-arow__excerpt"} /--></div>
+<!-- /wp:group -->
+
+<!-- wp:post-terms {"term":"category","separator":"","className":"dm-row__tag"} /--></div>
+<!-- /wp:group -->
+<!-- /wp:post-template -->
+
+<!-- wp:query-pagination {"paginationArrow":"arrow","className":"dm-pagination","layout":{"type":"flex","justifyContent":"center"}} -->
+<!-- wp:query-pagination-previous {"label":"Newer"} /-->
+
+<!-- wp:query-pagination-numbers /-->
+
+<!-- wp:query-pagination-next {"label":"Older"} /-->
+<!-- /wp:query-pagination -->
+
+<!-- wp:query-no-results -->
+<!-- wp:group {"className":"is-style-dm-glass dm-empty","layout":{"type":"flex","orientation":"vertical","justifyContent":"center"}} -->
+<div class="wp-block-group is-style-dm-glass dm-empty is-vertical is-content-justification-center is-layout-flex wp-block-group-is-layout-flex"><!-- wp:group {"className":"dm-empty__eclipse"} -->
+<div class="wp-block-group dm-empty__eclipse"></div>
+<!-- /wp:group -->
+
+<!-- wp:heading {"textAlign":"center","className":"dm-empty__title"} -->
+<h2 class="wp-block-heading has-text-align-center dm-empty__title">Nothing matches <strong>that</strong></h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph {"align":"center","className":"dm-empty__lead"} -->
+<p class="has-text-align-center dm-empty__lead">Try a shorter word, switch back to All, or start from one of these.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:buttons {"className":"dm-empty__chips","layout":{"type":"flex","justifyContent":"center"}} -->
+<div class="wp-block-buttons dm-empty__chips is-content-justification-center is-layout-flex wp-block-buttons-is-layout-flex"><!-- wp:button {"className":"is-style-dm-glass"} -->
+<div class="wp-block-button is-style-dm-glass"><a class="wp-block-button__link wp-element-button" href="/?s=WordPress">WordPress</a></div>
+<!-- /wp:button -->
+
+<!-- wp:button {"className":"is-style-dm-glass"} -->
+<div class="wp-block-button is-style-dm-glass"><a class="wp-block-button__link wp-element-button" href="/?s=React">React</a></div>
+<!-- /wp:button -->
+
+<!-- wp:button {"className":"is-style-dm-glass"} -->
+<div class="wp-block-button is-style-dm-glass"><a class="wp-block-button__link wp-element-button" href="/?s=Vulkan">Vulkan</a></div>
+<!-- /wp:button --></div>
+<!-- /wp:buttons -->
+
+<!-- wp:buttons {"layout":{"type":"flex","justifyContent":"center"}} -->
+<div class="wp-block-buttons is-content-justification-center is-layout-flex wp-block-buttons-is-layout-flex"><!-- wp:button -->
+<div class="wp-block-button"><a class="wp-block-button__link wp-element-button" href="/blog/">Browse the blog</a></div>
+<!-- /wp:button --></div>
+<!-- /wp:buttons --></div>
+<!-- /wp:group -->
+<!-- /wp:query-no-results --></div>
+<!-- /wp:query --></main>
+<!-- /wp:group -->
+
+<!-- wp:template-part {"slug":"footer","tagName":"footer"} /-->

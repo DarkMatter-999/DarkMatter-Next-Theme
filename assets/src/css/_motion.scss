@@ -55,6 +55,13 @@
 	}
 }
 
+@keyframes dm-draw {
+
+	from {
+		background-size: 0% custom("border--hit"), auto;
+	}
+}
+
 @keyframes dm-turn {
 
 	to {
@@ -175,6 +182,19 @@
 	// Archive title: same, again on every page load, including the Blog / Projects switch.
 	:is(.wp-block-heading, .wp-block-query-title).dm-archive__title {
 		animation: dm-weigh-fixed custom("duration--weigh") custom("delay--title") custom("easing--weigh") both;
+	}
+
+	// Search: results fade up, matches underline and the empty eclipse drifts.
+	.dm-results > li {
+		animation: dm-up custom("duration--slow") ease both;
+	}
+
+	mark.dm-hit {
+		animation: dm-draw custom("duration--intro") custom("delay--year") ease both;
+	}
+
+	.dm-empty__eclipse {
+		animation: dm-drift custom("duration--drift") ease-in-out infinite alternate;
 	}
 
 	// Year labels start heavy and settle thin.

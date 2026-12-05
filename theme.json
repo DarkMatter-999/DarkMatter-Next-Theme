@@ -280,6 +280,11 @@
           "size": "clamp(2.25rem, 5vw, 4.25rem)"
         },
         {
+          "name": "Find title",
+          "slug": "find-title",
+          "size": "clamp(2.75rem, 6vw, 5.5rem)"
+        },
+        {
           "name": "Error code",
           "slug": "error-code",
           "size": "clamp(9.375rem, 23vw, 20.625rem)"
@@ -519,7 +524,8 @@
         "focus": "2px",
         "focus-offset": "3px",
         "accent": "4px",
-        "marker": "3px"
+        "marker": "3px",
+        "hit": "2px"
       },
       "size": {
         "control": "2.75rem",
@@ -533,6 +539,8 @@
         "menu-row": "4.75rem",
         "tick": "2rem",
         "switch": "18.75rem",
+        "filters": "25rem",
+        "find": "4.5rem",
         "thumb": "212px",
         "thumb-sm": "96px",
         "pager": "3rem",
@@ -559,7 +567,8 @@
         "menu": "460px",
         "stage": "620px",
         "stage-sm": "380px",
-        "zero": "0.72em"
+        "zero": "0.72em",
+        "empty": "150px"
       },
       "layout": {
         "brand": "21.25rem",
@@ -584,6 +593,7 @@
         "article": "45rem",
         "after": "49rem",
         "archive": "72.75rem",
+        "find": "47.5rem",
         "archive-lead": "35rem",
         "year": "10rem",
         "notfound": "47.5rem",

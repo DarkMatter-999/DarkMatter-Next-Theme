@@ -1,5 +1,10 @@
 import { describe, expect, it } from 'vitest';
-import { moveIndex, searchUrl } from '../../assets/src/js/lib/search.ts';
+import {
+	filterHref,
+	isCurrentFilter,
+	moveIndex,
+	searchUrl,
+} from '../../assets/src/js/lib/search.ts';
 
 describe('searchUrl', () => {
 	it('builds a pretty-permalink URL with the query and subtype', () => {
@@ -34,5 +39,23 @@ describe('moveIndex', () => {
 
 	it('returns -1 for an empty list', () => {
 		expect(moveIndex(0, 1, 0)).toBe(-1);
+	});
+});
+
+describe('search filters', () => {
+	it('adds the searched text to a filter link', () => {
+		expect(filterHref('/?category_name=projects', '?s=vulkan')).toBe(
+			'/?category_name=projects&s=vulkan',
+		);
+		expect(filterHref('/', '?s=vulkan&category_name=projects')).toBe('/?s=vulkan');
+	});
+
+	it('knows which filter is current', () => {
+		expect(isCurrentFilter('/', '?s=a')).toBe(true);
+		expect(isCurrentFilter('/?category_name=projects', '?s=a&category_name=projects')).toBe(true);
+		expect(isCurrentFilter('/?category_name=projects', '?s=a')).toBe(false);
+		expect(isCurrentFilter('/?post_type=post', '?s=a&post_type=post')).toBe(true);
+		expect(isCurrentFilter('/?post_type=post', '?s=a&category_name=projects')).toBe(false);
+		expect(isCurrentFilter('/', '?s=a&post_type=post')).toBe(false);
 	});
 });

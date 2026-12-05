@@ -52,3 +52,28 @@ export function moveIndex(current: number, step: 1 | -1, length: number): number
 	}
 	return (current + step + length) % length;
 }
+
+/** Query variables that make a filter link what it is. */
+const FILTER_KEYS = ['category_name', 'post_type'] as const;
+
+/**
+ * Keeps the searched text when moving between the search filters. Each filter
+ * link carries only its own filter (`post_type` or `category_name`); this adds
+ * the current `s`.
+ *
+ * @param href   The filter link as written in the template.
+ * @param search The current page's query string.
+ */
+export function filterHref(href: string, search: string): string {
+	const url = new URL(href, 'http://dm.invalid');
+	const term = new URLSearchParams(search).get('s');
+	url.searchParams.set('s', term ?? '');
+	return `${url.pathname}${url.search}`;
+}
+
+/** Whether a filter link is the one for the current page's filter. */
+export function isCurrentFilter(href: string, search: string): boolean {
+	const own = new URL(href, 'http://dm.invalid').searchParams;
+	const current = new URLSearchParams(search);
+	return FILTER_KEYS.every((key) => (current.get(key) || null) === own.get(key));
+}

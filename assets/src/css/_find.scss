@@ -1,0 +1,177 @@
+@use "abstracts" as *;
+
+// templates/search.html: builds on the archive layout (_archive.scss). The
+// heading, the big search field, the filters and the "nothing matches" panel.
+
+.dm-find {
+
+	.dm-archive__head {
+		padding-bottom: space("50");
+	}
+
+	.dm-archive__bar {
+		margin-top: 0;
+		margin-bottom: space("60");
+	}
+}
+
+:is(.wp-block-heading, .wp-block-query-title).dm-find__title {
+
+	@include text-display-thin;
+
+	font-size: font-size("find-title");
+	line-height: 1.08;
+	overflow-wrap: anywhere;
+
+	strong {
+
+		@include text-display;
+
+		&::after {
+			content: "." / "";
+			color: color("pink");
+		}
+	}
+}
+
+.wp-block-search.dm-find__field {
+	max-width: custom("layout--find");
+
+	.wp-block-search__inside-wrapper {
+		align-items: center;
+		gap: space("30");
+		min-height: custom("size--find");
+		padding: space("10") space("10") space("10") space("60");
+		color: color("contrast-muted");
+
+		@include glass;
+		@include pill;
+		@include icon-before("search", custom("icon--lg"));
+		@include transition(color);
+
+		&:focus-within {
+			color: color("pink");
+		}
+	}
+
+	.wp-block-search__input {
+		flex: 1;
+		min-width: 0;
+		min-height: custom("size--control");
+		padding: 0;
+		border: 0;
+		outline: none;
+		background: transparent;
+		color: color("contrast");
+		font-size: font-size("medium");
+
+		&::placeholder {
+			color: color("contrast-muted");
+		}
+	}
+
+	.wp-block-search__button {
+		min-height: custom("size--search");
+		margin: 0;
+		padding: 0 space("60");
+		border: 0;
+		background: color("button");
+		color: color("ink");
+		font-size: font-size("label");
+		font-weight: 700;
+
+		@include pill;
+	}
+}
+
+.wp-block-navigation.dm-filters {
+	width: custom("size--filters");
+
+	@include down(md) {
+		width: 100%;
+	}
+}
+
+.wp-block-query-total.dm-find__count {
+	color: color("contrast-muted");
+	font-size: font-size("small");
+}
+
+// Matched words: an orchid underline draws in.
+mark.dm-hit {
+	border-radius: custom("radius--key");
+	background:
+		linear-gradient(color("pink"), color("pink")) left bottom / 100% custom("border--hit") no-repeat,
+		color-mix(in srgb, #{color("pink")} 20%, transparent);
+	color: inherit;
+}
+
+.wp-block-post-template.dm-results {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+
+	> li {
+		margin: 0;
+	}
+}
+
+.wp-block-group.dm-empty {
+	align-items: center;
+	gap: space("40");
+	padding: space("80") space("60");
+	border-radius: custom("radius--image");
+	text-align: center;
+
+	@include down(md) {
+		padding: space("70") space("40");
+	}
+
+	> * {
+		margin: 0;
+	}
+}
+
+.wp-block-group.dm-empty__eclipse {
+	position: relative;
+	width: custom("eclipse--empty");
+	height: custom("eclipse--empty");
+	margin-bottom: space("30");
+
+	&::before {
+		content: "";
+		position: absolute;
+		inset: 0;
+		border-radius: 50%;
+		background: gradient("eclipse");
+	}
+
+	&::after {
+		content: "";
+		position: absolute;
+		inset: 9% auto auto -7%;
+		width: 94%;
+		height: 94%;
+		border-radius: 50%;
+		background: color("base");
+		box-shadow: shadow("eclipse-cut");
+	}
+}
+
+.wp-block-heading.dm-empty__title {
+
+	@include text-display-thin;
+
+	font-size: font-size("prose-title");
+
+	strong {
+
+		@include text-display;
+	}
+}
+
+.dm-empty__lead {
+	max-width: custom("layout--notfound-lead");
+	color: color("contrast-muted");
+	font-size: font-size("lead");
+}

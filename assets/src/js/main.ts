@@ -6,6 +6,7 @@ import { Marquee } from './components/Marquee';
 import { NavPill } from './components/NavPill';
 import { RequestedPath } from './components/RequestedPath';
 import { SearchDialog } from './components/SearchDialog';
+import { SearchFilters } from './components/SearchFilters';
 import { StickyHeader } from './components/StickyHeader';
 
 type ComponentConstructor = new (root: HTMLElement) => Component;
@@ -14,6 +15,7 @@ type ComponentConstructor = new (root: HTMLElement) => Component;
 const COMPONENTS: ReadonlyArray<readonly [string, ComponentConstructor]> = [
 	['.dm-header', StickyHeader],
 	['.dm-header .dm-nav', NavPill],
+	['.dm-filters', SearchFilters],
 	['.dm-switch', NavPill],
 	['.dm-search-dialog', SearchDialog],
 	['.wp-block-darkmatter-next-contents', Contents],

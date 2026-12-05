@@ -41,6 +41,11 @@ class Nav_Current {
 			return $content;
 		}
 
+		// Links with a query string (such as the search filters) are marked by a script.
+		if ( wp_parse_url( $attrs['url'], PHP_URL_QUERY ) ) {
+			return $content;
+		}
+
 		$link    = trailingslashit( (string) wp_parse_url( home_url( $attrs['url'] ), PHP_URL_PATH ) );
 		$request = trailingslashit( (string) wp_parse_url( home_url( add_query_arg( array() ) ), PHP_URL_PATH ) );
 		if ( $link !== $request ) {
