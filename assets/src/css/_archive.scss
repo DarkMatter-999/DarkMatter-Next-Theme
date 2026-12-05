@@ -1,0 +1,518 @@
+@use "abstracts" as *;
+
+// templates/home.html, archive.html and category-projects.html: the title, the
+// Blog / Projects switch with search, then either the grouped post list or the
+// project cards, and the pager.
+
+.wp-block-group.dm-archive {
+	box-sizing: border-box;
+	max-width: custom("layout--archive");
+	margin-inline: auto;
+	padding: space("90") space("60") space("100");
+
+	@include down(md) {
+		padding: space("70") space("40") space("90");
+	}
+
+	> * {
+		margin: 0;
+	}
+}
+
+.wp-block-group.dm-archive__head {
+	display: flex;
+	flex-direction: column;
+	gap: space("40");
+	padding-bottom: space("70");
+
+	> * {
+		margin: 0;
+	}
+}
+
+// The class is doubled so the heading font size from theme.json does not win.
+:is(.wp-block-heading, .wp-block-query-title).dm-archive__title {
+
+	@include variable-font(800, 100, 96);
+
+	font-size: font-size("archive-title");
+	line-height: 1;
+	letter-spacing: -0.045em;
+
+	// The full stop is decoration; the empty alternative keeps it out of the accessible name.
+	&::after {
+		content: "." / "";
+		color: color("pink");
+	}
+}
+
+.dm-archive__lead {
+	max-width: custom("layout--archive-lead");
+	color: color("contrast-muted");
+	font-size: font-size("large");
+	line-height: 1.55;
+}
+
+.wp-block-group.dm-archive__bar {
+	gap: space("30");
+	margin-top: space("40");
+
+	@include down(md) {
+		flex-direction: column;
+		align-items: stretch;
+	}
+}
+
+// Blog / Projects: two real links in a glass track; the nav pill slides between them.
+.wp-block-navigation.dm-switch {
+	width: custom("size--switch");
+
+	.wp-block-navigation__container {
+		position: relative;
+		display: grid;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: 0;
+		padding: space("10");
+
+		@include glass;
+		@include pill;
+	}
+
+	// Core gives items `background: inherit`, which would repaint the track.
+	.wp-block-navigation-item {
+		background: none;
+	}
+
+	.wp-block-navigation-item__content {
+		position: relative;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		width: 100%;
+		min-height: custom("size--control");
+		color: color("contrast");
+		font-size: font-size("label");
+		font-weight: 500;
+
+		@include transition(font-weight);
+
+		&[aria-current="page"] {
+			font-weight: 700;
+		}
+	}
+
+	@include down(md) {
+		width: 100%;
+	}
+}
+
+.wp-block-search.dm-archive__search {
+	width: custom("layout--measure");
+
+	.wp-block-search__inside-wrapper {
+		align-items: center;
+		gap: space("30");
+		min-height: custom("size--pill");
+		padding: 0 space("50");
+		color: color("contrast-muted");
+
+		@include glass;
+		@include pill;
+		@include icon-before("search", custom("icon--lg"));
+		@include transition(color);
+
+		&:focus-within {
+			color: color("pink");
+		}
+	}
+
+	.wp-block-search__input {
+		flex: 1;
+		min-width: 0;
+		padding: 0;
+		border: 0;
+		outline: none;
+		background: transparent;
+		color: color("contrast");
+		font-size: font-size("label");
+
+		&::placeholder {
+			color: color("contrast-muted");
+		}
+	}
+
+	@include down(md) {
+		width: 100%;
+	}
+}
+
+// One column list. The year labels sit in a left column and span their posts,
+// so they stay in place while the posts scroll (assets: includes/class-year-groups.php).
+.wp-block-post-template.dm-archive-list {
+	display: grid;
+	grid-template-columns: custom("layout--year") minmax(0, 1fr);
+	column-gap: space("50");
+	margin: 0;
+	padding: 0;
+	list-style: none;
+
+	@include down(md) {
+		grid-template-columns: minmax(0, 1fr);
+	}
+
+	> li {
+		grid-column: 2;
+		margin: 0;
+
+		@include down(md) {
+			grid-column: 1;
+		}
+	}
+}
+
+.wp-block-post-template.dm-archive-list > .dm-year {
+	grid-row: span var(--dm-year-rows, 1);
+	grid-column: 1;
+
+	@include down(md) {
+		grid-row: auto;
+	}
+}
+
+.dm-year__label {
+
+	@include variable-font(250, 78, 96);
+
+	position: sticky;
+	top: calc(#{space("90")} + #{space("50")});
+	margin: 0;
+	padding-top: space("50");
+	color: color("lilac");
+	font-size: font-size("year");
+	line-height: 1;
+	letter-spacing: -0.03em;
+
+	@include down(md) {
+		position: static;
+		padding-top: space("60");
+	}
+}
+
+.wp-block-group.dm-arow {
+	position: relative;
+	align-items: center;
+	gap: space("50");
+	padding: space("40");
+	border-bottom: custom("border--width") solid color("line");
+	border-radius: custom("radius--row");
+
+	@include transition(background-color);
+	@include icon-after("arrow-up-right");
+
+	&::after {
+		color: color("pink");
+		transition: translate custom("duration--base") ease;
+	}
+
+	&:hover,
+	&:focus-within {
+		background: custom("glass--hover");
+	}
+
+	&:hover::after {
+		translate: custom("motion--nudge") custom("motion--nudge-up");
+	}
+
+	@include down(md) {
+		gap: space("40");
+		padding: space("30") 0;
+		border-radius: 0;
+
+		&::after {
+			display: none;
+		}
+	}
+
+	> * {
+		margin: 0;
+	}
+}
+
+.wp-block-post-featured-image.dm-arow__art {
+	flex: none;
+	width: custom("size--thumb");
+	overflow: clip;
+	border: custom("border--width") solid color("line-strong");
+	border-radius: custom("radius--thumb");
+	background: custom("glass--track");
+
+	img {
+		display: block;
+		transition: scale custom("duration--slow") ease;
+	}
+
+	@include down(md) {
+		width: custom("size--thumb-sm");
+	}
+}
+
+.dm-arow:hover .dm-arow__art img {
+	scale: custom("motion--zoom");
+}
+
+.wp-block-group.dm-arow__text {
+	display: flex;
+	flex: 1;
+	flex-direction: column;
+	gap: space("10");
+	min-width: 0;
+
+	> * {
+		margin: 0;
+	}
+}
+
+.dm-arow__date,
+.dm-arow__date-full {
+	color: color("pink");
+	font-size: font-size("small");
+	font-weight: 700;
+}
+
+// Rows show the day; the year is the label beside them. The full date is for the latest card.
+.dm-arow__date-full,
+.dm-arow__more {
+	display: none;
+}
+
+.wp-block-post-title.dm-arow__title {
+
+	@include text-row;
+
+	font-size: font-size("card-title");
+	line-height: 1.22;
+	transition: font-variation-settings custom("duration--base") ease;
+
+	a {
+		color: color("contrast");
+		text-decoration: none;
+
+		// The whole row is the link.
+		&::before {
+			content: "";
+			position: absolute;
+			inset: 0;
+		}
+
+		&:focus-visible {
+			outline: none;
+		}
+	}
+
+	@include down(md) {
+		font-size: font-size("large");
+	}
+}
+
+.dm-arow:is(:hover, :focus-within) .dm-arow__title {
+
+	@include axes(760, 90, 32);
+}
+
+.wp-block-post-excerpt.dm-arow__excerpt {
+	color: color("contrast-muted");
+	font-size: font-size("label");
+	line-height: 1.45;
+
+	.wp-block-post-excerpt__excerpt {
+		display: -webkit-box;
+		margin: 0;
+		overflow: hidden;
+		-webkit-line-clamp: 2;
+		-webkit-box-orient: vertical;
+	}
+
+	@include down(md) {
+		display: none;
+	}
+}
+
+// Mobile: title, then the date.
+@include down(md) {
+
+	.dm-arow__date {
+		order: 1;
+	}
+}
+
+// First page: the latest post is a large card above the year groups.
+body:not(.paged) .dm-archive-list > li:first-child {
+	grid-column: 1 / -1;
+	margin-bottom: space("80");
+
+	.dm-arow {
+		display: grid;
+		grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+		gap: 0;
+		padding: 0;
+		overflow: clip;
+		border-radius: custom("radius--image");
+
+		@include glass;
+
+		&::after {
+			display: none;
+		}
+
+		&:not(:has(.dm-arow__art)) {
+			grid-template-columns: minmax(0, 1fr);
+		}
+
+		@include down(md) {
+			grid-template-columns: minmax(0, 1fr);
+		}
+	}
+
+	.dm-arow__art {
+		align-self: center;
+		width: 100%;
+		border: 0;
+		border-radius: 0;
+	}
+
+	.dm-arow__text {
+		justify-content: center;
+		gap: space("30");
+		padding: space("60") space("70");
+
+		@include down(md) {
+			padding: space("50") space("40");
+		}
+	}
+
+	.dm-arow__date {
+		display: none;
+	}
+
+	.dm-arow__date-full {
+		display: block;
+
+		&::before {
+			content: "Latest · ";
+		}
+	}
+
+	.dm-arow__title {
+
+		@include variable-font(750, 92, 48);
+
+		font-size: font-size("feature-title");
+		line-height: 1.16;
+		letter-spacing: -0.025em;
+	}
+
+	.wp-block-post-excerpt.dm-arow__excerpt {
+		display: block;
+		font-size: font-size("base");
+		line-height: 1.6;
+
+		.wp-block-post-excerpt__excerpt {
+			-webkit-line-clamp: unset;
+		}
+	}
+
+	.dm-arow__more {
+		display: flex;
+		align-items: center;
+		gap: space("20");
+		font-size: font-size("label");
+		font-weight: 700;
+
+		@include icon-after("arrow-up-right");
+
+		&::after {
+			color: color("pink");
+		}
+
+		a {
+			color: inherit;
+			text-decoration: none;
+		}
+	}
+
+	.dm-row__tag {
+		display: none;
+	}
+}
+
+// The pager: Newer, a track of page numbers, Older.
+.wp-block-query-pagination.dm-pagination {
+	justify-content: center;
+	align-items: center;
+	gap: space("30");
+	margin-top: space("80");
+
+	.wp-block-query-pagination-previous,
+	.wp-block-query-pagination-next {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		gap: space("10");
+		min-width: custom("size--pager");
+		min-height: custom("size--pager");
+		margin: 0;
+		padding: 0 space("50");
+		color: color("contrast");
+		font-size: font-size("small");
+		font-weight: 700;
+		text-decoration: none;
+
+		@include glass;
+		@include pill;
+
+		// Phones keep the arrows and drop the words.
+		@include down(md) {
+			padding: 0;
+			font-size: 0;
+
+			span {
+				font-size: font-size("small");
+			}
+		}
+	}
+
+	.wp-block-query-pagination-numbers {
+		display: flex;
+		gap: space("10");
+		padding: space("10");
+
+		@include glass;
+		@include pill;
+	}
+
+	.page-numbers {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		min-width: custom("size--pager");
+		min-height: custom("size--pager-item");
+		color: color("contrast");
+		font-size: font-size("small");
+		font-weight: 700;
+		text-decoration: none;
+		transition:
+			background-color custom("duration--base") ease,
+			color custom("duration--base") ease;
+
+		@include pill;
+
+		&.current {
+			background: color("button");
+			color: color("ink");
+		}
+	}
+}
+
+.dm-archive__empty {
+	color: color("contrast-muted");
+}

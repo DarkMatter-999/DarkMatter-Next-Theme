@@ -14,6 +14,7 @@ type ComponentConstructor = new (root: HTMLElement) => Component;
 const COMPONENTS: ReadonlyArray<readonly [string, ComponentConstructor]> = [
 	['.dm-header', StickyHeader],
 	['.dm-header .dm-nav', NavPill],
+	['.dm-switch', NavPill],
 	['.dm-search-dialog', SearchDialog],
 	['.wp-block-darkmatter-next-contents', Contents],
 	['.dm-prose .wp-block-code', CopyCode],

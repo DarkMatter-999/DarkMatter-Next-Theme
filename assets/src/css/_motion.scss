@@ -47,6 +47,14 @@
 	}
 }
 
+@keyframes dm-year {
+
+	from {
+
+		@include axes(800, 100, 96);
+	}
+}
+
 @keyframes dm-turn {
 
 	to {
@@ -164,6 +172,16 @@
 		animation: dm-weigh-fixed custom("duration--weigh") custom("delay--title") custom("easing--weigh") both;
 	}
 
+	// Archive title: same, again on every page load, including the Blog / Projects switch.
+	:is(.wp-block-heading, .wp-block-query-title).dm-archive__title {
+		animation: dm-weigh-fixed custom("duration--weigh") custom("delay--title") custom("easing--weigh") both;
+	}
+
+	// Year labels start heavy and settle thin.
+	.dm-year__label {
+		animation: dm-year custom("duration--year") custom("delay--year") custom("easing--weigh") both;
+	}
+
 	// Page title: the weight grows at a fixed width, so the line does not change width.
 	.wp-block-post-title.dm-page__title {
 		animation: dm-weigh-fixed custom("duration--weigh") custom("delay--title") custom("easing--weigh") both;
@@ -245,6 +263,17 @@
 			animation: dm-tick linear both;
 			animation-timeline: view();
 			animation-range: entry 20% cover 30%;
+		}
+
+		.dm-archive-list > li:not(.dm-year) {
+
+			@include rise;
+		}
+
+		body:not(.paged) .dm-archive-list > li:first-child img {
+			animation: dm-settle linear both;
+			animation-timeline: view();
+			animation-range: entry 0% cover 55%;
 		}
 
 		.dm-cards > li:nth-child(1),

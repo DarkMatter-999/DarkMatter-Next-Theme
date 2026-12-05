@@ -33,5 +33,6 @@ class Theme {
 		Icons::get_instance();
 		Nav_Current::get_instance();
 		Svg_Support::get_instance();
+		Year_Groups::get_instance();
 	}
 }

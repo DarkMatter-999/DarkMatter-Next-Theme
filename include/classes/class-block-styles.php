@@ -33,17 +33,20 @@ class Block_Styles {
 	 */
 	private function get_styles(): array {
 		return array(
-			'core/button'     => array(
+			'core/button'        => array(
 				'dm-glass' => __( 'Glass', 'darkmatter-next' ),
 				'dm-arrow' => __( 'Arrow', 'darkmatter-next' ),
 			),
-			'core/group'      => array(
+			'core/group'         => array(
 				'dm-glass' => __( 'Glass', 'darkmatter-next' ),
 			),
-			'core/paragraph'  => array(
+			'core/paragraph'     => array(
 				'dm-lead' => __( 'Lead', 'darkmatter-next' ),
 			),
-			'core/navigation' => array(
+			'core/post-template' => array(
+				'dm-archive' => __( 'Archive', 'darkmatter-next' ),
+			),
+			'core/navigation'    => array(
 				'dm-arrows' => __( 'Arrow links', 'darkmatter-next' ),
 			),
 		);

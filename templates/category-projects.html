@@ -1,0 +1,51 @@
+<!-- wp:template-part {"slug":"sky","tagName":"div"} /-->
+
+<!-- wp:template-part {"slug":"header","tagName":"header","className":"dm-header-part"} /-->
+
+<!-- wp:group {"tagName":"main","className":"dm-archive","layout":{"type":"default"}} -->
+<main class="wp-block-group dm-archive"><!-- wp:group {"className":"dm-archive__head"} -->
+<div class="wp-block-group dm-archive__head"><!-- wp:heading {"level":1,"className":"dm-archive__title"} -->
+<h1 class="wp-block-heading dm-archive__title">Projects</h1>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph {"className":"dm-archive__lead"} -->
+<p class="dm-archive__lead">Engines, themes and tools I’ve built.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:template-part {"slug":"archive-bar"} /--></div>
+<!-- /wp:group -->
+
+<!-- wp:query {"queryId":5,"query":{"perPage":10,"pages":0,"offset":0,"postType":"post","order":"desc","orderBy":"date","inherit":true},"className":"dm-archive__body dm-archive__query"} -->
+<div class="wp-block-query dm-archive__body dm-archive__query"><!-- wp:post-template {"className":"dm-cards","layout":{"type":"grid","columnCount":2}} -->
+<!-- wp:group {"className":"is-style-dm-glass dm-card"} -->
+<div class="wp-block-group is-style-dm-glass dm-card"><!-- wp:post-featured-image {"isLink":false,"aspectRatio":"16/9","scale":"cover","className":"dm-card__art"} /-->
+
+<!-- wp:group {"className":"dm-card__body"} -->
+<div class="wp-block-group dm-card__body"><!-- wp:group {"className":"dm-card__head","layout":{"type":"flex","flexWrap":"nowrap","justifyContent":"space-between"}} -->
+<div class="wp-block-group dm-card__head is-content-justification-space-between is-nowrap is-layout-flex wp-block-group-is-layout-flex"><!-- wp:post-title {"level":2,"isLink":true,"className":"dm-card__title"} /--></div>
+<!-- /wp:group -->
+
+<!-- wp:post-excerpt {"excerptLength":14,"moreText":"","className":"dm-card__excerpt"} /-->
+
+<!-- wp:post-terms {"term":"post_tag","separator":" · ","className":"dm-card__tags"} /--></div>
+<!-- /wp:group --></div>
+<!-- /wp:group -->
+<!-- /wp:post-template -->
+
+<!-- wp:query-pagination {"paginationArrow":"arrow","className":"dm-pagination","layout":{"type":"flex","justifyContent":"center"}} -->
+<!-- wp:query-pagination-previous {"label":"Newer"} /-->
+
+<!-- wp:query-pagination-numbers /-->
+
+<!-- wp:query-pagination-next {"label":"Older"} /-->
+<!-- /wp:query-pagination -->
+
+<!-- wp:query-no-results -->
+<!-- wp:paragraph {"className":"dm-archive__empty"} -->
+<p class="dm-archive__empty">Projects will appear here once posts are filed under Projects.</p>
+<!-- /wp:paragraph -->
+<!-- /wp:query-no-results --></div>
+<!-- /wp:query --></main>
+<!-- /wp:group -->
+
+<!-- wp:template-part {"slug":"footer","tagName":"footer"} /-->
