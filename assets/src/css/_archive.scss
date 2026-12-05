@@ -185,7 +185,7 @@
 	@include variable-font(250, 78, 96);
 
 	position: sticky;
-	top: calc(#{space("90")} + #{space("50")});
+	top: calc(#{space("90")} + #{space("50")} + var(--wp-admin--admin-bar--height, 0px));
 	margin: 0;
 	padding-top: space("50");
 	color: color("lilac");

@@ -2,7 +2,7 @@
 
 html {
 	// Keep anchored content clear of the sticky header.
-	scroll-padding-top: space("90");
+	scroll-padding-top: calc(#{space("90")} + var(--wp-admin--admin-bar--height, 0px));
 }
 
 // Gentle snapping to the hero and projects sections, for a mouse on a large screen.

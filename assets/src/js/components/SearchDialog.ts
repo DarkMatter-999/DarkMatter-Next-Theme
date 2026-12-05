@@ -1,4 +1,13 @@
-import { moveIndex, type SearchHit, searchUrl } from '../lib/search';
+import {
+	categoryPostsUrl,
+	categoryUrl,
+	isSubtype,
+	moveIndex,
+	type PostEntry,
+	postHit,
+	type SearchHit,
+	searchUrl,
+} from '../lib/search';
 import { Component } from './Component';
 
 const TRIGGER = '.dm-search .wp-block-search__button';
@@ -22,6 +31,7 @@ export class SearchDialog extends Component {
 	private chips: HTMLElement[] = [];
 	private kinds = new Map<string, string>();
 	private subtype = 'any';
+	private readonly categoryIds = new Map<string, number | null>();
 	private hits: HTMLAnchorElement[] = [];
 	private active = -1;
 	private opener: HTMLElement | null = null;
@@ -222,24 +232,51 @@ export class SearchDialog extends Component {
 		const controller = new AbortController();
 		this.pending = controller;
 		const query = this.input.value.trim();
-		const root =
+		const root = new URL(
 			document.querySelector<HTMLLinkElement>('link[rel="https://api.w.org/"]')?.href ??
-			'/wp-json/';
+				'/wp-json/',
+			window.location.href,
+		).href;
 		let hits: SearchHit[] = [];
 		try {
-			const response = await fetch(
-				searchUrl(new URL(root, window.location.href).href, query, this.subtype),
-				{
-					signal: controller.signal,
-				},
-			);
-			hits = response.ok ? ((await response.json()) as SearchHit[]) : [];
+			hits = await this.fetchHits(root, query, controller.signal);
 		} catch {
 			if (controller.signal.aborted) {
 				return;
 			}
 		}
 		this.render(hits, query !== '');
+	}
+
+	/** Post-type chips use the search endpoint; any other chip is a category. */
+	private async fetchHits(root: string, query: string, signal: AbortSignal): Promise<SearchHit[]> {
+		if (isSubtype(this.subtype)) {
+			const response = await fetch(searchUrl(root, query, this.subtype), { signal });
+			return response.ok ? ((await response.json()) as SearchHit[]) : [];
+		}
+		const id = await this.categoryId(root, this.subtype, signal);
+		if (id === null) {
+			return [];
+		}
+		const response = await fetch(categoryPostsUrl(root, query, id), { signal });
+		const posts = response.ok ? ((await response.json()) as PostEntry[]) : [];
+		return posts.map((post) => postHit(post, this.subtype));
+	}
+
+	private async categoryId(
+		root: string,
+		slug: string,
+		signal: AbortSignal,
+	): Promise<number | null> {
+		const known = this.categoryIds.get(slug);
+		if (known !== undefined) {
+			return known;
+		}
+		const response = await fetch(categoryUrl(root, slug), { signal });
+		const found = response.ok ? ((await response.json()) as Array<{ id: number }>) : [];
+		const id = found[0]?.id ?? null;
+		this.categoryIds.set(slug, id);
+		return id;
 	}
 
 	private render(hits: SearchHit[], searching: boolean): void {

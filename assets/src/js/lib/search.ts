@@ -8,31 +8,78 @@ export interface SearchHit {
 /** Results shown at once. */
 export const RESULT_LIMIT = 6;
 
+/** Subtypes served by core's search endpoint; any other chip is a category slug. */
+const SEARCH_SUBTYPES = ['any', 'post'];
+
+/** Whether a chip key names a post type (searched directly) rather than a category. */
+export function isSubtype(key: string): boolean {
+	return SEARCH_SUBTYPES.includes(key);
+}
+
 /**
- * Builds a core REST search URL. Works with pretty permalinks and with the
+ * Builds a REST URL for a route. Works with pretty permalinks and with the
  * `?rest_route=` form used by plain permalinks.
+ *
+ * @param restRoot REST root from the page's `api.w.org` link.
+ * @param route    Route below the root, for example `wp/v2/search`.
+ * @param params   Query parameters; empty values are left out.
+ */
+function restUrl(restRoot: string, route: string, params: Record<string, string>): string {
+	const url = new URL(restRoot);
+	const current = url.searchParams.get('rest_route');
+	if (current === null) {
+		url.pathname = `${url.pathname.replace(/\/?$/, '/')}${route}`;
+	} else {
+		url.searchParams.set('rest_route', `${current.replace(/\/?$/, '/')}${route}`);
+	}
+	for (const [name, value] of Object.entries(params)) {
+		if (value) {
+			url.searchParams.set(name, value);
+		}
+	}
+	return url.toString();
+}
+
+/**
+ * Builds a core REST search URL.
  *
  * @param restRoot REST root from the page's `api.w.org` link.
  * @param query    Search text; empty lists the latest items.
  * @param subtype  Post type to search, or `any` for all of them.
  */
 export function searchUrl(restRoot: string, query: string, subtype: string): string {
-	const url = new URL(restRoot);
-	const route = url.searchParams.get('rest_route');
-	if (route === null) {
-		url.pathname = `${url.pathname.replace(/\/?$/, '/')}wp/v2/search`;
-	} else {
-		url.searchParams.set('rest_route', `${route.replace(/\/?$/, '/')}wp/v2/search`);
-	}
-	url.searchParams.set('per_page', String(RESULT_LIMIT));
-	url.searchParams.set('_fields', 'title,url,subtype');
-	if (query) {
-		url.searchParams.set('search', query);
-	}
-	if (subtype !== 'any') {
-		url.searchParams.set('subtype', subtype);
-	}
-	return url.toString();
+	return restUrl(restRoot, 'wp/v2/search', {
+		per_page: String(RESULT_LIMIT),
+		_fields: 'title,url,subtype',
+		search: query,
+		subtype: subtype === 'any' ? '' : subtype,
+	});
+}
+
+/** URL that looks a category up by slug (the posts endpoint only filters by id). */
+export function categoryUrl(restRoot: string, slug: string): string {
+	return restUrl(restRoot, 'wp/v2/categories', { slug, _fields: 'id' });
+}
+
+/** URL that searches the posts in one category. */
+export function categoryPostsUrl(restRoot: string, query: string, categoryId: number): string {
+	return restUrl(restRoot, 'wp/v2/posts', {
+		per_page: String(RESULT_LIMIT),
+		_fields: 'title,link',
+		search: query,
+		categories: String(categoryId),
+	});
+}
+
+/** One entry from the posts endpoint. */
+export interface PostEntry {
+	title: { rendered: string };
+	link: string;
+}
+
+/** Shapes a posts-endpoint entry like a search hit. */
+export function postHit(post: PostEntry, kind: string): SearchHit {
+	return { title: post.title.rendered, url: post.link, subtype: kind };
 }
 
 /**

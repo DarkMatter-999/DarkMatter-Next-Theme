@@ -4,7 +4,7 @@
 
 .wp-block-darkmatter-next-contents {
 	position: sticky;
-	top: calc(#{space("90")} + #{space("50")});
+	top: calc(#{space("90")} + #{space("50")} + var(--wp-admin--admin-bar--height, 0px));
 	z-index: custom("z-index--bar");
 	align-self: start;
 

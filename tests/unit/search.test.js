@@ -1,17 +1,21 @@
 import { describe, expect, it } from 'vitest';
 import {
+	categoryPostsUrl,
+	categoryUrl,
 	filterHref,
 	isCurrentFilter,
+	isSubtype,
 	moveIndex,
+	postHit,
 	searchUrl,
 } from '../../assets/src/js/lib/search.ts';
 
 describe('searchUrl', () => {
 	it('builds a pretty-permalink URL with the query and subtype', () => {
-		const url = new URL(searchUrl('http://site.test/wp-json/', 'vulkan', 'dm_project'));
+		const url = new URL(searchUrl('http://site.test/wp-json/', 'vulkan', 'post'));
 		expect(url.pathname).toBe('/wp-json/wp/v2/search');
 		expect(url.searchParams.get('search')).toBe('vulkan');
-		expect(url.searchParams.get('subtype')).toBe('dm_project');
+		expect(url.searchParams.get('subtype')).toBe('post');
 	});
 
 	it('leaves out an empty query and the "any" subtype', () => {
@@ -23,6 +27,37 @@ describe('searchUrl', () => {
 	it('appends the route for plain permalinks', () => {
 		const url = new URL(searchUrl('http://site.test/?rest_route=/', 'a', 'post'));
 		expect(url.searchParams.get('rest_route')).toBe('/wp/v2/search');
+	});
+});
+
+describe('category search', () => {
+	it('treats post and any as post types and everything else as a category', () => {
+		expect(isSubtype('any')).toBe(true);
+		expect(isSubtype('post')).toBe(true);
+		expect(isSubtype('projects')).toBe(false);
+	});
+
+	it('looks a category up by slug', () => {
+		const url = new URL(categoryUrl('http://site.test/wp-json/', 'projects'));
+		expect(url.pathname).toBe('/wp-json/wp/v2/categories');
+		expect(url.searchParams.get('slug')).toBe('projects');
+	});
+
+	it('searches the posts of a category, including with plain permalinks', () => {
+		const url = new URL(categoryPostsUrl('http://site.test/?rest_route=/', 'ray', 7));
+		expect(url.searchParams.get('rest_route')).toBe('/wp/v2/posts');
+		expect(url.searchParams.get('categories')).toBe('7');
+		expect(url.searchParams.get('search')).toBe('ray');
+	});
+
+	it('shapes a post like a search hit', () => {
+		expect(
+			postHit({ title: { rendered: 'RayTracer' }, link: 'http://site.test/ray/' }, 'projects'),
+		).toEqual({
+			title: 'RayTracer',
+			url: 'http://site.test/ray/',
+			subtype: 'projects',
+		});
 	});
 });
 

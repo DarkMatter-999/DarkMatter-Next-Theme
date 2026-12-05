@@ -1,75 +1,88 @@
-# WordPress Theme Skeleton
+# DarkMatter Next
 
-A starter for developing WordPress themes with a Vite-based asset workflow, PHP and frontend linting, and an interactive theme initializer.
+A dark, glassy WordPress block theme for a developer portfolio and blog: a full-screen hero, a project showcase, a blog with year-grouped archives, a command-palette search, and a single-post layout with a live table of contents. Everything is editable in the Site Editor; the design tokens live in `theme.json`.
+
+![DarkMatter Next](screenshot.png)
+
+| Home (projects) | Blog archive |
+|---|---|
+| ![Home page projects](docs/screenshots/home.png) | ![Blog archive](docs/screenshots/blog.png) |
+| **Single post** | **Post with table of contents** |
+| ![Single post](docs/screenshots/post.png) | ![Post with contents](docs/screenshots/post-contents.png) |
+| **Search results** | **Search dialog (Ctrl + K)** |
+| ![Search results](docs/screenshots/search.png) | ![Search dialog](docs/screenshots/search-dialog.png) |
+| **Projects archive** | **Mobile (390px)** |
+| ![Projects archive](docs/screenshots/projects.png) | ![Home page at 390px wide](docs/screenshots/mobile.png) |
 
 ## Requirements
 
-- Node.js `^20.19.0` or `>=22.12.0`
-- pnpm `12.20.0` (managed through Corepack)
-- Composer, for PHP_CodeSniffer
+- WordPress 7.1 or later (the theme uses the core Icon block and navigation overlay template parts)
+- PHP 8.0 or later
+- To work on the theme: Node.js 24 or later (`nvm use` reads `.nvmrc`), pnpm `12.20.0` and Composer
+
+## What is in the theme
+
+- **Templates:** front page, blog (posts page), archive, Projects category, single post, page, search results and 404, all as block markup in `templates/` and `parts/`.
+- **Contents block:** a sticky "On this page" card that lists a post's `h2` headings and highlights the one being read. It is a dynamic block in `blocks/contents/`.
+- **Search:** the header Search block opens a command-palette dialog (button or Ctrl/Cmd + K) with live results and All / Blog / Projects filters. The results page has matching filters, highlighted matches and a friendly empty state.
+- **Archives:** the Blog archive groups posts by year with sticky year labels and a larger card for the latest post.
+- **Navigation:** the core Navigation block, with a sliding pill for the current item.
+- **Motion:** scroll-driven and load animations that respect `prefers-reduced-motion`.
+- **Admin:** a Glass effect page under Appearance edits the glass surface values that the whole site uses.
+
+### Content setup
+
+- **Blog** is the posts page: every post, newest first.
+- **Projects** are ordinary posts in a category with the slug `projects`. There is no custom post type.
+- The search filters and the dialog use the same two rules: Blog means all posts, Projects means the `projects` category.
 
 ## Getting started
 
-Clone the repository and install the JavaScript dependencies:
-
 ```bash
-git clone https://github.com/DarkMatter-999/WordPress-Theme-Skeleton.git your-theme-name
-cd your-theme-name
+git clone <this repository> darkmatter-next
+cd darkmatter-next
 corepack enable
 corepack prepare pnpm@12.20.0 --activate
 pnpm install
-```
-
-Install the PHP development dependencies and initialize theme metadata:
-
-```bash
 composer install
-pnpm run init
+pnpm build
 ```
 
-The initializer generates `style.css` and `functions.php` and updates the namespace and theme path constant in PHP files. Review its prompts and generated files before using the theme.
+Copy or symlink the folder to `wp-content/themes/` and activate it. Production uses the files in `assets/build/` and needs neither Node.js nor a running Vite server.
 
 ## Development
-
-Run the Vite server while developing the theme:
 
 ```bash
 pnpm dev
 ```
 
-Keep the command running while browsing the WordPress site that has this theme active. PHP uses the fresh, ignored `assets/build/hot` marker to load mapped source entries from Vite at `http://localhost:5173`; Vite provides CSS/JavaScript HMR. The marker is refreshed while the server runs and removed on normal shutdown. If the process exits unexpectedly, the marker is considered stale after 15 seconds and PHP falls back to production asset resolution.
+Keep it running while you browse the site. PHP loads the source entries from Vite at `http://localhost:5173` while the ignored `assets/build/hot` marker is fresh (it is refreshed while the server runs and treated as stale after 15 seconds), and Vite provides CSS and JavaScript HMR. Without the marker PHP falls back to the built files.
 
-Source entry files live under `assets/src/js/` and `assets/src/css/`. Present top-level JS/JSX/TS/TSX and CSS/SCSS files are discovered and built independently. For example, `assets/src/css/main.css` is a standalone stylesheet entry; it does not need to be imported by a JavaScript file. PHP's existing enqueue hooks map `main.css` and `main.js`, plus an optional `editor.scss`; add a mapping in `include/classes/class-assets.php` when you add another source entry. The build does not require an `editor` or `screen` entry.
+Source entries are the top-level files in `assets/src/js/` and `assets/src/css/`. `include/classes/class-assets.php` maps `main.scss` and `main.ts` to their handles; add a mapping there when you add another entry.
 
-## Production build
+### Commands
 
-Build optimized assets and the Vite manifest:
+| Command | What it does |
+|---|---|
+| `pnpm dev` | Vite dev server with HMR |
+| `pnpm build` | Production build and manifest in `assets/build/` |
+| `pnpm lint` | PHPCS, Biome, Stylelint and lint-staged |
+| `pnpm typecheck` | TypeScript |
+| `pnpm test:js -- --run` | Vitest unit tests |
 
-```bash
-pnpm build
-```
+Fix commands: `pnpm lint:js:fix`, `pnpm lint:css:fix`, `pnpm lint:php:fix`.
 
-The build writes generated files to `assets/build/` and the manifest to `assets/build/.vite/manifest.json`. Deploy the generated `assets/build/` directory with the theme. Production PHP resolves assets from the manifest and does not require Node.js or a running Vite server.
+## How the theme is organised
 
-## Linting and tests
+- **`theme.json`** is the single source of truth for colours, gradients, fonts, font sizes, spacing, radii, shadows and layout sizes. Stylesheets read them as CSS variables through the `custom()`, `color()`, `space()` and `font-size()` SCSS helpers; there are no raw colours or sizes in SCSS.
+- **`assets/src/css/`** is SCSS: one partial per area (`_header.scss`, `_archive.scss`, ...), shared mixins in `abstracts/` (glass surface, pill, variable-font styles, breakpoints) and `main.scss` as the entry.
+- **`assets/src/js/`** is class-based TypeScript. Each behaviour is a `Component` in `components/` that enhances core block markup, and `main.ts` maps selectors to components. Pages work without JavaScript.
+- **`include/classes/`** holds one singleton class per PHP feature (assets, block styles, contents, font preload, glass settings, icons, current-nav marking, search highlighting, year groups). `class-theme.php` only instantiates them.
+- **`templates/`, `parts/`** are block markup. Header, footer, mobile menu and decorative sky are template parts declared in `theme.json`.
+- **`blocks/contents/`** is the Contents block.
+- **`assets/fonts/`** holds the self-hosted variable fonts (Bricolage Grotesque, Instrument Sans, Recursive); the first two are preloaded.
+- **`tests/`** has the Vitest unit tests (`tests/unit/`).
 
-JavaScript and TypeScript use Biome, stylesheets use Stylelint (with `@wordpress/stylelint-config`), and PHP linting uses Composer's PHP_CodeSniffer dependencies. `pnpm typecheck` runs TypeScript.
+## Quality checks
 
-```bash
-pnpm lint:js
-pnpm lint:css
-pnpm lint:php
-pnpm test:js -- --run
-php -d zend.assertions=1 -d assert.exception=1 tests/php/test-vite-assets.php
-```
-
-Fix commands are available as `pnpm lint:js:fix`, `pnpm lint:css:fix`, and `pnpm lint:php:fix`.
-
-## Project structure
-
-- `assets/src/` — JavaScript, TypeScript, CSS, and SCSS source entries.
-- `assets/build/` — generated production files, Vite manifest, and temporary dev marker; ignored by Git.
-- `bin/` — initializer and Vite development-server helper.
-- `include/` — theme PHP classes, traits, and helpers.
-- `parts/`, `templates/` — block theme template parts and templates.
-- `theme.json` — WordPress theme settings and styles.
+PHPCS (WordPress standard), Biome, Stylelint, `tsc` and Vitest all run clean. Pages score 0 axe violations at desktop and 390px widths, and 96 to 100 for Lighthouse performance with 100 for accessibility on the production build.
