@@ -4,7 +4,9 @@
 
 .dm-header-part {
 	position: sticky;
-	top: 0;
+
+	// Sits under the admin bar when someone is logged in.
+	top: var(--wp-admin--admin-bar--height, 0);
 	z-index: custom("z-index--header");
 }
 

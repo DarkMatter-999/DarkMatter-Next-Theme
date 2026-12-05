@@ -38,6 +38,22 @@
 	}
 }
 
+@keyframes dm-grow {
+
+	from {
+		opacity: 0;
+
+		@include axes(200, 75, 96);
+	}
+}
+
+@keyframes dm-turn {
+
+	to {
+		rotate: 360deg;
+	}
+}
+
 @keyframes dm-drift {
 
 	from {
@@ -151,6 +167,15 @@
 	// Page title: the weight grows at a fixed width, so the line does not change width.
 	.wp-block-post-title.dm-page__title {
 		animation: dm-weigh-fixed custom("duration--weigh") custom("delay--title") custom("easing--weigh") both;
+	}
+
+	// 404: the digits gain weight on load and the zero turns slowly.
+	.dm-notfound__digit {
+		animation: dm-grow custom("duration--weigh") custom("delay--digits") custom("easing--weigh") backwards;
+	}
+
+	.wp-block-group.dm-notfound__zero {
+		animation: dm-turn custom("duration--turn") linear infinite;
 	}
 
 	// The eclipse drifts and the stars twinkle.

@@ -4,6 +4,7 @@ import { CopyCode } from './components/CopyCode';
 import { GiantName } from './components/GiantName';
 import { Marquee } from './components/Marquee';
 import { NavPill } from './components/NavPill';
+import { RequestedPath } from './components/RequestedPath';
 import { SearchDialog } from './components/SearchDialog';
 import { StickyHeader } from './components/StickyHeader';
 
@@ -16,6 +17,7 @@ const COMPONENTS: ReadonlyArray<readonly [string, ComponentConstructor]> = [
 	['.dm-search-dialog', SearchDialog],
 	['.wp-block-darkmatter-next-contents', Contents],
 	['.dm-prose .wp-block-code', CopyCode],
+	['.dm-notfound__requested', RequestedPath],
 	['.dm-giant', GiantName],
 	['.dm-marquee__list', Marquee],
 ];

@@ -265,6 +265,11 @@
           "size": "clamp(2.75rem, 5.4vw, 4.75rem)"
         },
         {
+          "name": "Error code",
+          "slug": "error-code",
+          "size": "clamp(9.375rem, 23vw, 20.625rem)"
+        },
+        {
           "name": "Page lead",
           "slug": "page-lead",
           "size": "1.5rem",
@@ -480,6 +485,7 @@
         "intro": "700ms",
         "weigh": "1100ms",
         "drift": "14s",
+        "turn": "18s",
         "twinkle": "3600ms",
         "bob": "1.8s"
       },
@@ -530,7 +536,8 @@
         "cta-sm": "190px",
         "menu": "460px",
         "stage": "620px",
-        "stage-sm": "380px"
+        "stage-sm": "380px",
+        "zero": "0.72em"
       },
       "layout": {
         "brand": "21.25rem",
@@ -539,7 +546,7 @@
         "pill-min": "6rem",
         "sky": "35rem",
         "search": "43.75rem",
-        "search-top": "7.375rem",
+        "search-top": "8.5rem",
         "sky-stage": "45rem",
         "hero": "48.75rem",
         "hero-card": "58.75rem",
@@ -554,6 +561,8 @@
         "contents": "15rem",
         "article": "45rem",
         "after": "49rem",
+        "notfound": "47.5rem",
+        "notfound-lead": "32.5rem",
         "header": "6.125rem",
         "header-compact": "66.25rem"
       },
@@ -567,7 +576,8 @@
       "delay": {
         "name": "120ms",
         "title": "80ms",
-        "card": "500ms"
+        "card": "500ms",
+        "digits": "100ms"
       },
       "curve": {
         "height": "130px",

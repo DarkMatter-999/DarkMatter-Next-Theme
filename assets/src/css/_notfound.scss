@@ -1,0 +1,154 @@
+@use "abstracts" as *;
+
+// templates/404.html: the big 404 with a turning eclipse for the zero, the
+// requested address and the way back. The latest posts reuse the writing band.
+
+.wp-block-group.dm-notfound {
+	align-items: center;
+	gap: space("50");
+	min-height: custom("layout--notfound");
+	padding: space("70") space("60") space("90");
+	box-sizing: border-box;
+	text-align: center;
+
+	@include down(md) {
+		min-height: 0;
+		padding: space("70") space("40") space("80");
+	}
+
+	> * {
+		margin: 0;
+	}
+}
+
+.wp-block-group.dm-notfound__code {
+	flex-wrap: nowrap;
+	gap: 0.07em;
+	font-size: font-size("error-code");
+	line-height: 1;
+	letter-spacing: -0.04em;
+
+	> * {
+		margin: 0;
+	}
+}
+
+// The two 4s: the first thin and the second heavy. The one under the cursor
+// turns heavy and pink while the other goes thin.
+.dm-notfound__digit {
+
+	@include variable-font(250, 80, 96);
+
+	font-size: inherit;
+	line-height: inherit;
+	letter-spacing: inherit;
+	cursor: default;
+	transition:
+		color custom("duration--base") ease,
+		font-variation-settings custom("duration--slow") custom("easing--spring");
+
+	&:last-child {
+
+		@include axes(800, 100, 96);
+	}
+
+	&:hover {
+
+		@include axes(800, 100, 96);
+
+		color: color("pink");
+	}
+
+	.dm-notfound__code:has(.dm-notfound__digit:hover) &:not(:hover) {
+
+		@include axes(250, 80, 96);
+
+		color: inherit;
+	}
+}
+
+.wp-block-group.dm-notfound__zero {
+	position: relative;
+	flex: none;
+	width: custom("eclipse--zero");
+	height: custom("eclipse--zero");
+	margin: 0;
+	border-radius: 50%;
+	background: gradient("eclipse");
+
+	// The dark disc that makes the ring.
+	&::after {
+		content: "";
+		position: absolute;
+		inset: 23% auto auto 15%;
+		width: 61%;
+		height: 61%;
+		border-radius: 50%;
+		background: color("base");
+		box-shadow: shadow("eclipse-cut");
+	}
+}
+
+.wp-block-group.dm-notfound__path {
+	gap: space("20");
+	color: color("contrast-muted");
+	font-size: font-size("small");
+	line-height: 1.6;
+
+	> * {
+
+		@include text-mono;
+
+		margin: 0;
+	}
+}
+
+.dm-notfound__requested {
+	min-width: 0;
+	overflow-wrap: anywhere;
+}
+
+.dm-notfound__status {
+	color: color("pink");
+}
+
+.wp-block-heading.dm-notfound__title {
+
+	@include text-display-thin;
+
+	font-size: font-size("section-title");
+	line-height: 1.08;
+
+	strong {
+
+		@include text-display;
+	}
+}
+
+.dm-notfound__lead {
+	max-width: custom("layout--notfound-lead");
+	color: color("contrast-muted");
+	font-size: font-size("lead");
+	line-height: 1.6;
+}
+
+.wp-block-buttons.dm-notfound__actions {
+	margin-top: space("20");
+
+	@include down(md) {
+		flex-direction: column;
+		align-self: stretch;
+
+		.wp-block-button {
+			width: 100%;
+		}
+	}
+}
+
+.dm-search-opener .wp-block-button__link {
+	display: inline-flex;
+	align-items: center;
+	gap: space("20");
+
+	@include icon-before("search");
+}

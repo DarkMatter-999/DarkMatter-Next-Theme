@@ -2,6 +2,7 @@ import { moveIndex, type SearchHit, searchUrl } from '../lib/search';
 import { Component } from './Component';
 
 const TRIGGER = '.dm-search .wp-block-search__button';
+const OPENERS = `${TRIGGER}, .dm-search-opener .wp-block-button__link`;
 const FOCUSABLE = 'input, button, a[href]';
 const CHIP_PREFIX = 'dm-search-panel__chip--';
 const DEBOUNCE_MS = 200;
@@ -113,10 +114,10 @@ export class SearchDialog extends Component {
 
 	private readonly onDocumentClick = (event: Event): void => {
 		const target = event.target as Element;
-		if (target.closest(TRIGGER)) {
+		if (target.closest(OPENERS)) {
 			event.preventDefault();
 			event.stopPropagation();
-			this.open(target.closest<HTMLElement>(TRIGGER));
+			this.open(target.closest<HTMLElement>(OPENERS));
 		} else if (this.isOpen && target.closest('.dm-search-panel__close, .dm-search-dialog__scrim')) {
 			this.close();
 		} else if (this.isOpen) {

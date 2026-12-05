@@ -15,7 +15,7 @@ html.dm-search-open {
 	flex-direction: column;
 	align-items: center;
 	box-sizing: border-box;
-	padding: custom("layout--search-top") space("60") space("60");
+	padding: calc(#{custom("layout--search-top")} + var(--wp-admin--admin-bar--height, 0px)) space("60") space("60");
 
 	&.is-open {
 		display: flex;
@@ -25,7 +25,7 @@ html.dm-search-open {
 	// dialog replaces it.
 	@include down(lg) {
 		z-index: custom("z-index--dialog-full");
-		padding: space("20");
+		padding: calc(#{space("20")} + var(--wp-admin--admin-bar--height, 0px)) space("20") space("20");
 	}
 
 	> * {
