@@ -1,0 +1,40 @@
+{
+	"$schema": "https://playground.wordpress.net/blueprint-schema.json",
+	"landingPage": "/",
+	"preferredVersions": {
+		"php": "8.3",
+		"wp": "latest"
+	},
+	"login": true,
+	"steps": [
+		{
+			"step": "setSiteOptions",
+			"options": {
+				"blogname": "DarkMatter",
+				"blogdescription": "Software engineer, builder, writer",
+				"permalink_structure": "/%postname%/"
+			}
+		},
+		{
+			"step": "installTheme",
+			"themeData": {
+				"resource": "url",
+				"url": "https://github.com/DarkMatter-999/DarkMatter-Next-Theme/releases/download/v1.0.0/darkmatter-next.zip"
+			},
+			"options": {
+				"activate": true
+			}
+		},
+		{
+			"step": "importWxr",
+			"file": {
+				"resource": "url",
+				"url": "https://raw.githubusercontent.com/DarkMatter-999/DarkMatter-Next-Theme/master/.github/demo-content.xml"
+			}
+		},
+		{
+			"step": "runPHP",
+			"code": "<?php require_once '/wordpress/wp-load.php'; wp_delete_post( 1, true ); wp_delete_post( 2, true ); $home = get_page_by_path( 'home' ); $blog = get_page_by_path( 'blog' ); update_option( 'show_on_front', 'page' ); update_option( 'page_on_front', $home->ID ); update_option( 'page_for_posts', $blog->ID ); flush_rewrite_rules();"
+		}
+	]
+}

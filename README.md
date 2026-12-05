@@ -4,6 +4,8 @@ A dark, glassy WordPress block theme for a developer portfolio and blog: a full-
 
 ![DarkMatter Next](screenshot.png)
 
+**[Try it in WordPress Playground](https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/DarkMatter-999/DarkMatter-Next-Theme/master/.github/blueprint.json)**: a throwaway WordPress in your browser with the theme active and demo content imported. Nothing to install; close the tab and it is gone.
+
 | Home (projects) | Blog archive |
 |---|---|
 | ![Home page projects](docs/screenshots/home.png) | ![Blog archive](docs/screenshots/blog.png) |
