@@ -56,6 +56,18 @@ export function searchUrl(restRoot: string, query: string, subtype: string): str
 	});
 }
 
+/**
+ * The page listing every result of a search.
+ *
+ * @param action Where the search form submits to.
+ * @param query  Search text.
+ */
+export function resultsUrl(action: string, query: string): string {
+	const url = new URL(action);
+	url.searchParams.set('s', query);
+	return url.toString();
+}
+
 /** URL that looks a category up by slug (the posts endpoint only filters by id). */
 export function categoryUrl(restRoot: string, slug: string): string {
 	return restUrl(restRoot, 'wp/v2/categories', { slug, _fields: 'id' });

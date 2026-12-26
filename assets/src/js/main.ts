@@ -7,6 +7,7 @@ import { NavPill } from './components/NavPill';
 import { RequestedPath } from './components/RequestedPath';
 import { SearchDialog } from './components/SearchDialog';
 import { SearchFilters } from './components/SearchFilters';
+import { StaticSearch } from './components/StaticSearch';
 import { StickyHeader } from './components/StickyHeader';
 
 type ComponentConstructor = new (root: HTMLElement) => Component;
@@ -18,6 +19,7 @@ const COMPONENTS: ReadonlyArray<readonly [string, ComponentConstructor]> = [
 	['.dm-filters', SearchFilters],
 	['.dm-switch', NavPill],
 	['.dm-search-dialog', SearchDialog],
+	['dmsi-search', StaticSearch],
 	['.wp-block-darkmatter-next-contents', Contents],
 	['.dm-prose .wp-block-code', CopyCode],
 	['.dm-notfound__requested', RequestedPath],

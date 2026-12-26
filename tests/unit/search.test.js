@@ -7,6 +7,7 @@ import {
 	isSubtype,
 	moveIndex,
 	postHit,
+	resultsUrl,
 	searchUrl,
 } from '../../assets/src/js/lib/search.ts';
 
@@ -92,5 +93,16 @@ describe('search filters', () => {
 		expect(isCurrentFilter('/?post_type=post', '?s=a&post_type=post')).toBe(true);
 		expect(isCurrentFilter('/?post_type=post', '?s=a&category_name=projects')).toBe(false);
 		expect(isCurrentFilter('/', '?s=a&post_type=post')).toBe(false);
+	});
+});
+
+describe('resultsUrl', () => {
+	it('points the search form at its own results page', () => {
+		expect(resultsUrl('http://site.test/search/', 'ray tracer')).toBe(
+			'http://site.test/search/?s=ray+tracer',
+		);
+		expect(resultsUrl('http://site.test/?lang=en', 'a&b')).toBe(
+			'http://site.test/?lang=en&s=a%26b',
+		);
 	});
 });

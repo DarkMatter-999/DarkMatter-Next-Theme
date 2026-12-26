@@ -34,6 +34,7 @@ class Theme {
 		Nav_Current::get_instance();
 		Search_Results::get_instance();
 		Static_Interactivity::get_instance();
+		Static_Search::get_instance();
 		Theme_Settings::get_instance();
 		Year_Groups::get_instance();
 	}

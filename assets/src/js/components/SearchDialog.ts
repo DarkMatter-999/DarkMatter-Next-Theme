@@ -5,6 +5,7 @@ import {
 	moveIndex,
 	type PostEntry,
 	postHit,
+	resultsUrl,
 	type SearchHit,
 	searchUrl,
 } from '../lib/search';
@@ -28,6 +29,7 @@ export class SearchDialog extends Component {
 	private empty!: HTMLElement;
 	private recent!: HTMLElement;
 	private matches!: HTMLElement;
+	private allResults: HTMLElement | null = null;
 	private chips: HTMLElement[] = [];
 	private kinds = new Map<string, string>();
 	private subtype = 'any';
@@ -52,6 +54,7 @@ export class SearchDialog extends Component {
 		this.empty = empty;
 		this.recent = recent;
 		this.matches = matches;
+		this.allResults = this.root.querySelector<HTMLElement>('.dm-search-panel__all');
 
 		this.setUpAccessibility();
 		this.chips = [...this.root.querySelectorAll<HTMLElement>(`[class*="${CHIP_PREFIX}"]`)];
@@ -165,6 +168,7 @@ export class SearchDialog extends Component {
 				);
 				break;
 			case 'Enter':
+				// With no result picked, the form submits to the results page.
 				if (keyEvent.target === this.input) {
 					const hit = this.hits[this.active];
 					if (hit) {
@@ -179,7 +183,20 @@ export class SearchDialog extends Component {
 		}
 	};
 
+	/** Offers the full results page as soon as there is something to search. */
+	private linkAllResults(): void {
+		const link = this.allResults?.querySelector('a');
+		const action = this.input.form?.action;
+		if (!this.allResults || !link || !action) {
+			return;
+		}
+		const query = this.input.value.trim();
+		this.allResults.hidden = query === '';
+		link.href = resultsUrl(action, query);
+	}
+
 	private readonly onInput = (): void => {
+		this.linkAllResults();
 		window.clearTimeout(this.timer);
 		this.timer = window.setTimeout(() => void this.load(), DEBOUNCE_MS);
 	};
@@ -198,6 +215,7 @@ export class SearchDialog extends Component {
 		document.documentElement.classList.add('dm-search-open');
 		this.setExpanded(true);
 		this.input.focus();
+		this.linkAllResults();
 		void this.load();
 	}
 
@@ -301,7 +319,8 @@ export class SearchDialog extends Component {
 		this.matches.hidden = !searching || hits.length === 0;
 		this.empty.hidden = hits.length > 0;
 		this.input.setAttribute('aria-expanded', String(hits.length > 0));
-		this.setActive(hits.length > 0 ? 0 : -1);
+		// Nothing is picked until the visitor moves to a result.
+		this.setActive(-1);
 	}
 
 	private setActive(index: number): void {

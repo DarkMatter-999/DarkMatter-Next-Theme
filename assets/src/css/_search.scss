@@ -240,6 +240,11 @@ html.dm-search-open {
 	line-height: 1.6;
 }
 
+// The way to the full results page; hidden until something is typed.
+.wp-block-buttons.dm-search-panel__all[hidden] {
+	display: none;
+}
+
 // Keyboard hints; touch layouts have no use for them.
 .dm-search-panel__hints {
 	padding: space("30") space("40") space("10");
