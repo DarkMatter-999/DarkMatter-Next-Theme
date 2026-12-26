@@ -158,3 +158,12 @@
 		}
 	}
 }
+
+// Classic-editor captions carry an inline width that can exceed the column.
+.dm-prose .wp-caption {
+	max-width: 100%;
+
+	img {
+		height: auto;
+	}
+}

@@ -6,6 +6,7 @@ import {
 	isCurrentFilter,
 	isSubtype,
 	moveIndex,
+	pageFilterHref,
 	postHit,
 	resultsUrl,
 	searchUrl,
@@ -104,5 +105,14 @@ describe('resultsUrl', () => {
 		expect(resultsUrl('http://site.test/?lang=en', 'a&b')).toBe(
 			'http://site.test/?lang=en&s=a%26b',
 		);
+	});
+});
+
+describe('pageFilterHref', () => {
+	it('keeps a filter link on the results page', () => {
+		expect(pageFilterHref('/?post_type=post', '/search/', '?s=ray&category_name=projects')).toBe(
+			'/search/?post_type=post&s=ray',
+		);
+		expect(pageFilterHref('/', '/search/', '?s=ray&post_type=post')).toBe('/search/?s=ray');
 	});
 });

@@ -130,6 +130,14 @@ export function filterHref(href: string, search: string): string {
 	return `${url.pathname}${url.search}`;
 }
 
+/**
+ * A filter link pointed at the page being viewed, for a results page that does
+ * not live at the home address.
+ */
+export function pageFilterHref(href: string, pathname: string, search: string): string {
+	return `${pathname}${new URL(filterHref(href, search), 'http://dm.invalid').search}`;
+}
+
 /** Whether a filter link is the one for the current page's filter. */
 export function isCurrentFilter(href: string, search: string): boolean {
 	const own = new URL(href, 'http://dm.invalid').searchParams;

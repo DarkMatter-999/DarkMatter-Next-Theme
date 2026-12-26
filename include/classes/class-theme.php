@@ -32,6 +32,7 @@ class Theme {
 		Font_Preload::get_instance();
 		Icons::get_instance();
 		Nav_Current::get_instance();
+		Post_Standfirst::get_instance();
 		Search_Results::get_instance();
 		Static_Interactivity::get_instance();
 		Static_Search::get_instance();

@@ -1,5 +1,7 @@
 import { searchWords, splitMatches } from '../lib/highlight';
+import { isCurrentFilter, pageFilterHref } from '../lib/search';
 import { Component } from './Component';
+import { NavPill } from './NavPill';
 
 /** The Static Interactivity plugin's search events used here. */
 declare global {
@@ -22,6 +24,8 @@ const HIGHLIGHTED = '.wp-block-post-title, .wp-block-post-excerpt';
  */
 export class StaticSearch extends Component {
 	private markup: HTMLTemplateElement | null = null;
+	private bar: Element | null = null;
+	private pill: NavPill | null = null;
 
 	init(): void {
 		const template = this.root.querySelector<HTMLTemplateElement>(':scope > template');
@@ -29,6 +33,7 @@ export class StaticSearch extends Component {
 		if (!this.markup) {
 			return;
 		}
+		this.bar = template?.content.querySelector('.dm-archive__bar') ?? null;
 
 		this.listen<'dmsi:search:title'>(this.root, 'dmsi:search:title', (event) =>
 			this.setTitle(event),
@@ -39,6 +44,7 @@ export class StaticSearch extends Component {
 		this.listen<'dmsi:search:results'>(this.root, 'dmsi:search:results', (event) => {
 			this.setCount(event.detail.container, event.detail.total);
 			this.stylePager(event.detail.container);
+			this.linkFilters(event.detail.container);
 		});
 		this.listen<'dmsi:search:empty'>(this.root, 'dmsi:search:empty', (event) =>
 			this.showNoResults(event),
@@ -96,7 +102,33 @@ export class StaticSearch extends Component {
 	private stylePager(container: HTMLElement): void {
 		const pager = container.querySelector('.supabase-pagination');
 		pager?.removeAttribute('style');
-		pager?.classList.add('dm-pager');
+		pager?.classList.add('dm-results-pager');
+	}
+
+	/**
+	 * The All / Blog / Projects links arrive as copies pointing at the home page.
+	 * Point them here, mark the current one and give the switch its pill.
+	 */
+	private linkFilters(container: HTMLElement): void {
+		const nav = container.querySelector<HTMLElement>('.dm-filters');
+		if (!nav) {
+			return;
+		}
+
+		const { pathname, search } = window.location;
+		for (const link of nav.querySelectorAll<HTMLAnchorElement>('a[href]')) {
+			const href = link.getAttribute('href') ?? '';
+			if (isCurrentFilter(href, search)) {
+				link.setAttribute('aria-current', 'page');
+			} else {
+				link.removeAttribute('aria-current');
+			}
+			link.setAttribute('href', pageFilterHref(href, pathname, search));
+		}
+
+		this.pill?.destroy();
+		this.pill = new NavPill(nav);
+		this.pill.init();
 	}
 
 	private showNoResults(event: HTMLElementEventMap['dmsi:search:empty']): void {
@@ -116,6 +148,13 @@ export class StaticSearch extends Component {
 				`${window.location.pathname}${link.getAttribute('href')?.slice(1)}`,
 			);
 		}
+		// Keep the filters above the panel: an empty filter needs a way back.
+		const wrapper = panel.querySelector('.dm-archive__body');
+		if (this.bar && wrapper) {
+			wrapper.prepend(this.bar.cloneNode(true));
+		}
 		container.replaceChildren(panel);
+		this.setCount(container, 0);
+		this.linkFilters(container);
 	}
 }
