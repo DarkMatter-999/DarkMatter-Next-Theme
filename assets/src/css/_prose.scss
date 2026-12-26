@@ -167,3 +167,8 @@
 		height: auto;
 	}
 }
+
+// Embeds saved by old editors miss the core styles that keep them in the column.
+.dm-prose iframe {
+	max-width: 100%;
+}

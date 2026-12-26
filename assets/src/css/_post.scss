@@ -328,6 +328,8 @@
 
 .wp-block-group.dm-comment__body {
 	display: flex;
+	flex: 1;
+	min-width: 0; // Long code lines scroll instead of widening the comment.
 	flex-direction: column;
 	gap: space("10");
 
@@ -350,6 +352,10 @@
 	color: color("prose");
 	font-size: font-size("label");
 	line-height: 1.6;
+
+	pre {
+		overflow-x: auto;
+	}
 }
 
 .wp-block-comment-reply-link a {
