@@ -13,7 +13,7 @@ interface GlobalStylesSelectors {
 	__experimentalGetCurrentThemeBaseGlobalStyles(): GlobalStyles | undefined;
 }
 
-/** Appearance > Glass effect: sliders and a live preview, saved with the site's Styles. */
+/** Glass effect section: sliders and a live preview, saved with the site's Styles. */
 export function GlassSettings() {
 	const { id, base } = useSelect((select) => {
 		const core = select(coreStore) as unknown as GlobalStylesSelectors;
@@ -49,7 +49,7 @@ export function GlassSettings() {
 
 	return (
 		<div className="dmn-glass">
-			<h1>Glass effect</h1>
+			<h2>Glass effect</h2>
 			<p>
 				Blur and saturation for every glass surface on the site. Tint, sheen and shadow are edited
 				in <a href="site-editor.php?p=%2Fstyles">Styles</a>.

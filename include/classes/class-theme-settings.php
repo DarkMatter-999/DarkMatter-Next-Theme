@@ -1,6 +1,6 @@
 <?php
 /**
- * Glass effect settings page.
+ * Theme settings page.
  *
  * @package DarkMatter_Next
  */
@@ -10,11 +10,11 @@ namespace DarkMatter_Next;
 use DarkMatter_Next\Traits\Singleton;
 
 /**
- * Adds Appearance > Glass effect, a page for the glass values that the Styles
- * screen cannot edit (blur and saturation). The page itself is a TypeScript app
- * that saves into the site's global styles, so no PHP stores or prints them.
+ * Adds Appearance > Theme Settings. The page is a TypeScript app with a section
+ * per feature. The glass effect section saves into the site's global styles, so
+ * no PHP stores or prints those values.
  */
-class Glass_Settings {
+class Theme_Settings {
 
 	use Singleton;
 
@@ -23,7 +23,7 @@ class Glass_Settings {
 	 *
 	 * @var string
 	 */
-	private const SLUG = 'darkmatter-next-glass';
+	private const SLUG = 'darkmatter-next-settings';
 
 	/**
 	 * Hook suffix returned when the page is registered.
@@ -49,8 +49,8 @@ class Glass_Settings {
 	 */
 	public function add_page(): void {
 		$this->hook_suffix = (string) add_theme_page(
-			__( 'Glass effect', 'darkmatter-next' ),
-			__( 'Glass effect', 'darkmatter-next' ),
+			__( 'Theme Settings', 'darkmatter-next' ),
+			__( 'Theme Settings', 'darkmatter-next' ),
 			'edit_theme_options',
 			self::SLUG,
 			array( $this, 'render' )
@@ -63,7 +63,7 @@ class Glass_Settings {
 	 * @return void
 	 */
 	public function render(): void {
-		echo '<div class="wrap"><div id="dmn-glass-settings"></div></div>';
+		echo '<div class="wrap"><div id="dmn-theme-settings"></div></div>';
 	}
 
 	/**
@@ -78,8 +78,8 @@ class Glass_Settings {
 		}
 
 		$assets = Assets::get_instance();
-		$assets->enqueue_entry( 'assets/src/css/glass-settings.scss', 'glass-settings-css', array(), false );
-		$assets->enqueue_entry( 'assets/src/js/glass-settings.tsx', 'glass-settings-js', array(), true );
+		$assets->enqueue_entry( 'assets/src/css/theme-settings.scss', 'theme-settings-css', array(), false );
+		$assets->enqueue_entry( 'assets/src/js/theme-settings.tsx', 'theme-settings-js', array(), true );
 
 		// The preview reads the same tokens as the site, including saved overrides.
 		wp_enqueue_style( 'wp-components' );

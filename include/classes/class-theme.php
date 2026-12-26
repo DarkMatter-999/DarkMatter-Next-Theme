@@ -30,10 +30,10 @@ class Theme {
 		Block_Styles::get_instance();
 		Contents::get_instance();
 		Font_Preload::get_instance();
-		Glass_Settings::get_instance();
 		Icons::get_instance();
 		Nav_Current::get_instance();
 		Search_Results::get_instance();
+		Theme_Settings::get_instance();
 		Year_Groups::get_instance();
 	}
 }
