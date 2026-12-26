@@ -63,7 +63,10 @@ class Theme_Settings {
 	 * @return void
 	 */
 	public function render(): void {
-		echo '<div class="wrap"><div id="dmn-theme-settings"></div></div>';
+		printf(
+			'<div class="wrap"><div id="dmn-theme-settings" data-static-interactivity="%d"></div></div>',
+			(int) Static_Interactivity::is_available()
+		);
 	}
 
 	/**

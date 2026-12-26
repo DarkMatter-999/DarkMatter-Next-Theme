@@ -30,7 +30,7 @@ A dark, glassy WordPress block theme for a developer portfolio and blog: a full-
 - **Archives:** the Blog archive groups posts by year with sticky year labels and a larger card for the latest post.
 - **Navigation:** the core Navigation block, with a sliding pill for the current item.
 - **Motion:** scroll-driven and load animations that respect `prefers-reduced-motion`.
-- **Admin:** a Theme Settings page under Appearance. Its Glass effect section edits the glass surface values that the whole site uses.
+- **Admin:** a Theme Settings page under Appearance. Its Glass effect section edits the glass surface values that the whole site uses, and its Static Interactivity section opts in to the theme's look for that plugin's search and comments.
 
 ### Content setup
 
