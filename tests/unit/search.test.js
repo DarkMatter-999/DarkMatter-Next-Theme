@@ -3,6 +3,8 @@ import {
 	categoryPostsUrl,
 	categoryUrl,
 	filterHref,
+	indexHit,
+	indexSearchUrl,
 	isCurrentFilter,
 	isSubtype,
 	moveIndex,
@@ -114,5 +116,33 @@ describe('pageFilterHref', () => {
 			'/search/?post_type=post&s=ray',
 		);
 		expect(pageFilterHref('/', '/search/', '?s=ray&post_type=post')).toBe('/search/?s=ray');
+	});
+});
+
+describe('indexSearchUrl', () => {
+	const read = (query, kind) =>
+		new URL(indexSearchUrl('https://db.test', query, kind)).searchParams;
+
+	it('matches the start of every word, as the results page does', () => {
+		expect(read('little vulk!', 'any').get('search_vector')).toBe('fts(simple).little:* & vulk:*');
+	});
+
+	it('lists the latest items when nothing is typed', () => {
+		const params = read('', 'any');
+		expect(params.has('search_vector')).toBe(false);
+		expect(params.get('order')).toBe('published_at.desc.nullslast');
+		expect(params.get('limit')).toBe('6');
+	});
+
+	it('filters by post type or by category', () => {
+		expect(read('a', 'post').get('post_type')).toBe('eq.post');
+		expect(read('a', 'projects').get('categories')).toBe('cs.[{"slug":"projects"}]');
+		expect(read('a', 'any').has('post_type')).toBe(false);
+	});
+
+	it('shapes a row like a search hit, keeping the category it was found under', () => {
+		const row = { title: 'Engine', permalink: '/engine/', post_type: 'post' };
+		expect(indexHit(row, 'any')).toEqual({ title: 'Engine', url: '/engine/', subtype: 'post' });
+		expect(indexHit(row, 'projects').subtype).toBe('projects');
 	});
 });

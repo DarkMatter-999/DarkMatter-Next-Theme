@@ -144,3 +144,48 @@ export function isCurrentFilter(href: string, search: string): boolean {
 	const current = new URLSearchParams(search);
 	return FILTER_KEYS.every((key) => (current.get(key) || null) === own.get(key));
 }
+
+/** A row of the Static Interactivity plugin's search index. */
+export interface IndexEntry {
+	title: string;
+	permalink: string;
+	post_type: string;
+}
+
+/**
+ * Builds a search of the plugin's index, which works where there is no WordPress
+ * to ask. Words are matched as on the plugin's results page.
+ *
+ * @param baseUrl Supabase project URL.
+ * @param query   Search text; empty lists the latest items.
+ * @param kind    A post type, `any`, or a category slug.
+ */
+export function indexSearchUrl(baseUrl: string, query: string, kind: string): string {
+	const url = new URL(`${baseUrl}/rest/v1/search_index`);
+	url.searchParams.set('select', 'title,permalink,post_type');
+	url.searchParams.set('limit', String(RESULT_LIMIT));
+
+	const words = query
+		.replace(/[^\p{L}\p{N}\s]/gu, '')
+		.split(/\s+/)
+		.filter(Boolean);
+	if (words.length > 0) {
+		url.searchParams.set('search_vector', `fts(simple).${words.map((w) => `${w}:*`).join(' & ')}`);
+	} else if (query) {
+		url.searchParams.set('search_vector', `wfts(simple).${query}`);
+	} else {
+		url.searchParams.set('order', 'published_at.desc.nullslast');
+	}
+
+	if (!isSubtype(kind)) {
+		url.searchParams.set('categories', `cs.${JSON.stringify([{ slug: kind }])}`);
+	} else if (kind !== 'any') {
+		url.searchParams.set('post_type', `eq.${kind}`);
+	}
+	return url.toString();
+}
+
+/** Shapes an index row like a search hit. */
+export function indexHit(row: IndexEntry, kind: string): SearchHit {
+	return { title: row.title, url: row.permalink, subtype: isSubtype(kind) ? row.post_type : kind };
+}

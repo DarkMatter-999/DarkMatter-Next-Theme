@@ -25,6 +25,22 @@ class Static_Search {
 	 */
 	public function __construct() {
 		add_filter( 'dm_si_search_template_html', array( $this, 'add_search_markup' ), 10, 2 );
+		add_filter( 'dm_si_client_settings', array( $this, 'add_dialog_setting' ) );
+	}
+
+	/**
+	 * Tell the search dialog to search the plugin's index: a static copy of the
+	 * site has no REST API for it to ask.
+	 *
+	 * @param array $settings The plugin's front-end settings.
+	 * @return array
+	 */
+	public function add_dialog_setting( array $settings ): array {
+		if ( Static_Interactivity::is_enabled() ) {
+			$settings['dmn_dialog'] = true;
+		}
+
+		return $settings;
 	}
 
 	/**

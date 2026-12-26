@@ -33,6 +33,21 @@ class Static_Interactivity {
 	 */
 	public function __construct() {
 		add_action( 'init', array( $this, 'register_option' ) );
+		add_filter( 'body_class', array( $this, 'add_body_class' ) );
+	}
+
+	/**
+	 * Let the stylesheet know it may restyle what the plugin draws.
+	 *
+	 * @param string[] $classes Body classes.
+	 * @return string[]
+	 */
+	public function add_body_class( array $classes ): array {
+		if ( self::is_enabled() ) {
+			$classes[] = 'dm-static-interactivity';
+		}
+
+		return $classes;
 	}
 
 	/**

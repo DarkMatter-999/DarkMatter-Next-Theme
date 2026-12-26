@@ -1,6 +1,9 @@
 import {
 	categoryPostsUrl,
 	categoryUrl,
+	type IndexEntry,
+	indexHit,
+	indexSearchUrl,
 	isSubtype,
 	moveIndex,
 	type PostEntry,
@@ -11,6 +14,18 @@ import {
 } from '../lib/search';
 import { Component } from './Component';
 
+/** The Static Interactivity plugin's settings used here. */
+declare global {
+	interface Window {
+		dmSISettings?: {
+			supabase_url?: string;
+			supabase_anon_key?: string;
+			/** Added by the theme once the site owner has opted in. */
+			dmn_dialog?: boolean;
+		};
+	}
+}
+
 const TRIGGER = '.dm-search .wp-block-search__button';
 const OPENERS = `${TRIGGER}, .dm-search-opener .wp-block-button__link`;
 const FOCUSABLE = 'input, button, a[href]';
@@ -20,7 +35,8 @@ const DEBOUNCE_MS = 200;
 /**
  * Turns the header's Search block into a command-palette dialog: it opens from
  * the search buttons or Ctrl/Cmd + K, filters by post type, lists live results
- * from the REST search endpoint and is driven from the keyboard. Without
+ * from the REST search endpoint (or the Static Interactivity index, once the
+ * site owner has opted in) and is driven from the keyboard. Without
  * JavaScript the search buttons submit the normal search form instead.
  */
 export class SearchDialog extends Component {
@@ -148,7 +164,8 @@ export class SearchDialog extends Component {
 			if (this.isOpen) {
 				this.close();
 			} else {
-				this.open(document.querySelector<HTMLElement>(TRIGGER));
+				// Closing hands focus back to wherever the visitor was.
+				this.open(document.activeElement as HTMLElement | null);
 			}
 		}
 	};
@@ -257,13 +274,26 @@ export class SearchDialog extends Component {
 		).href;
 		let hits: SearchHit[] = [];
 		try {
-			hits = await this.fetchHits(root, query, controller.signal);
+			hits = window.dmSISettings?.dmn_dialog
+				? await this.fetchIndexHits(query, controller.signal)
+				: await this.fetchHits(root, query, controller.signal);
 		} catch {
 			if (controller.signal.aborted) {
 				return;
 			}
 		}
 		this.render(hits, query !== '');
+	}
+
+	/** The plugin's index answers on a static copy, where the REST API does not exist. */
+	private async fetchIndexHits(query: string, signal: AbortSignal): Promise<SearchHit[]> {
+		const { supabase_url: url = '', supabase_anon_key: key = '' } = window.dmSISettings ?? {};
+		const response = await fetch(indexSearchUrl(url, query, this.subtype), {
+			headers: { apikey: key, Authorization: `Bearer ${key}` },
+			signal,
+		});
+		const rows = response.ok ? ((await response.json()) as IndexEntry[]) : [];
+		return rows.map((row) => indexHit(row, this.subtype));
 	}
 
 	/** Post-type chips use the search endpoint; any other chip is a category. */

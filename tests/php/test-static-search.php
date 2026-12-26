@@ -68,4 +68,15 @@ check( str_starts_with( $html, '<div></div><template data-dmn-search' ), 'Append
 check( str_contains( $html, '<p>Nothing</p>' ), 'Carries the No Results blocks.' );
 check( str_contains( $html, 'data-heading="Results for"' ), 'Carries the translated heading.' );
 
+check( array( 'dmn_dialog' => true ) === $search->add_dialog_setting( array() ), 'The dialog searches the index after the opt-in.' );
+
+$GLOBALS['enabled'] = false;
+check( array() === $search->add_dialog_setting( array() ), 'The dialog is left alone without the opt-in.' );
+
+$opt_in = ( new ReflectionClass( DarkMatter_Next\Static_Interactivity::class ) )->newInstanceWithoutConstructor();
+check( array() === $opt_in->add_body_class( array() ), 'No body class without the opt-in.' );
+
+$GLOBALS['enabled'] = true;
+check( array( 'dm-static-interactivity' ) === $opt_in->add_body_class( array() ), 'Body class after the opt-in.' );
+
 echo "Static search tests passed.\n";

@@ -455,3 +455,11 @@
 	scale: 0 1;
 	pointer-events: none;
 }
+
+// The plugin's button for the rest of the comments.
+.dm-static-interactivity .supabase-comments-wrapper > button.wp-element-button {
+
+	@include pager-button;
+
+	cursor: pointer;
+}
