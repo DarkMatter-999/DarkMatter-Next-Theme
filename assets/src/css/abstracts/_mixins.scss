@@ -79,6 +79,25 @@
 	border-radius: custom("radius--pill");
 }
 
+// The Newer / Older button under a list of results.
+@mixin pager-button {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: space("10");
+	min-width: custom("size--pager");
+	min-height: custom("size--pager");
+	margin: 0;
+	padding: 0 space("50");
+	color: color("contrast");
+	font-size: font-size("small");
+	font-weight: 700;
+	text-decoration: none;
+
+	@include glass;
+	@include pill;
+}
+
 @mixin focus-ring {
 	outline: custom("border--focus") solid color("pink");
 	outline-offset: custom("border--focus-offset");

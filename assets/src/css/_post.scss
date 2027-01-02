@@ -197,11 +197,13 @@
 // Previous and next post, as two cards.
 .wp-block-group.dm-pager {
 	display: grid;
-	grid-template-columns: 1fr 1fr;
+	// minmax: one very long word must not widen its column.
+	grid-template-columns: repeat(2, minmax(0, 1fr));
 	gap: space("40");
+	overflow-wrap: anywhere;
 
 	@include down(md) {
-		grid-template-columns: 1fr;
+		grid-template-columns: minmax(0, 1fr);
 	}
 
 	> * {
@@ -284,6 +286,11 @@
 	display: flex;
 	flex-direction: column;
 	gap: space("40");
+	// The plugin wraps the block in a flex column, where long content would
+	// otherwise set its width.
+	width: 100%;
+	min-width: 0;
+	overflow-wrap: anywhere;
 
 	> * {
 		margin: 0;
@@ -321,6 +328,8 @@
 
 .wp-block-group.dm-comment__body {
 	display: flex;
+	flex: 1;
+	min-width: 0; // Long code lines scroll instead of widening the comment.
 	flex-direction: column;
 	gap: space("10");
 
@@ -343,6 +352,10 @@
 	color: color("prose");
 	font-size: font-size("label");
 	line-height: 1.6;
+
+	pre {
+		overflow-x: auto;
+	}
 }
 
 .wp-block-comment-reply-link a {
@@ -441,4 +454,12 @@
 	transform-origin: left;
 	scale: 0 1;
 	pointer-events: none;
+}
+
+// The plugin's button for the rest of the comments.
+.dm-static-interactivity .supabase-comments-wrapper > button.wp-element-button {
+
+	@include pager-button;
+
+	cursor: pointer;
 }

@@ -158,3 +158,17 @@
 		}
 	}
 }
+
+// Classic-editor captions carry an inline width that can exceed the column.
+.dm-prose .wp-caption {
+	max-width: 100%;
+
+	img {
+		height: auto;
+	}
+}
+
+// Embeds saved by old editors miss the core styles that keep them in the column.
+.dm-prose iframe {
+	max-width: 100%;
+}

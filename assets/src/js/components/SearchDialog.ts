@@ -1,14 +1,30 @@
 import {
 	categoryPostsUrl,
 	categoryUrl,
+	type IndexEntry,
+	indexHit,
+	indexSearchUrl,
 	isSubtype,
 	moveIndex,
 	type PostEntry,
 	postHit,
+	resultsUrl,
 	type SearchHit,
 	searchUrl,
 } from '../lib/search';
 import { Component } from './Component';
+
+/** The Static Interactivity plugin's settings used here. */
+declare global {
+	interface Window {
+		dmSISettings?: {
+			supabase_url?: string;
+			supabase_anon_key?: string;
+			/** Added by the theme once the site owner has opted in. */
+			dmn_dialog?: boolean;
+		};
+	}
+}
 
 const TRIGGER = '.dm-search .wp-block-search__button';
 const OPENERS = `${TRIGGER}, .dm-search-opener .wp-block-button__link`;
@@ -19,7 +35,8 @@ const DEBOUNCE_MS = 200;
 /**
  * Turns the header's Search block into a command-palette dialog: it opens from
  * the search buttons or Ctrl/Cmd + K, filters by post type, lists live results
- * from the REST search endpoint and is driven from the keyboard. Without
+ * from the REST search endpoint (or the Static Interactivity index, once the
+ * site owner has opted in) and is driven from the keyboard. Without
  * JavaScript the search buttons submit the normal search form instead.
  */
 export class SearchDialog extends Component {
@@ -28,6 +45,7 @@ export class SearchDialog extends Component {
 	private empty!: HTMLElement;
 	private recent!: HTMLElement;
 	private matches!: HTMLElement;
+	private allResults: HTMLElement | null = null;
 	private chips: HTMLElement[] = [];
 	private kinds = new Map<string, string>();
 	private subtype = 'any';
@@ -52,6 +70,7 @@ export class SearchDialog extends Component {
 		this.empty = empty;
 		this.recent = recent;
 		this.matches = matches;
+		this.allResults = this.root.querySelector<HTMLElement>('.dm-search-panel__all');
 
 		this.setUpAccessibility();
 		this.chips = [...this.root.querySelectorAll<HTMLElement>(`[class*="${CHIP_PREFIX}"]`)];
@@ -145,7 +164,8 @@ export class SearchDialog extends Component {
 			if (this.isOpen) {
 				this.close();
 			} else {
-				this.open(document.querySelector<HTMLElement>(TRIGGER));
+				// Closing hands focus back to wherever the visitor was.
+				this.open(document.activeElement as HTMLElement | null);
 			}
 		}
 	};
@@ -165,6 +185,7 @@ export class SearchDialog extends Component {
 				);
 				break;
 			case 'Enter':
+				// With no result picked, the form submits to the results page.
 				if (keyEvent.target === this.input) {
 					const hit = this.hits[this.active];
 					if (hit) {
@@ -179,7 +200,20 @@ export class SearchDialog extends Component {
 		}
 	};
 
+	/** Offers the full results page as soon as there is something to search. */
+	private linkAllResults(): void {
+		const link = this.allResults?.querySelector('a');
+		const action = this.input.form?.action;
+		if (!this.allResults || !link || !action) {
+			return;
+		}
+		const query = this.input.value.trim();
+		this.allResults.hidden = query === '';
+		link.href = resultsUrl(action, query);
+	}
+
 	private readonly onInput = (): void => {
+		this.linkAllResults();
 		window.clearTimeout(this.timer);
 		this.timer = window.setTimeout(() => void this.load(), DEBOUNCE_MS);
 	};
@@ -198,6 +232,7 @@ export class SearchDialog extends Component {
 		document.documentElement.classList.add('dm-search-open');
 		this.setExpanded(true);
 		this.input.focus();
+		this.linkAllResults();
 		void this.load();
 	}
 
@@ -239,13 +274,26 @@ export class SearchDialog extends Component {
 		).href;
 		let hits: SearchHit[] = [];
 		try {
-			hits = await this.fetchHits(root, query, controller.signal);
+			hits = window.dmSISettings?.dmn_dialog
+				? await this.fetchIndexHits(query, controller.signal)
+				: await this.fetchHits(root, query, controller.signal);
 		} catch {
 			if (controller.signal.aborted) {
 				return;
 			}
 		}
 		this.render(hits, query !== '');
+	}
+
+	/** The plugin's index answers on a static copy, where the REST API does not exist. */
+	private async fetchIndexHits(query: string, signal: AbortSignal): Promise<SearchHit[]> {
+		const { supabase_url: url = '', supabase_anon_key: key = '' } = window.dmSISettings ?? {};
+		const response = await fetch(indexSearchUrl(url, query, this.subtype), {
+			headers: { apikey: key, Authorization: `Bearer ${key}` },
+			signal,
+		});
+		const rows = response.ok ? ((await response.json()) as IndexEntry[]) : [];
+		return rows.map((row) => indexHit(row, this.subtype));
 	}
 
 	/** Post-type chips use the search endpoint; any other chip is a category. */
@@ -301,7 +349,8 @@ export class SearchDialog extends Component {
 		this.matches.hidden = !searching || hits.length === 0;
 		this.empty.hidden = hits.length > 0;
 		this.input.setAttribute('aria-expanded', String(hits.length > 0));
-		this.setActive(hits.length > 0 ? 0 : -1);
+		// Nothing is picked until the visitor moves to a result.
+		this.setActive(-1);
 	}
 
 	private setActive(index: number): void {

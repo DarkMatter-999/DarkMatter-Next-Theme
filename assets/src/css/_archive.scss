@@ -455,21 +455,7 @@ body:not(.paged) .dm-archive-list > li:first-child {
 
 	.wp-block-query-pagination-previous,
 	.wp-block-query-pagination-next {
-		display: inline-flex;
-		align-items: center;
-		justify-content: center;
-		gap: space("10");
-		min-width: custom("size--pager");
-		min-height: custom("size--pager");
-		margin: 0;
-		padding: 0 space("50");
-		color: color("contrast");
-		font-size: font-size("small");
-		font-weight: 700;
-		text-decoration: none;
-
-		@include glass;
-		@include pill;
+		@include pager-button;
 
 		// Phones keep the arrows and drop the words.
 		@include down(md) {
@@ -477,6 +463,7 @@ body:not(.paged) .dm-archive-list > li:first-child {
 			font-size: 0;
 
 			span {
+				margin: 0; // Core spaces the arrow from a label that is hidden here.
 				font-size: font-size("small");
 			}
 		}
@@ -489,6 +476,14 @@ body:not(.paged) .dm-archive-list > li:first-child {
 
 		@include glass;
 		@include pill;
+
+		// Phones give the numbers their own row, with both arrows under it.
+		@include down(md) {
+			order: -1;
+			flex-wrap: wrap;
+			justify-content: center;
+			width: 100%;
+		}
 	}
 
 	.page-numbers {
@@ -506,6 +501,10 @@ body:not(.paged) .dm-archive-list > li:first-child {
 			color custom("duration--base") ease;
 
 		@include pill;
+
+		@include down(md) {
+			min-width: custom("size--pager-item");
+		}
 
 		&.current {
 			background: color("button");

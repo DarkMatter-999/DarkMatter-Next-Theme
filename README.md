@@ -30,7 +30,7 @@ A dark, glassy WordPress block theme for a developer portfolio and blog: a full-
 - **Archives:** the Blog archive groups posts by year with sticky year labels and a larger card for the latest post.
 - **Navigation:** the core Navigation block, with a sliding pill for the current item.
 - **Motion:** scroll-driven and load animations that respect `prefers-reduced-motion`.
-- **Admin:** a Glass effect page under Appearance edits the glass surface values that the whole site uses.
+- **Admin:** a Theme Settings page under Appearance. Its Glass effect section edits the glass surface values that the whole site uses, and its Static Interactivity section opts in to the theme's look for that plugin's search and comments.
 
 ### Content setup
 
@@ -79,7 +79,7 @@ Fix commands: `pnpm lint:js:fix`, `pnpm lint:css:fix`, `pnpm lint:php:fix`.
 - **`theme.json`** is the single source of truth for colours, gradients, fonts, font sizes, spacing, radii, shadows and layout sizes. Stylesheets read them as CSS variables through the `custom()`, `color()`, `space()` and `font-size()` SCSS helpers; there are no raw colours or sizes in SCSS.
 - **`assets/src/css/`** is SCSS: one partial per area (`_header.scss`, `_archive.scss`, ...), shared mixins in `abstracts/` (glass surface, pill, variable-font styles, breakpoints) and `main.scss` as the entry.
 - **`assets/src/js/`** is class-based TypeScript. Each behaviour is a `Component` in `components/` that enhances core block markup, and `main.ts` maps selectors to components. Pages work without JavaScript.
-- **`include/classes/`** holds one singleton class per PHP feature (assets, block styles, contents, font preload, glass settings, icons, current-nav marking, search highlighting, year groups). `class-theme.php` only instantiates them.
+- **`include/classes/`** holds one singleton class per PHP feature (assets, block styles, contents, font preload, theme settings, icons, current-nav marking, search highlighting, year groups). `class-theme.php` only instantiates them.
 - **`templates/`, `parts/`** are block markup. Header, footer, mobile menu and decorative sky are template parts declared in `theme.json`.
 - **`blocks/contents/`** is the Contents block.
 - **`assets/fonts/`** holds the self-hosted variable fonts (Bricolage Grotesque, Instrument Sans, Recursive); the first two are preloaded.

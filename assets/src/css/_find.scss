@@ -68,6 +68,23 @@
 		&::placeholder {
 			color: color("contrast-muted");
 		}
+
+		// The browser's clear button, drawn with the theme's close icon.
+		&::-webkit-search-cancel-button {
+			appearance: none;
+			width: custom("icon--lg");
+			height: custom("icon--lg");
+			margin-inline-start: space("20");
+			background: color("contrast-muted");
+			mask: icon-url("close") center / contain no-repeat;
+			cursor: pointer;
+
+			@include transition(background-color);
+
+			&:hover {
+				background: color("pink");
+			}
+		}
 	}
 
 	.wp-block-search__button {
@@ -95,6 +112,39 @@
 .wp-block-query-total.dm-find__count {
 	color: color("contrast-muted");
 	font-size: font-size("small");
+}
+
+// The plugin lists suggestions under the "nothing matches" panel as a copy of
+// the results, whose filters and count do not apply to them.
+.supabase-search-results > .dm-archive__body ~ .wp-block-query {
+	margin-top: space("60");
+
+	.dm-archive__bar {
+		display: none;
+	}
+}
+
+// The plugin's pager, marked by StaticSearch.
+.supabase-pagination.dm-results-pager {
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	gap: space("30");
+	margin-top: space("80");
+	color: color("contrast-muted");
+	font-size: font-size("small");
+
+	button.wp-element-button {
+
+		@include pager-button;
+
+		cursor: pointer;
+
+		&:disabled {
+			opacity: 0.4;
+			cursor: default;
+		}
+	}
 }
 
 // Matched words: an orchid underline draws in.
