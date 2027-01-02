@@ -154,14 +154,15 @@ export interface IndexEntry {
 
 /**
  * Builds a search of the plugin's index, which works where there is no WordPress
- * to ask. Words are matched as on the plugin's results page.
+ * to ask. Words are matched and ranked as on the plugin's results page.
  *
  * @param baseUrl Supabase project URL.
  * @param query   Search text; empty lists the latest items.
  * @param kind    A post type, `any`, or a category slug.
  */
 export function indexSearchUrl(baseUrl: string, query: string, kind: string): string {
-	const url = new URL(`${baseUrl}/rest/v1/search_index`);
+	const route = query ? 'rpc/dm_si_search' : 'search_index';
+	const url = new URL(`${baseUrl}/rest/v1/${route}`);
 	url.searchParams.set('select', 'title,permalink,post_type');
 	url.searchParams.set('limit', String(RESULT_LIMIT));
 
@@ -169,10 +170,9 @@ export function indexSearchUrl(baseUrl: string, query: string, kind: string): st
 		.replace(/[^\p{L}\p{N}\s]/gu, '')
 		.split(/\s+/)
 		.filter(Boolean);
-	if (words.length > 0) {
-		url.searchParams.set('search_vector', `fts(simple).${words.map((w) => `${w}:*`).join(' & ')}`);
-	} else if (query) {
-		url.searchParams.set('search_vector', `wfts(simple).${query}`);
+	if (query) {
+		url.searchParams.set('query', words.length ? words.map((w) => `${w}:*`).join(' & ') : query);
+		url.searchParams.set('prefix', String(words.length > 0));
 	} else {
 		url.searchParams.set('order', 'published_at.desc.nullslast');
 	}

@@ -123,13 +123,23 @@ describe('indexSearchUrl', () => {
 	const read = (query, kind) =>
 		new URL(indexSearchUrl('https://db.test', query, kind)).searchParams;
 
-	it('matches the start of every word, as the results page does', () => {
-		expect(read('little vulk!', 'any').get('search_vector')).toBe('fts(simple).little:* & vulk:*');
+	it('asks for ranked matches of the start of every word, as the results page does', () => {
+		const url = new URL(indexSearchUrl('https://db.test', 'little vulk!', 'any'));
+		expect(url.pathname).toBe('/rest/v1/rpc/dm_si_search');
+		expect(url.searchParams.get('query')).toBe('little:* & vulk:*');
+		expect(url.searchParams.get('prefix')).toBe('true');
+		expect(url.searchParams.has('order')).toBe(false);
+	});
+
+	it('hands punctuation over as typed', () => {
+		const params = read('&?', 'any');
+		expect(params.get('query')).toBe('&?');
+		expect(params.get('prefix')).toBe('false');
 	});
 
 	it('lists the latest items when nothing is typed', () => {
 		const params = read('', 'any');
-		expect(params.has('search_vector')).toBe(false);
+		expect(params.has('query')).toBe(false);
 		expect(params.get('order')).toBe('published_at.desc.nullslast');
 		expect(params.get('limit')).toBe('6');
 	});

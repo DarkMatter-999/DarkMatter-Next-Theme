@@ -240,6 +240,19 @@ html.dm-search-open {
 	line-height: 1.6;
 }
 
+// Editing the part on its own in the Site Editor: show the dialog, which is
+// otherwise hidden until opened. Inside a whole template it stays hidden.
+.is-root-container > .wp-block-group.dm-search-dialog {
+	position: relative;
+	display: flex;
+
+	// The backdrop and the results list stay empty until the script runs, so
+	// WordPress would offer to lay them out.
+	.components-placeholder {
+		display: none;
+	}
+}
+
 // The way to the full results page; hidden until something is typed.
 .wp-block-buttons.dm-search-panel__all[hidden] {
 	display: none;
